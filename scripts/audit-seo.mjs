@@ -137,6 +137,7 @@ async function auditSEO() {
     "src/views/services/MobileAppDevelopment.tsx",
     "src/views/services/GraphicDesign.tsx",
     "src/views/services/SeoDigitalMarketing.tsx",
+    "src/views/services/DataEntryServices.tsx",
     "src/views/services/GenerativeAiDevelopment.tsx",
     "src/views/services/AiAgentDevelopment.tsx",
     "src/views/services/AiChatbotDevelopment.tsx",

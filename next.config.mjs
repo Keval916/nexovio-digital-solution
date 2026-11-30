@@ -37,6 +37,11 @@ const nextConfig = {
         destination: '/services/ai-automation-solutions',
         permanent: true,
       },
+      {
+        source: '/data-entry-services',
+        destination: '/services/data-entry-services',
+        permanent: true,
+      },
 
       {
         source: '/case-studies/apex-cloud-enterprise-platform',

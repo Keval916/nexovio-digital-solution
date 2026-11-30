@@ -18,6 +18,7 @@ function formatServiceLabel(serviceVal?: string): string {
   if (serviceVal === "mobile-app-development") return "Mobile App Development";
   if (serviceVal === "graphic-design") return "Graphic Design";
   if (serviceVal === "digital-marketing" || serviceVal === "seo-digital-marketing") return "Digital Marketing / SEO";
+  if (serviceVal === "data-entry-services") return "Data Entry & Excel Management";
   if (serviceVal === "free-website-audit" || serviceVal === "website-growth-review") return "Free Website Growth Review";
   if (serviceVal === "full-solution") return "Complete End-to-End Digital Solution";
   return serviceVal;

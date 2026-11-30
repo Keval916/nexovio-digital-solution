@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Send, CheckCircle2, AlertCircle, Loader2, Lock, User, Building2, Mail, Phone, Layers, DollarSign, MessageSquare } from "lucide-react";
 import { trackFormSubmit } from "@/lib/analytics";
 
@@ -31,6 +31,50 @@ export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get("service");
+    const planParam = params.get("plan");
+    const hoursParam = params.get("hours");
+    const topicParam = params.get("topic");
+
+    if (serviceParam) {
+      const validServices = new Set([
+        "web-development",
+        "web-design",
+        "ui-ux-design",
+        "mobile-app-development",
+        "graphic-design",
+        "digital-marketing",
+        "data-entry-services",
+        "ai-development",
+        "full-solution",
+      ]);
+      const normalized =
+        serviceParam === "seo-digital-marketing" ? "digital-marketing" : serviceParam;
+      if (validServices.has(normalized)) {
+        const extra = [
+          planParam ? `Plan: ${planParam}` : null,
+          hoursParam ? `Estimated Hours: ${hoursParam} hrs` : null,
+          topicParam ? `Focus: ${topicParam}` : null,
+        ]
+          .filter(Boolean)
+          .join(" | ");
+
+        setFormData((prev) => ({
+          ...prev,
+          service: normalized,
+          message:
+            prev.message ||
+            (normalized === "data-entry-services" && extra
+              ? `Inquiry for Data Entry Services (${extra}). Please share onboarding steps and free sample availability.`
+              : prev.message),
+        }));
+      }
+    }
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -244,6 +288,7 @@ export function ContactForm() {
                 <option value="mobile-app-development">Mobile App Development</option>
                 <option value="graphic-design">Graphic Design</option>
                 <option value="digital-marketing">Digital Marketing &amp; SEO</option>
+                <option value="data-entry-services">Data Entry &amp; Excel Management</option>
                 <option value="ai-development">AI Agent &amp; Automation</option>
                 <option value="full-solution">Complete Digital Solution</option>
               </select>

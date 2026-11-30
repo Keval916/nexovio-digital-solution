@@ -26,6 +26,7 @@ import {
   Briefcase,
   HelpCircle,
   Users,
+  FileSpreadsheet,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -83,6 +84,14 @@ const ALL_SERVICES = [
     description: "Technical SEO, search visibility & organic growth roadmaps",
     icon: TrendingUp,
     category: "Growth",
+  },
+  {
+    name: "Data Entry & Excel Management",
+    href: "/services/data-entry-services",
+    description: "Excel sheets, client CRM data, PDF digitization & catalogs from $4/hr",
+    icon: FileSpreadsheet,
+    category: "Operations • From $4/hr",
+    isWide: true,
   },
 ];
 
@@ -471,21 +480,25 @@ export function Header() {
                           onClick={() => setActiveDropdown(null)}
                           className="text-xs font-bold uppercase tracking-wider text-brand-cyan hover:text-brand-electric dark:hover:text-white flex items-center gap-1 transition-colors"
                         >
-                          <span>Explore All 6 Services</span>
+                          <span>Explore All Services</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
 
-                      {/* 6 Core Services: 2-Column Spacious Grid */}
+                      {/* Core Services: 2-Column Spacious Grid */}
                       <div className="grid grid-cols-2 gap-3">
                         {ALL_SERVICES.map((svc) => {
                           const Icon = svc.icon;
+                          const isWide = "isWide" in svc && Boolean(svc.isWide);
                           return (
                             <Link
                               key={svc.name}
                               href={svc.href}
                               onClick={() => setActiveDropdown(null)}
-                              className="flex items-start gap-3.5 p-3 rounded-xl hover:bg-slate-100/90 dark:hover:bg-white/5 border border-slate-100 dark:border-white/5 hover:border-brand-cyan/40 transition-all duration-200 group bg-slate-50/50 dark:bg-white/[0.02]"
+                              className={cn(
+                                "flex items-start gap-3.5 p-3 rounded-xl hover:bg-slate-100/90 dark:hover:bg-white/5 border border-slate-100 dark:border-white/5 hover:border-brand-cyan/40 transition-all duration-200 group bg-slate-50/50 dark:bg-white/[0.02]",
+                                isWide && "col-span-2 border-brand-cyan/25 bg-brand-cyan/[0.04]"
+                              )}
                             >
                               <div className="p-2.5 rounded-lg bg-white dark:bg-surface-subtle border border-slate-200/80 dark:border-white/10 group-hover:border-brand-cyan/50 group-hover:bg-brand-cyan/10 text-slate-600 dark:text-muted group-hover:text-brand-cyan transition-all shrink-0">
                                 <Icon className="w-4 h-4" />

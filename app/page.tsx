@@ -21,6 +21,9 @@ export const metadata = generatePageMetadata({
     "Next.js web development",
     "technical SEO services",
     "white-label web development partner",
+    "data entry services",
+    "Excel spreadsheet management",
+    "client CRM data management",
   ],
   path: "/",
 });

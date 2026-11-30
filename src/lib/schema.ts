@@ -52,6 +52,8 @@ export function getOrganizationSchema() {
       "Generative AI & LLM Solutions",
       "AI Chatbots & Conversational AI Systems",
       "AI Automation Solutions & Workflow Orchestration",
+      "Data Entry Services",
+      "Excel Spreadsheet & Client CRM Data Management",
     ],
     contactPoint: {
       "@type": "ContactPoint",
@@ -150,6 +152,14 @@ export function getOrganizationSchema() {
             "@type": "Service",
             name: "AI Automation Solutions",
             url: `${SITE_URL}/services/ai-automation-solutions`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Data Entry, Excel & Client Data Management Services",
+            url: `${SITE_URL}/services/data-entry-services`,
           },
         },
       ],

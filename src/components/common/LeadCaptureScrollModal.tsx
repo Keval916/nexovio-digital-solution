@@ -102,6 +102,19 @@ const PAGE_OFFERS: Record<string, OfferConfig> = {
       "Get a clear roadmap for sustainable organic visibility.",
     ],
   },
+  "/services/data-entry-services": {
+    offerKey: "data-entry-sample",
+    eyebrow: "FREE 30-ROW DATA ENTRY SAMPLE",
+    headline: "Test Our Excel & Client Data Accuracy Risk-Free",
+    description:
+      "Send a sample sheet or CRM formatting brief and receive up to 30 cleaned, verified rows plus a transparent hourly estimate before paying a dollar.",
+    ctaText: "Request Free Pilot Sample",
+    benefits: [
+      "99.9% double-verified Excel & CRM data accuracy.",
+      "Transparent USD hourly pricing starting from $4/hr.",
+      "Mutual NDA confidentiality & daily timesheet logs.",
+    ],
+  },
 };
 
 const GOAL_OPTIONS = [

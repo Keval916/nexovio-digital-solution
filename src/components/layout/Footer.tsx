@@ -183,6 +183,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/services/data-entry-services" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
+                    Data Entry Services
+                  </Link>
+                </li>
+                <li>
                   <Link href="/services/ai-development" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
                     <span>AI Development</span>
                   </Link>

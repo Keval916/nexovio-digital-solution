@@ -65,4 +65,10 @@ export const GLOBAL_FAQS: GlobalFaq[] = [
       "We build AI solutions with strict data isolation, zero-retention foundation model APIs, role-based access control, and comprehensive audit logs so that your proprietary business data is never used to train public models.",
     category: "Responsible AI",
   },
+  {
+    question: "Do you provide data entry, Excel management, and client CRM data services?",
+    answer:
+      "Yes. Nexovio offers dedicated data entry services in USD starting at $4/hour ($4, $6, and $8/hr plans), including Excel spreadsheet cleanup and formulas, client CRM database management (HubSpot, Salesforce, Zoho), PDF-to-Excel conversion, and e-commerce catalog entry with 99.9% dual-verified QA accuracy and NDA protection.",
+    category: "Data Entry",
+  },
 ];

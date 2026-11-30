@@ -28,6 +28,7 @@ import {
   BookOpen,
   Users,
   Check,
+  FileSpreadsheet,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -36,6 +37,7 @@ import { Card } from "@/components/ui/Card";
 import { AnimateOnScroll, GSAPSection } from "@/components/ui/AnimateOnScroll";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FreeAuditSection } from "@/src/components/sections/FreeAuditSection";
+import { DataEntryServicesSection } from "@/src/components/sections/DataEntryServicesSection";
 
 // ==========================================
 // DATA CONSTANTS & COLLECTIONS
@@ -611,6 +613,7 @@ function TypewriterHeading() {
 const HERO_CAPABILITIES_TICKER = [
   { label: "AI Development", icon: Bot },
   { label: "Custom Web Development", icon: Code2 },
+  { label: "Data Entry & Excel Management", icon: FileSpreadsheet },
   { label: "Web Design", icon: Palette },
   { label: "UI/UX Design", icon: Layers },
   { label: "E-Commerce Solutions", icon: ShoppingBag },
@@ -1702,6 +1705,9 @@ export default function Homepage({ initialArticles }: { initialArticles?: any[] 
 
       {/* 03. Solutions for Your Business (6 High-Impact Visual Cards) */}
       <WorkflowSolutionsSection />
+
+      {/* 03.5 Dedicated Data Entry, Excel & Client Data Management + Hourly Pricing */}
+      <DataEntryServicesSection />
 
       {/* 04. Key Impact Metrics Bar */}
       <ImpactMetricsSection />

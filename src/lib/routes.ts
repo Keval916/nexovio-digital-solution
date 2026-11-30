@@ -19,6 +19,7 @@ export const ROUTES = [
   "/services/mobile-app-development",
   "/services/seo-digital-marketing",
   "/services/graphic-design",
+  "/services/data-entry-services",
   "/services/ai-development",
   "/services/generative-ai-development",
   "/services/ai-agent-development",

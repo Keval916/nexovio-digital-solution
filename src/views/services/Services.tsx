@@ -18,6 +18,7 @@ import {
   Workflow,
   MessageSquareCode,
   Wand2,
+  FileSpreadsheet,
 } from "lucide-react";
 import { Breadcrumbs } from "@/src/components/layout/Breadcrumbs";
 import { Button } from "@/src/components/ui/Button";
@@ -146,6 +147,24 @@ const CORE_SERVICES: CoreService[] = [
     iconColor: "text-teal-600 dark:text-teal-400",
     image: "/images/services/services-seo.jpg",
     href: "/services/seo-digital-marketing",
+  },
+  {
+    id: "data-entry-services",
+    slug: "data-entry-services",
+    title: "Data Entry & Client Data Services",
+    description:
+      "Dedicated Excel spreadsheet management, client CRM record hygiene, PDF-to-Excel conversion, and e-commerce catalog entry with transparent USD hourly rates from $4/hr.",
+    bullets: [
+      "Excel Sheet & Formula Management",
+      "Client & CRM Database Updates",
+      "PDF / Invoice to Excel Conversion",
+      "Hourly Plans Starting at $4/hr",
+    ],
+    icon: FileSpreadsheet,
+    iconBg: "bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/50",
+    iconColor: "text-sky-600 dark:text-cyan-400",
+    image: "/images/services/data-entry/excel-spreadsheet-management-workspace.jpg",
+    href: "/services/data-entry-services",
   },
 ];
 
@@ -326,16 +345,19 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          {/* 6 Service Cards Grid (2 cols x 3 rows) */}
+          {/* Service Cards Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             {CORE_SERVICES.map((service) => {
               const Icon = service.icon;
+              const isFullSpan = service.id === "data-entry-services";
 
               return (
                 <div
                   key={service.id}
                   id={service.slug}
-                  className="rounded-2xl sm:rounded-3xl border border-border-subtle bg-surface-elevated/80 hover:bg-surface-elevated backdrop-blur-sm p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-brand-bright/40 transition-all duration-300 flex flex-col justify-between group"
+                  className={`rounded-2xl sm:rounded-3xl border border-border-subtle bg-surface-elevated/80 hover:bg-surface-elevated backdrop-blur-sm p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-brand-bright/40 transition-all duration-300 flex flex-col justify-between group ${
+                    isFullSpan ? "lg:col-span-2 border-brand-cyan/30" : ""
+                  }`}
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-stretch h-full">
                     {/* Left Column: Icon, Title, Description, Bullets, Link */}
