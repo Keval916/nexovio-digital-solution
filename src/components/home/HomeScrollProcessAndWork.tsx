@@ -569,7 +569,13 @@ export function StickyMethodologyShowcase() {
                     sizes="(max-width: 1280px) 48vw, 600px"
                     className="object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/30 to-transparent" />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-slate-950/15"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(2, 6, 23, 0.94) 0%, rgba(2, 6, 23, 0.52) 48%, rgba(2, 6, 23, 0.14) 100%)",
+                    }}
+                  />
                 </motion.div>
               </AnimatePresence>
 

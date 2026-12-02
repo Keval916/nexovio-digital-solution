@@ -109,7 +109,13 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
               sizes="(max-width: 1280px) 100vw, 1280px"
               className="object-cover object-center opacity-35"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/88 to-slate-950/80" />
+            <div
+              className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/90 to-slate-950/80"
+              style={{
+                background:
+                  "linear-gradient(95deg, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.88) 55%, rgba(2, 6, 23, 0.80) 100%)",
+              }}
+            />
           </div>
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

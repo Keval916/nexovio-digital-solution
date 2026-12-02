@@ -365,7 +365,7 @@ export function HeroEditorialSection({
               <span>Nexovio Studio • Engineering &amp; Applied AI</span>
             </motion.div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[3.15rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+            <h1 className="text-3xl sm:text-4xl lg:text-[3.15rem] font-extrabold tracking-tight text-slate-900 dark:text-white !leading-[1.1]">
               Custom Web Development Company for{" "}
               <span className="bg-gradient-brand bg-clip-text text-transparent">
                 Web Apps &amp; AI Automation
@@ -942,16 +942,25 @@ export function FullBleedHumanBanner() {
             alt="Nexovio engineering and product specialists collaborating over live project dashboards"
             fill
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-center brightness-90"
           />
         </div>
 
+        {/* Multi-layer directional dark scrim for crisp AAA text contrast in both Light and Dark themes */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/76 to-slate-950/68 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-slate-950/50 via-slate-950/65 to-slate-950/70 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(95deg, rgba(2, 6, 23, 0.60) 0%, rgba(2, 6, 23, 0.68) 52%, rgba(2, 6, 23, 0.61) 100%)",
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-slate-950/75 pointer-events-none"
           aria-hidden="true"
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             <motion.div
               initial={{ opacity: 0.9, y: 24 }}
@@ -960,15 +969,15 @@ export function FullBleedHumanBanner() {
               transition={{ duration: 0.6 }}
               className="lg:col-span-7 space-y-6"
             >
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-white/10 keep-bg border border-brand-cyan/40 text-brand-cyan backdrop-blur-md">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-slate-950/80 keep-dark border border-brand-cyan/50 text-brand-cyan backdrop-blur-md shadow-sm">
                 ONE SENIOR STUDIO • ZERO ACCOUNT LAYERS
               </span>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white keep-white leading-[1.12]">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white keep-white leading-[1.12] drop-shadow-sm">
                 Real Senior Strategists, Designers &amp; Engineers Working Side-by-Side
               </h2>
 
-              <p className="text-base sm:text-lg text-slate-200 keep-slate max-w-2xl leading-relaxed">
+              <p className="text-base sm:text-lg text-slate-100 keep-slate max-w-2xl leading-relaxed">
                 We don&apos;t hand projects down through anonymous tiers. You collaborate directly with the people designing your interfaces, writing clean production TypeScript, and validating search rankings.
               </p>
 
@@ -986,11 +995,11 @@ export function FullBleedHumanBanner() {
                 </Button>
                 <Button
                   href="/about"
-                  variant="secondary"
+                  variant="outline"
                   size="lg"
                   trackingName="fullbleed_about_nexovio"
                   trackingLocation="fullbleed_studio_banner"
-                  className="bg-white/10 keep-bg text-white keep-white border-white/25 keep-border hover:bg-white/20"
+                  className="!bg-slate-900/90 keep-dark !text-white keep-white !border-white/30 keep-border hover:!bg-slate-800 hover:!border-brand-cyan/60 backdrop-blur-md"
                 >
                   About Nexovio Studio
                 </Button>
@@ -1035,22 +1044,24 @@ export function FullBleedHumanBanner() {
               ].map((stat) => (
                 <div key={stat.label} className="group">
                   <MagneticSpotlightCard
-                    className="p-5 rounded-2xl bg-slate-950/75 keep-dark backdrop-blur-lg border border-white/15 keep-border h-full"
+                    className="p-5 rounded-2xl bg-slate-950/90 keep-dark backdrop-blur-xl border border-white/20 keep-border shadow-2xl h-full"
                     spotlightColor="rgba(0, 198, 255, 0.25)"
                   >
-                    <div className="text-2xl sm:text-3xl font-extrabold font-mono text-brand-cyan">
-                      <AnimatedMetricValue
-                        prefix={stat.prefix}
-                        target={stat.target}
-                        suffix={stat.suffix}
-                        decimals={stat.decimals}
-                      />
-                    </div>
-                    <div className="text-xs sm:text-sm font-bold text-white keep-white mt-1">
-                      {stat.label}
-                    </div>
-                    <div className="text-[11px] text-slate-300 keep-slate mt-0.5">
-                      {stat.note}
+                    <div className="relative z-20">
+                      <div className="text-2xl sm:text-3xl font-extrabold font-mono text-brand-cyan">
+                        <AnimatedMetricValue
+                          prefix={stat.prefix}
+                          target={stat.target}
+                          suffix={stat.suffix}
+                          decimals={stat.decimals}
+                        />
+                      </div>
+                      <div className="text-xs sm:text-sm font-bold text-white keep-white mt-1">
+                        {stat.label}
+                      </div>
+                      <div className="text-[11px] text-slate-200 keep-slate mt-0.5">
+                        {stat.note}
+                      </div>
                     </div>
                   </MagneticSpotlightCard>
                 </div>

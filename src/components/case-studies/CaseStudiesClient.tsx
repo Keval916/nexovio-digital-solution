@@ -469,7 +469,7 @@ export function CaseStudiesClient({ caseStudies }: CaseStudiesClientProps) {
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#010714]/95 via-[#020a1c]/88 to-[#010714]/95 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#010714]/95 via-[#020a1c]/90 to-[#010714]/95 pointer-events-none" />
           <div className="absolute inset-0 bg-slate-950/40 pointer-events-none" />
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-brand-cyan/15 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-10 w-96 h-96 bg-brand-electric/15 rounded-full blur-3xl pointer-events-none" />
