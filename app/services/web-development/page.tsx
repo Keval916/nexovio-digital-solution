@@ -3,20 +3,17 @@ import WebDevelopment from "@/src/views/services/WebDevelopment";
 import { generatePageMetadata } from "@/src/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Custom Web Development Services & Web Applications | Nexovio",
+  title: "Custom Web Development Services | Scalable Web Apps | Nexovio",
   description:
-    "Custom web development services for high-performance business websites, ecommerce storefronts, and full-stack web applications built with Next.js, React, and scalable APIs.",
+    "Custom web development services for Next.js web applications, SaaS portals, WordPress systems, and API integrations engineered for Core Web Vitals speed.",
   keywords: [
     "custom web development services",
-    "business websites",
-    "web applications",
-    "custom web development company",
-    "Next.js web development",
-    "React web development",
-    "ecommerce website development",
-    "headless CMS architecture",
+    "custom website development",
+    "Next.js development company",
+    "WordPress development services",
+    "web application development",
     "API integration services",
-    "full stack web development",
+    "enterprise web development",
   ],
   path: "/services/web-development",
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   Sparkles,
   Gauge,
@@ -98,14 +99,20 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="relative rounded-3xl p-6 sm:p-10 lg:p-12 border border-brand-cyan/35 bg-gradient-to-br from-white/90 via-slate-50/80 to-white/95 dark:from-[#071328]/95 dark:via-[#050D1C]/95 dark:to-[#091B38]/95 shadow-[0_20px_60px_rgba(0,198,255,0.08)] backdrop-blur-xl">
-          {/* Top highlight line */}
-          <div
-            aria-hidden="true"
-            className="absolute top-0 left-10 right-10 h-[2px] bg-gradient-to-r from-transparent via-brand-cyan to-transparent opacity-80"
-          />
+        <div className="relative rounded-[2rem] overflow-hidden p-6 sm:p-10 lg:p-12 border border-brand-cyan/35 bg-slate-950 keep-dark shadow-2xl">
+          {/* Background Human Specialist Studio Photo */}
+          <div className="absolute inset-0 pointer-events-none">
+            <Image
+              src="/images/home/free-website-audit-workspace.webp"
+              alt="Web performance specialist analyzing Lighthouse Core Web Vitals scores on laptop"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover object-center opacity-35"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/88 to-slate-950/80" />
+          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Column: Value Proposition & Teardown points */}
             <div className="lg:col-span-7 space-y-6 text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan text-xs font-mono font-bold uppercase tracking-wider">
@@ -114,46 +121,46 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
               </div>
 
               <div className="space-y-3">
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white keep-white tracking-tight leading-tight">
                   Request a Free Technical &amp;{" "}
                   <span className="bg-gradient-brand bg-clip-text text-transparent">
                     Core Web Vitals Audit
                   </span>
                 </h2>
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                <p className="text-sm sm:text-base text-slate-200 keep-slate leading-relaxed font-normal">
                   Wondering why your website gets traffic but not enough qualified inquiries? Takes 60 seconds to submit. Our senior engineering team conducts an in-depth review combining automated Core Web Vitals telemetry with manual architecture and conversion analysis, delivering an actionable roadmap directly to your inbox within 24 business hours.
                 </p>
               </div>
 
               {/* 4 Diagnostic Pillars */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-                <div className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.03]">
+                <div className="flex items-start gap-2.5 p-3 rounded-xl border border-white/15 keep-border bg-white/5 keep-bg backdrop-blur-md">
                   <CheckCircle2 className="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
-                  <span className="text-xs text-slate-700 dark:text-slate-200 font-medium">
+                  <span className="text-xs text-slate-100 keep-slate font-medium">
                     Sub-second LCP &amp; Core Web Vitals speed analysis
                   </span>
                 </div>
-                <div className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.03]">
+                <div className="flex items-start gap-2.5 p-3 rounded-xl border border-white/15 keep-border bg-white/5 keep-bg backdrop-blur-md">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span className="text-xs text-slate-700 dark:text-slate-200 font-medium">
+                  <span className="text-xs text-slate-100 keep-slate font-medium">
                     Technical SEO crawlability, schema &amp; indexing check
                   </span>
                 </div>
-                <div className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.03]">
+                <div className="flex items-start gap-2.5 p-3 rounded-xl border border-white/15 keep-border bg-white/5 keep-bg backdrop-blur-md">
                   <CheckCircle2 className="w-4 h-4 text-brand-bright shrink-0 mt-0.5" />
-                  <span className="text-xs text-slate-700 dark:text-slate-200 font-medium">
+                  <span className="text-xs text-slate-100 keep-slate font-medium">
                     Mobile user journey &amp; lead form drop-off friction
                   </span>
                 </div>
-                <div className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.03]">
+                <div className="flex items-start gap-2.5 p-3 rounded-xl border border-white/15 keep-border bg-white/5 keep-bg backdrop-blur-md">
                   <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-                  <span className="text-xs text-slate-700 dark:text-slate-200 font-medium">
+                  <span className="text-xs text-slate-100 keep-slate font-medium">
                     AI automation &amp; customer self-service viability
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 pt-2 text-xs text-muted font-mono">
+              <div className="flex items-center gap-4 pt-2 text-xs text-slate-300 keep-slate font-mono">
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   <span>100% Confidential</span>
@@ -180,7 +187,7 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-sm mx-auto">
                         Our engineering team is analyzing{" "}
                         <strong className="text-brand-cyan font-mono">{url}</strong>. You will receive your complete technical performance report at{" "}
-                        <strong className="text-white font-mono">{email}</strong> within 24 hours.
+                        <strong className="text-slate-900 dark:text-white font-mono">{email}</strong> within 24 hours.
                       </p>
                     </div>
                     <button

@@ -3,20 +3,17 @@ import UiUxDesign from "@/src/views/services/UiUxDesign";
 import { generatePageMetadata } from "@/src/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "UI/UX Design Services, SaaS Product Design & Prototyping | Nexovio",
+  title: "UI/UX Design Services | SaaS Product & Figma Systems | Nexovio",
   description:
-    "Research-led UI/UX design services for SaaS platforms, mobile apps, and business websites. Wireframing, Figma prototyping, usability audits, and scalable design systems.",
+    "End-to-end UI/UX design services including UX research, wireframing, Figma interactive prototyping, and SaaS product design systems built for user retention.",
   keywords: [
     "UI/UX design services",
     "SaaS product design",
-    "website UX",
+    "UX research",
     "Figma prototyping",
-    "UI UX design agency",
-    "product design agency",
-    "design system services",
-    "usability testing",
-    "interaction design",
-    "web application UX design",
+    "user interface design",
+    "product design services",
+    "UX design for web applications",
   ],
   path: "/services/ui-ux-design",
 });

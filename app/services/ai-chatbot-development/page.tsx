@@ -3,25 +3,16 @@ import AiChatbotDevelopment from "@/src/views/services/AiChatbotDevelopment";
 import { generatePageMetadata } from "@/src/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "AI Chatbot Development Services | Conversational AI | Nexovio",
+  title: "AI Chatbot Development Services | Omnichannel Support | Nexovio",
   description:
-    "Build custom AI chatbots with RAG knowledge grounding, WhatsApp integration & CRM connectivity. 24/7 intelligent conversational bots by Nexovio.",
+    "Custom AI chatbot development for web chat, WhatsApp & helpdesks. Grounded in your knowledge base to answer support questions and qualify inbound leads.",
   keywords: [
     "AI chatbot development services",
     "custom AI chatbot development",
-    "conversational AI chatbots",
-    "enterprise AI chatbots",
-    "RAG AI chatbots",
-    "customer support AI chatbot",
-    "omnichannel chatbot development",
     "WhatsApp AI chatbot integration",
-    "e-commerce AI chatbot",
+    "conversational AI support bot",
     "lead qualification chatbot",
-    "internal helpdesk AI chatbot",
-    "voice conversational AI bot",
-    "AI chatbot company",
-    "LLM chatbot development",
-    "intelligent virtual assistant development",
+    "RAG support assistant",
   ],
   path: "/services/ai-chatbot-development",
 });

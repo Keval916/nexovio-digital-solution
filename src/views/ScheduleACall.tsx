@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import {
   Calendar,
@@ -26,7 +26,7 @@ import { Card } from "@/src/components/ui/Card";
 import { FaqSection } from "@/src/components/sections/FaqSection";
 import { SITE_NAME, SITE_URL } from "@/src/lib/seo";
 import { getBreadcrumbSchema } from "@/src/lib/schema";
-import { trackContactClick } from "@/src/lib/analytics";
+import { trackContactClick, trackCtaClick, trackFormSubmit } from "@/src/lib/analytics";
 
 // ==========================================
 // CALL AGENDA PILLARS
@@ -113,6 +113,17 @@ const SCHEDULE_CALL_FAQS = [
 // ==========================================
 
 export default function ScheduleCallPage() {
+  useEffect(() => {
+    const handleCalendlyMessage = (e: MessageEvent) => {
+      if (e.origin !== "https://calendly.com") return;
+      if (e.data && e.data.event === "calendly.event_scheduled") {
+        trackFormSubmit("calendly_discovery_call", "discovery_call");
+      }
+    };
+    window.addEventListener("message", handleCalendlyMessage);
+    return () => window.removeEventListener("message", handleCalendlyMessage);
+  }, []);
+
   const breadcrumbsSchema = getBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Schedule a Call", url: "/schedule-a-call" },
@@ -121,11 +132,13 @@ export default function ScheduleCallPage() {
   const contactSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
+    "@id": `${SITE_URL}/schedule-a-call#webpage`,
     name: "Schedule a Discovery Call with Nexovio Digital Solutions",
     description:
       "Book a 30-minute technical discovery call to discuss software engineering, mobile apps, web applications, and UI/UX design.",
     url: `${SITE_URL}/schedule-a-call`,
     mainEntity: {
+      "@id": `${SITE_URL}/#organization`,
       "@type": "Organization",
       name: SITE_NAME,
       url: SITE_URL,
@@ -152,7 +165,7 @@ export default function ScheduleCallPage() {
       />
 
       {/* Full-width Breadcrumb Stripe Touching Header */}
-      <Breadcrumbs items={[{ name: "Schedule a Call", url: "/schedule-a-call" }]} />
+      <Breadcrumbs items={[{ name: "Schedule a Call", url: "/schedule-a-call" }]} renderSchema={false} />
 
       <section className="pt-8 sm:pt-10 pb-16 sm:pb-20 bg-background relative overflow-hidden">
         {/* Background Visual Effects */}
@@ -226,6 +239,13 @@ export default function ScheduleCallPage() {
                   href="https://calendly.com/nexoviodigitalsolutions-info/30min?back=1"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackCtaClick(
+                      "calendly_external_open",
+                      "schedule_a_call_toolbar",
+                      "https://calendly.com/nexoviodigitalsolutions-info/30min?back=1"
+                    )
+                  }
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:underline transition-colors"
                 >
                   <span>Open Calendly in Full Window</span>

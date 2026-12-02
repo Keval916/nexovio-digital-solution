@@ -122,14 +122,6 @@ export function ContactForm() {
 
       if (res.ok && result.success !== false) {
         trackFormSubmit("contact_page_form", formData.service);
-
-        if (typeof window !== "undefined") {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-            event: "generate_lead",
-          });
-        }
-
         setSubmitStatus("success");
         setFormData(INITIAL_FORM);
       } else {

@@ -125,9 +125,9 @@ export default function ContactPage() {
               </div>
 
               <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12]">
-                Let’s Build Something{" "}
+                Contact Nexovio Digital Solutions to{" "}
                 <span className="bg-gradient-brand bg-clip-text text-transparent">
-                  Great Together
+                  Discuss Your Project
                 </span>
               </h1>
 

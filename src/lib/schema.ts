@@ -1,12 +1,17 @@
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, BRAND_LOGO_SQUARE } from "./seo";
 
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
 export function getOrganizationSchema() {
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@nexoviodigitalsolutions.com";
   const contactPhone = process.env.NEXT_PUBLIC_PHONE || "+91-6351312234";
+  const instagramUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/nexovio.web/";
 
   return {
     "@context": "https://schema.org",
     "@type": ["Organization", "ProfessionalService"],
+    "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}${BRAND_LOGO_SQUARE}`,
@@ -23,7 +28,7 @@ export function getOrganizationSchema() {
       "https://twitter.com/nexovio",
       "https://github.com/nexovio",
       "https://www.facebook.com/nexoviodigitalsolutions",
-      "https://www.instagram.com/nexoviodigitalsolutions",
+      instagramUrl,
     ],
     areaServed: [
       { "@type": "Place", name: "Worldwide" },
@@ -158,6 +163,22 @@ export function getOrganizationSchema() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
+            name: "E-Commerce Website Development Services",
+            url: `${SITE_URL}/services/ecommerce-development`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "AI Search & RAG Development Services",
+            url: `${SITE_URL}/services/ai-search-rag`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
             name: "Data Entry, Excel & Client Data Management Services",
             url: `${SITE_URL}/services/data-entry-services`,
           },
@@ -167,16 +188,45 @@ export function getOrganizationSchema() {
   };
 }
 
+/**
+ * Generates WebPage + SpeakableSpecification JSON-LD for Answer Engine Optimization (AEO/GEO).
+ */
+export function getWebPageSpeakableSchema(title: string, description: string, url: string) {
+  const fullUrl = url.startsWith("http") ? url : `${SITE_URL}${url}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${fullUrl}#webpage`,
+    name: `${title} | ${SITE_NAME}`,
+    description,
+    url: fullUrl,
+    isPartOf: {
+      "@id": WEBSITE_ID,
+    },
+    about: {
+      "@id": ORGANIZATION_ID,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", ".aeo-summary"],
+    },
+  };
+}
+
 export function getWebSiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: SITE_NAME,
     url: SITE_URL,
     image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
     description:
       "Modern digital experiences built to move your business forward through custom web development, UI/UX design, and digital marketing.",
     inLanguage: "en-US",
+    publisher: {
+      "@id": ORGANIZATION_ID,
+    },
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -192,45 +242,36 @@ export function getAboutPageSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "AboutPage",
+    "@id": `${SITE_URL}/about#webpage`,
     name: `About Us | ${SITE_NAME}`,
     url: `${SITE_URL}/about`,
     image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
     description:
       "Learn why Nexovio Digital Solutions exists, our software engineering philosophy, core values, and collaboration methodology.",
+    isPartOf: {
+      "@id": WEBSITE_ID,
+    },
     mainEntity: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}${BRAND_LOGO_SQUARE}`,
-      image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+      "@id": ORGANIZATION_ID,
     },
   };
 }
 
 export function getContactPageSchema() {
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@nexoviodigitalsolutions.com";
-  const contactPhone = process.env.NEXT_PUBLIC_PHONE || "+91-6351312234";
-
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
+    "@id": `${SITE_URL}/contact#webpage`,
     name: `Contact Us & Project Consultation | ${SITE_NAME}`,
     url: `${SITE_URL}/contact`,
     image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
     description:
       "Initiate a project consultation with Nexovio Digital Solutions for custom web development, UI/UX design, or technical SEO.",
+    isPartOf: {
+      "@id": WEBSITE_ID,
+    },
     mainEntity: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}${BRAND_LOGO_SQUARE}`,
-      image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "customer service",
-        email: contactEmail,
-        ...(contactPhone ? { telephone: contactPhone } : {}),
-      },
+      "@id": ORGANIZATION_ID,
     },
   };
 }
@@ -244,10 +285,17 @@ export function getCollectionPageSchema(name: string, description: string, url: 
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
+    "@id": `${fullUrl}#webpage`,
     name: `${name} | ${SITE_NAME}`,
     url: fullUrl,
     image: fullImageUrl,
     description,
+    isPartOf: {
+      "@id": WEBSITE_ID,
+    },
+    publisher: {
+      "@id": ORGANIZATION_ID,
+    },
   };
 }
 
@@ -258,9 +306,17 @@ export interface BreadcrumbItem {
 
 export function getBreadcrumbSchema(items: BreadcrumbItem[]) {
   const cleanSiteUrl = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+  const lastItem = items[items.length - 1];
+  const lastUrl = lastItem
+    ? lastItem.url.startsWith("http")
+      ? lastItem.url
+      : `${cleanSiteUrl}${lastItem.url.startsWith("/") ? lastItem.url : `/${lastItem.url}`}`
+    : cleanSiteUrl;
+
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${lastUrl}#breadcrumb`,
     itemListElement: items.map((item, index) => {
       const fullUrl = item.url.startsWith("http")
         ? item.url
@@ -292,15 +348,21 @@ export function getServiceSchema({ name, description, url, serviceType, image }:
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${fullUrl}#service`,
     serviceType,
     name,
     description,
     provider: {
+      "@id": ORGANIZATION_ID,
       "@type": "Organization",
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}${BRAND_LOGO_SQUARE}`,
       image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": fullUrl,
     },
     url: fullUrl,
     image: fullImageUrl,
@@ -334,10 +396,12 @@ export function getArticleSchema({
   const fullImageUrl = image
     ? (image.startsWith("http") ? image : `${SITE_URL}${image}`)
     : `${SITE_URL}${DEFAULT_OG_IMAGE}`;
+  const isOrgAuthor = authorName.toLowerCase().includes("nexovio");
 
   return {
     "@context": "https://schema.org",
     "@type": schemaType,
+    "@id": `${fullUrl}#article`,
     headline: title,
     description,
     url: fullUrl,
@@ -346,11 +410,12 @@ export function getArticleSchema({
     datePublished: publishedAt,
     dateModified: updatedAt || publishedAt,
     author: {
-      "@type": "Organization",
+      "@type": isOrgAuthor ? "Organization" : "Person",
       name: authorName,
       url: SITE_URL,
     },
     publisher: {
+      "@id": ORGANIZATION_ID,
       "@type": "Organization",
       name: SITE_NAME,
       url: SITE_URL,

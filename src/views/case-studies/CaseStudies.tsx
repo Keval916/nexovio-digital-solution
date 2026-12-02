@@ -21,7 +21,7 @@ import { SITE_URL } from "@/src/lib/seo";
 interface CaseStudyCardItem {
   id: string;
   slug: string;
-  category: "Web Development" | "Mobile Applications" | "SEO" | "UI/UX Design" | "AI & Automation";
+  category: "Web Development" | "Mobile Applications" | "SEO" | "UI/UX Design";
   title: string;
   description: string;
   image: string;
@@ -30,94 +30,74 @@ interface CaseStudyCardItem {
 
 const CASE_STUDY_LISTING_CARDS: CaseStudyCardItem[] = [
   {
-    id: "healthcare-platform",
+    id: "lumina-health-patient-experience",
     slug: "lumina-health-patient-experience",
-    category: "Web Development",
-    title: "Modernizing a Healthcare Platform for Better Patient Engagement",
+    category: "UI/UX Design",
+    title: "Accessible Telemedicine Patient Portal for Lumina Health",
     description:
-      "We built a scalable, user-friendly web application for a leading healthcare provider, improving patient engagement and operational efficiency.",
+      "WCAG 2.1 AA patient intake portal and telemedicine booking redesign cutting registration drop-off by 46% with a 98.2% completion rate and 78s average booking time.",
     image: "/images/case-studies/hub/healthcare-platform-patient-engagement-hd.jpg",
-    alt: "Modernizing a healthcare web platform shown on laptop desk by Nexovio",
+    alt: "Lumina Health accessible telemedicine patient portal shown on laptop desk by Nexovio",
   },
   {
-    id: "retail-mobile-app",
+    id: "fintech-mobile-app",
     slug: "fintech-mobile-app",
     category: "Mobile Applications",
-    title: "Building a Feature-Rich Mobile App for a Retail Brand",
+    title: "Cross-Platform Mobile Banking & Biometric KYC App for Strata Financial",
     description:
-      "We developed a seamless mobile experience that increased customer retention and drove higher sales for a growing retail brand.",
+      "Unified React Native mobile banking app with sub-90s biometric KYC verification, achieving a +42% onboarding completion lift and 4.8★ App Store rating.",
     image: "/images/case-studies/hub/retail-mobile-app-feature-rich-hd.jpg",
-    alt: "Hand holding feature-rich retail and fintech mobile app interface designed by Nexovio",
+    alt: "Strata Financial mobile banking and biometric KYC application interface designed by Nexovio",
   },
   {
-    id: "saas-seo-growth",
+    id: "b2b-digital-platform",
     slug: "b2b-digital-platform",
-    category: "SEO",
-    title: "Boosting Organic Traffic for a SaaS Company",
+    category: "Web Development",
+    title: "Enterprise Cloud Portal & Programmatic SEO for Apex Cloud Systems",
     description:
-      "Our SEO strategy helped a SaaS business achieve 3x growth in organic traffic and significantly improve search rankings.",
+      "Next.js edge platform and programmatic SaaS landing architecture delivering +310% organic traffic, +240% qualified demo signups, and 0.8s LCP in four months.",
     image: "/images/case-studies/hub/saas-organic-traffic-seo-growth-hd.jpg",
-    alt: "Boosting organic traffic for enterprise SaaS company with analytics dashboard on laptop",
-  },
-  {
-    id: "digital-platform-uiux",
-    slug: "inside-injury",
-    category: "UI/UX Design",
-    title: "Redesigning a Digital Platform for Better User Experience",
-    description:
-      "We refreshed the UI/UX of a complex platform, resulting in higher user satisfaction and increased product adoption.",
-    image: "/images/case-studies/hub/digital-platform-ui-ux-redesign-hd.jpg",
-    alt: "Redesigning digital platform UI/UX wireframes and user journey maps on modern workstation by Nexovio",
-  },
-  {
-    id: "logistics-ai-automation",
-    slug: "pulse-logistics-organic-growth-engine",
-    category: "AI & Automation",
-    title: "Implementing AI-Powered Automation for a Logistics Company",
-    description:
-      "We introduced AI-driven automation to streamline operations, reduce manual work, and improve forecast accuracy.",
-    image: "/images/case-studies/hub/logistics-ai-powered-automation-hd.jpg",
-    alt: "Implementing AI-powered automation workflows and neural document processing for logistics by Nexovio",
-  },
-  {
-    id: "scalable-crm-bpo",
-    slug: "infiniti-home-comfort",
-    category: "Web Development",
-    title: "Creating a Scalable CRM for a Growing BPO",
-    description:
-      "We built a custom CRM solution to help the client manage customer interactions, improve efficiency, and scale operations seamlessly.",
-    image: "/images/case-studies/hub/scalable-crm-bpo-customer-support-hd.jpg",
-    alt: "Customer support specialist using custom scalable CRM solution on laptop in modern office by Nexovio",
-  },
-  {
-    id: "parts-connexion-ecommerce",
-    slug: "parts-connexion",
-    category: "Web Development",
-    title: "Building a High-Performance Website for Parts Connexion",
-    description:
-      "We designed and developed a modern, responsive website for Parts Connexion to enhance user experience and drive more qualified leads.",
-    image: "/images/case-studies/hub/parts-connexion-ecommerce-platform-hd.jpg",
-    alt: "Parts Connexion automotive e-commerce responsive website design shown on laptop and mobile screen by Nexovio",
-  },
-  {
-    id: "infiniti-home-comfort-hvac",
-    slug: "infiniti-home-comfort",
-    category: "Web Development",
-    title: "On-Demand HVAC Service Booking Platform for Infiniti Home Comfort",
-    description:
-      "We developed a high-converting digital platform with live technician dispatch and online appointment scheduling, driving a 210% increase in bookings.",
-    image: "/images/case-studies/hub/infiniti-home-comfort-hvac-booking-platform-hd.jpg",
-    alt: "Infiniti Home Comfort HVAC online booking and technician dispatch platform shown on laptop desk by Nexovio",
+    alt: "Apex Cloud Systems enterprise SaaS platform and SEO growth analytics on laptop",
   },
   {
     id: "inside-injury-legal-platform",
     slug: "inside-injury",
     category: "UI/UX Design",
-    title: "Digital Platform & Lead Acquisition System for Inside Injury",
+    title: "Legal Conversion Website & Intake UX Redesign for Inside Injury",
     description:
-      "A complete brand and digital transformation for a legal practice, featuring empathetic case evaluation funnels and a 180% surge in qualified claims.",
+      "Responsive conversion redesign and consultation flow driving +70% organic traffic, +55% qualified client inquiries, 0.8s mobile LCP, and 18.4% form abandonment.",
     image: "/images/case-studies/hub/inside-injury-legal-website-redesign-hd.jpg",
-    alt: "Inside Injury personal injury legal firm website redesign on modern workstation by Nexovio",
+    alt: "Inside Injury personal injury legal website redesign on modern workstation by Nexovio",
+  },
+  {
+    id: "pulse-logistics-organic-growth-engine",
+    slug: "pulse-logistics-organic-growth-engine",
+    category: "SEO",
+    title: "Programmatic Freight SEO & Quote Engine for Pulse Logistics",
+    description:
+      "Programmatic lane architecture covering 250+ freight corridors and instant rate estimation, driving +210% commercial freight leads and Top 3 rankings across 85+ lanes.",
+    image: "/images/case-studies/hub/logistics-ai-powered-automation-hd.jpg",
+    alt: "Pulse Logistics programmatic freight SEO and spot-rate estimator workspace by Nexovio",
+  },
+  {
+    id: "infiniti-home-comfort-hvac",
+    slug: "infiniti-home-comfort",
+    category: "Web Development",
+    title: "High-Speed HVAC Service Booking Platform for Infiniti Home Comfort",
+    description:
+      "Sub-second Next.js platform with real-time dispatch booking and local territory hubs delivering +185% organic leads, +54% online booking rate, and 0.7s page speed.",
+    image: "/images/case-studies/hub/infiniti-home-comfort-hvac-booking-platform-hd.jpg",
+    alt: "Infiniti Home Comfort HVAC online booking and technician dispatch platform shown on laptop desk by Nexovio",
+  },
+  {
+    id: "parts-connexion-ecommerce",
+    slug: "parts-connexion",
+    category: "Web Development",
+    title: "High-Performance Automotive E-Commerce Website for Parts Connexion",
+    description:
+      "Responsive automotive storefront overhaul featuring fast product filtering, 0.9s mobile LCP, +60% website traffic, and +45% more commercial inquiries.",
+    image: "/images/case-studies/hub/parts-connexion-ecommerce-platform-hd.jpg",
+    alt: "Parts Connexion automotive e-commerce responsive website design shown on laptop and mobile screen by Nexovio",
   },
 ];
 
@@ -125,9 +105,8 @@ const FILTER_TABS = [
   "All",
   "Web Development",
   "Mobile Applications",
-  "SEO",
   "UI/UX Design",
-  "AI & Automation",
+  "SEO",
 ] as const;
 
 type FilterTab = (typeof FILTER_TABS)[number];
@@ -225,7 +204,7 @@ export default function CaseStudiesPage() {
       />
 
       {/* Full-width Breadcrumb Stripe Touching Header */}
-      <Breadcrumbs items={[{ name: "Case Studies", url: "/case-studies" }]} />
+      <Breadcrumbs items={[{ name: "Case Studies", url: "/case-studies" }]} renderSchema={false} />
 
       {/* ================================================================== */}
       {/* 1. HERO SECTION (MATCHING THE REFERENCE MOCKUP)                    */}
@@ -318,7 +297,7 @@ export default function CaseStudiesPage() {
               <div className="relative w-full aspect-[16/10] sm:aspect-[16/9.5] rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 dark:border-white/10 bg-slate-100 dark:bg-slate-900">
                 <Image
                   src="/images/case-studies/hub/case-studies-hero-happy-client-team-project-success-hd.jpg"
-                  alt="Happy client and digital engineering lead celebrating successful project launch and measurable business growth results by Nexovio"
+                  alt="Nexovio engineering team and client reviewing successful digital product delivery"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 650px"

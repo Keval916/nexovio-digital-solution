@@ -2,28 +2,25 @@ import React from "react";
 import Home from "@/src/views/Home";
 import { generatePageMetadata } from "@/src/lib/seo";
 import { getStoredBlogArticlesAsync } from "@/src/lib/blog-storage";
+import { getWebPageSpeakableSchema } from "@/src/lib/schema";
 import type { BlogArticle } from "@/src/data/blog";
 
 export const revalidate = 60;
 
 export const metadata = generatePageMetadata({
-  title: "Custom Web Development & AI Automation Services | Nexovio",
+  title: "Custom Web Development Company | Web, App & AI | Nexovio",
   description:
-    "Build high-performance business websites, ecommerce platforms, and web applications with Nexovio. Strategy-led web development, responsive UI/UX, and practical AI automation.",
+    "Nexovio is a custom web development company building scalable websites, SaaS web apps, AI automation workflows, UI/UX design systems, and SEO growth platforms.",
   keywords: [
-    "custom web development",
-    "business website development",
-    "AI automation services",
-    "web development company",
-    "web application development",
-    "UI/UX design services",
-    "ecommerce development",
-    "Next.js web development",
-    "technical SEO services",
-    "white-label web development partner",
-    "data entry services",
-    "Excel spreadsheet management",
-    "client CRM data management",
+    "custom web development company",
+    "custom web application development",
+    "AI automation solutions",
+    "website design services",
+    "digital product development",
+    "SEO and digital growth",
+    "mobile app development",
+    "e-commerce website development",
+    "data entry outsourcing services",
   ],
   path: "/",
 });
@@ -35,5 +32,20 @@ export default async function Page() {
   } catch (err) {
     console.warn("[app/page.tsx] Stored articles lookup fallback:", err);
   }
-  return <Home initialArticles={articles} />;
+
+  const speakableSchema = getWebPageSpeakableSchema(
+    "Custom Web Development Company for Web Apps & AI Automation",
+    "Nexovio Digital Solutions builds custom websites, SaaS web applications, e-commerce stores, UI/UX systems, mobile apps, technical SEO, data operations, and production AI/RAG software.",
+    "/"
+  );
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
+      />
+      <Home initialArticles={articles} />
+    </>
+  );
 }

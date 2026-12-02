@@ -3,19 +3,16 @@ import WebDesign from "@/src/views/services/WebDesign";
 import { generatePageMetadata } from "@/src/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Professional Web Design & Responsive Website Design | Nexovio",
+  title: "Website Design Services | Conversion-Focused Redesign | Nexovio",
   description:
-    "Conversion-focused web design services for business websites and landing pages. Intuitive layouts, responsive interfaces, and modern brand visual systems.",
+    "Strategic website design services focused on conversion architecture, mobile responsiveness, trust hierarchy, and corporate redesigns built to generate leads.",
   keywords: [
-    "web design services",
+    "website design services",
+    "business website design",
     "responsive website design",
-    "professional web design",
-    "UI/UX design",
-    "conversion-focused design",
-    "custom web design",
+    "conversion-focused web design",
     "website redesign services",
-    "landing page design",
-    "e-commerce web design",
+    "corporate website design",
   ],
   path: "/services/web-design",
 });

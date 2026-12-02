@@ -3817,7 +3817,7 @@ export default function BlogAdmin() {
                         type="button"
                         onClick={() =>
                           insertCustomHtml(
-                            `<div class="blog-table-container"><table class="blog-table"><thead><tr><th>Evaluation Metric</th><th>Custom Next.js Stack</th><th>Traditional CMS / Builders</th></tr></thead><tbody><tr><td>Core Web Vitals</td><td>100/100 LCP &amp; Zero CLS</td><td>Degraded Script Bloat</td></tr><tr><td>SEO &amp; JSON-LD</td><td>Granular Edge Head Injection</td><td>Plugin Dependent</td></tr><tr><td>Edge Scalability</td><td>Auto-burst Serverless Shards</td><td>Single Server Choke Points</td></tr></tbody></table></div>`
+                            `<div class="blog-table-container"><table class="blog-table"><thead><tr><th>Evaluation Metric</th><th>Custom Next.js Stack</th><th>Traditional CMS / Builders</th></tr></thead><tbody><tr><td>Core Web Vitals</td><td>Sub-second LCP &amp; Zero CLS</td><td>Degraded Script Bloat</td></tr><tr><td>SEO &amp; JSON-LD</td><td>Granular Edge Head Injection</td><td>Plugin Dependent</td></tr><tr><td>Edge Scalability</td><td>Auto-burst Serverless Shards</td><td>Single Server Choke Points</td></tr></tbody></table></div>`
                           )
                         }
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-[#1769FF] hover:text-[#1769FF] hover:bg-blue-50/40 font-semibold text-[11px] transition-colors cursor-pointer shadow-2xs"
@@ -4399,7 +4399,7 @@ export default function BlogAdmin() {
                           type="button"
                           onClick={() =>
                             insertCustomHtml(
-                              `<blockquote class="blog-quote-emerald"><p>"Achieving perfect 100/100 Core Web Vitals guarantees superior organic search ranking retention."</p></blockquote><p><br></p>`
+                              `<blockquote class="blog-quote-emerald"><p>"Strong Core Web Vitals performance supports better search experience signals and user conversion."</p></blockquote><p><br></p>`
                             )
                           }
                           className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors cursor-pointer"
@@ -4408,7 +4408,7 @@ export default function BlogAdmin() {
                         </button>
                       </div>
                       <blockquote className="blog-quote-emerald !m-0 !p-3 text-xs text-slate-700 italic border-l-4 border-emerald-500 bg-white rounded-r-lg">
-                        &quot;Achieving perfect 100/100 Core Web Vitals guarantees superior organic search ranking retention.&quot;
+                        &quot;Strong Core Web Vitals performance supports better search experience signals and user conversion.&quot;
                       </blockquote>
                     </div>
 
@@ -4456,7 +4456,7 @@ export default function BlogAdmin() {
                           type="button"
                           onClick={() =>
                             insertCustomHtml(
-                              `<div class="blog-table-container"><table class="blog-table"><thead><tr><th>Evaluation Pillar</th><th>Custom Next.js Stack</th><th>Visual Site Builders</th></tr></thead><tbody><tr><td>Core Web Vitals</td><td>100/100 LCP &amp; Zero Shift</td><td>Degraded Script Bloat</td></tr><tr><td>SEO Control</td><td>Granular JSON-LD &amp; Edge Headers</td><td>Restricted Canonical Settings</td></tr><tr><td>Scalability</td><td>Serverless Auto-Burst Sharding</td><td>Single Server Bottlenecks</td></tr></tbody></table></div><p><br></p>`
+                              `<div class="blog-table-container"><table class="blog-table"><thead><tr><th>Evaluation Pillar</th><th>Custom Next.js Stack</th><th>Visual Site Builders</th></tr></thead><tbody><tr><td>Core Web Vitals</td><td>Sub-second LCP &amp; Zero Shift</td><td>Degraded Script Bloat</td></tr><tr><td>SEO Control</td><td>Granular JSON-LD &amp; Edge Headers</td><td>Restricted Canonical Settings</td></tr><tr><td>Scalability</td><td>Serverless Auto-Burst Sharding</td><td>Single Server Bottlenecks</td></tr></tbody></table></div><p><br></p>`
                             )
                           }
                           className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1769FF] text-white hover:bg-blue-600 transition-colors cursor-pointer"

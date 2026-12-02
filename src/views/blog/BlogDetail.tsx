@@ -263,23 +263,17 @@ export default function SingleBlogArticlePage({
       .catch(() => { });
   }, []);
 
-  // 4-Card Carousel state for Related Articles
+  // 4-Card Carousel state for Related Articles (no duplicate DOM cloning)
   const otherArticles = (dbArticles.length > 0 ? dbArticles : BLOG_ARTICLES).filter(
-    (a) => !article || a.slug !== article.slug
+    (a) => (!article || a.slug !== article.slug) && !a.noIndex
   );
-  // Ensure we have at least 4 items to display in carousel if articles exist
-  const carouselItems =
-    otherArticles.length === 0
-      ? []
-      : otherArticles.length >= 4
-        ? [...otherArticles, ...otherArticles]
-        : [...otherArticles, ...otherArticles, ...otherArticles];
+  const carouselItems = otherArticles;
 
   const [carouselIndex, setCarouselIndex] = useState<number>(0);
   const [isCarouselPaused, setIsCarouselPaused] = useState<boolean>(false);
   const [isAutoPlay, setIsAutoPlay] = useState<boolean>(true);
 
-  const maxSlides = Math.max(1, otherArticles.length);
+  const maxSlides = Math.max(1, carouselItems.length - 3);
 
   // Auto-play timer for 4-card carousel
   useEffect(() => {

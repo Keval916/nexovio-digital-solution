@@ -362,11 +362,13 @@ export default function CaseStudyDetail({ params }: CaseStudyPageProps) {
     dateModified: study.publishedAt,
     image: `${SITE_URL}${study.coverImage}`,
     author: {
+      "@id": `${SITE_URL}/#organization`,
       "@type": "Organization",
       name: "Nexovio Digital Solutions",
       url: SITE_URL,
     },
     publisher: {
+      "@id": `${SITE_URL}/#organization`,
       "@type": "Organization",
       name: "Nexovio Digital Solutions",
       url: SITE_URL,
@@ -374,6 +376,10 @@ export default function CaseStudyDetail({ params }: CaseStudyPageProps) {
         "@type": "ImageObject",
         url: `${SITE_URL}${BRAND_LOGO_SQUARE}`,
       },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/case-studies/${study.slug}`,
     },
     about: [
       { "@type": "Thing", name: study.industry },

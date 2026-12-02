@@ -27,6 +27,7 @@ import {
   HelpCircle,
   Users,
   FileSpreadsheet,
+  ShoppingBag,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -41,7 +42,7 @@ const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+91-635131223
 // NAVIGATION DATA STRUCTURES
 // ============================================================================
 
-// 1. Core Digital Services (6 disciplines)
+// 1. Core Digital & Operational Services (8 disciplines)
 const ALL_SERVICES = [
   {
     name: "Web Development",
@@ -49,6 +50,13 @@ const ALL_SERVICES = [
     description: "Scalable web applications, responsive websites & API integrations",
     icon: Code2,
     category: "Engineering",
+  },
+  {
+    name: "E-Commerce Development",
+    href: "/services/ecommerce-development",
+    description: "High-converting Shopify, WooCommerce & headless commerce storefronts",
+    icon: ShoppingBag,
+    category: "Commerce",
   },
   {
     name: "Web Design",
@@ -91,7 +99,6 @@ const ALL_SERVICES = [
     description: "Excel sheets, client CRM data, PDF digitization & catalogs from $4/hr",
     icon: FileSpreadsheet,
     category: "Operations • From $4/hr",
-    isWide: true,
   },
 ];
 
@@ -138,10 +145,10 @@ const AI_SOLUTIONS = [
   },
   {
     name: "AI Search & RAG Solutions",
-    href: "/services/ai-development#ai-services",
-    description: "Connect language models to proprietary enterprise docs & private vector data",
+    href: "/services/ai-search-rag",
+    description: "Enterprise semantic search, vector indexing & citation-grounded RAG systems",
     icon: BrainCircuit,
-    category: "Search & RAG",
+    category: "Enterprise RAG",
     isLive: true,
   },
 ];
@@ -236,6 +243,9 @@ export function Header() {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
+
+  const isAiRoute =
+    pathname.startsWith("/services/ai-") || pathname === "/services/generative-ai-development";
 
   return (
     <>
@@ -340,7 +350,7 @@ export function Header() {
                     type="button"
                     className={cn(
                       "px-2.5 py-2 text-xs xl:text-sm font-medium transition-colors duration-300 group outline-none focus:outline-none flex items-center gap-1.5",
-                      pathname === "/services/ai-development" || activeDropdown === "ai"
+                      isAiRoute || activeDropdown === "ai"
                         ? "text-brand-cyan font-semibold"
                         : "text-muted hover:text-brand-cyan"
                     )}
@@ -441,7 +451,7 @@ export function Header() {
                     type="button"
                     className={cn(
                       "px-2.5 py-2 text-xs xl:text-sm font-medium transition-colors duration-300 group outline-none focus:outline-none flex items-center gap-1",
-                      (isActive("/services") && pathname !== "/services/ai-development") || activeDropdown === "services"
+                      (isActive("/services") && !isAiRoute) || activeDropdown === "services"
                         ? "text-brand-cyan font-semibold"
                         : "text-muted hover:text-brand-cyan"
                     )}
@@ -722,11 +732,16 @@ export function Header() {
         >
           <div className="px-4 pt-3 pb-6 max-h-[80vh] overflow-y-auto">
             <nav className="flex flex-col space-y-1.5" aria-label="Mobile Navigation">
-              {/* 2. Mobile Services Accordion (6 Core Services) */}
+              {/* 2. Mobile Services Accordion (All 7 Core Services + Directory Hub) */}
               <div className="rounded-xl border border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02] overflow-hidden">
                 <button
                   type="button"
-                  className="w-full flex items-center justify-between px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-muted hover:text-brand-cyan focus:outline-none transition-colors"
+                  className={cn(
+                    "w-full flex items-center justify-between px-4 py-2.5 text-sm font-medium focus:outline-none transition-colors",
+                    isActive("/services") && !isAiRoute
+                      ? "text-brand-cyan font-semibold"
+                      : "text-slate-800 dark:text-muted hover:text-brand-cyan"
+                  )}
                   onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
                 >
                   <div className="flex items-center gap-2">
@@ -745,6 +760,14 @@ export function Header() {
                   )}
                 >
                   <div className="px-3 pb-3 space-y-1 border-t border-slate-200/60 dark:border-white/5 pt-2">
+                    <Link
+                      href="/services"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold text-brand-cyan bg-brand-cyan/10 border border-brand-cyan/25 hover:bg-brand-cyan/15 transition-colors mb-1"
+                    >
+                      <span>View All Digital Services</span>
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
                     {ALL_SERVICES.map((svc) => {
                       const Icon = svc.icon;
                       return (
@@ -768,11 +791,14 @@ export function Header() {
                 </div>
               </div>
 
-              {/* 3. Mobile AI Solutions Accordion (Exact Match to Desktop, 1 Live Service + Roadmap) */}
+              {/* 3. Mobile AI Solutions Accordion */}
               <div className="rounded-xl border border-brand-cyan/40 bg-brand-cyan/[0.03] overflow-hidden">
                 <button
                   type="button"
-                  className="w-full flex items-center justify-between px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-white focus:outline-none"
+                  className={cn(
+                    "w-full flex items-center justify-between px-4 py-2.5 text-sm font-medium focus:outline-none",
+                    isAiRoute ? "text-brand-cyan font-semibold" : "text-slate-800 dark:text-white"
+                  )}
                   onClick={() => setMobileAiOpen(!mobileAiOpen)}
                 >
                   <div className="flex items-center gap-2">

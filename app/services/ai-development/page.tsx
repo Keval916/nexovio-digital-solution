@@ -3,20 +3,16 @@ import AiDevelopment from "@/src/views/services/AiDevelopment";
 import { generatePageMetadata } from "@/src/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "AI Automation Services & Business Workflow Automation | Nexovio",
+  title: "AI Development Services | Custom Enterprise Solutions | Nexovio",
   description:
-    "Deploy practical AI automation and business applications. Custom workflow automation, document processing, intelligent triage, and enterprise LLM integrations.",
+    "Custom AI development services delivering domain-tuned machine learning models, private API orchestration, OCR pipelines, and production AI architecture.",
   keywords: [
-    "AI automation services",
-    "business workflow automation",
-    "AI-powered business applications",
+    "custom AI development services",
     "AI development company",
-    "custom AI solutions",
-    "AI integration services",
-    "enterprise AI automation",
-    "intelligent document processing",
-    "AI chatbot development",
-    "AI agent development",
+    "enterprise AI engineering",
+    "machine learning model integration",
+    "computer vision and OCR",
+    "production AI architecture",
   ],
   path: "/services/ai-development",
 });

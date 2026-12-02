@@ -3,25 +3,16 @@ import AiAutomationSolutions from "@/src/views/services/AiAutomationSolutions";
 import { generatePageMetadata } from "@/src/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "AI Automation Solutions & Workflow Engineering | Nexovio",
+  title: "AI Automation Solutions | Business Workflow Speedup | Nexovio",
   description:
-    "Automate complex business workflows, document processing, CRM routing & support triage with enterprise AI automation solutions by Nexovio.",
+    "End-to-end AI automation solutions eliminating repetitive manual operations across invoice parsing, lead routing, ticket triage, and CRM synchronization.",
   keywords: [
     "AI automation solutions",
-    "enterprise AI automation services",
     "AI workflow automation",
-    "intelligent document processing",
-    "business process automation AI",
-    "AI robotic process automation",
-    "CRM sales automation AI",
-    "support ticket triage automation",
-    "accounts payable AI automation",
-    "custom AI automation company",
-    "agentic workflow engineering",
-    "enterprise automation consulting",
-    "supply chain AI automation",
-    "self healing IT ops AI",
-    "compliance automation software",
+    "business process automation",
+    "document parsing automation",
+    "CRM and ERP AI automation",
+    "intelligent operations workflows",
   ],
   path: "/services/ai-automation-solutions",
 });

@@ -3,16 +3,16 @@ import Contact from "@/src/views/Contact";
 import { generatePageMetadata } from "@/src/lib/seo";
 
 export const metadata = generatePageMetadata({
-  title: "Contact Nexovio | Start Your Web, App & AI Project",
+  title: "Contact Nexovio Digital Solutions | Start Your Project",
   description:
-    "Contact Nexovio to discuss your web development, mobile app, or AI project. Our engineering team reviews requirements and responds within 24 hours.",
+    "Contact Nexovio Digital Solutions to scope your custom website, SaaS platform, mobile app, technical SEO, or AI project. Engineering replies within 24 hours.",
   keywords: [
+    "Contact Nexovio Digital Solutions",
     "contact web development agency",
     "request quote digital marketing",
-    "SEO consultation",
+    "technical SEO consultation",
     "software development inquiry",
-    "Contact Nexovio",
-    "Hire Web Developers",
+    "hire web developers",
   ],
   path: "/contact",
 });

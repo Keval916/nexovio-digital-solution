@@ -76,7 +76,7 @@ export default function BlogHubPage({ initialArticles, initialCategories }: Blog
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [articles, setArticles] = useState<BlogArticle[]>(
-    initialArticles && initialArticles.length > 0 ? initialArticles : []
+    initialArticles && initialArticles.length > 0 ? initialArticles : BLOG_ARTICLES
   );
 
   // Dynamically sync categories and latest articles from admin/storage
@@ -84,7 +84,7 @@ export default function BlogHubPage({ initialArticles, initialCategories }: Blog
     fetch("/api/admin/blog")
       .then((r) => r.json())
       .then((data) => {
-        if (data.success && Array.isArray(data.articles)) {
+        if (data.success && Array.isArray(data.articles) && data.articles.length > 0) {
           setArticles(data.articles);
         }
       })
@@ -122,9 +122,10 @@ export default function BlogHubPage({ initialArticles, initialCategories }: Blog
     setCurrentPage(1);
   }, [selectedCategory, searchQuery]);
 
-  // Filtered Articles based on category and search query (sorted newest first)
+  // Filtered Articles based on category and search query (sorted newest first, exclude noIndex)
   const filteredArticles = useMemo(() => {
     return [...articles]
+      .filter((article) => !article.noIndex)
       .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
       .filter((article) => {
         const matchesCategory =

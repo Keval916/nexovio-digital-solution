@@ -126,60 +126,73 @@ async function auditSEO() {
     report.push(pageReport);
   }
 
-  // Check service views for structured data schema injection & single H1
-  console.log("Checking Service Views for Schemas & Single H1 Hierarchy...\n");
+  // Check shared ServicePageTemplate & all 14 service views for unified SEO/Schema hierarchy
+  console.log("Checking Shared ServicePageTemplate & 14 Service Views...\n");
+  try {
+    const tplSrc = await readFile(join(ROOT, "src/components/services/ServicePageTemplate.tsx"), "utf8");
+    const hasServiceSchema = tplSrc.includes("getServiceSchema") && tplSrc.includes("application/ld+json");
+    const hasBreadcrumbSchema = tplSrc.includes("getBreadcrumbSchema") && tplSrc.includes("application/ld+json");
+    const hasSpeakableSchema = tplSrc.includes("getWebPageSpeakableSchema") && tplSrc.includes("application/ld+json");
+    const hasFaq = tplSrc.includes("<FaqSection");
+    const hasAeoBox = tplSrc.includes("aeo-summary");
+    const hasDupOrg = tplSrc.includes("getOrganizationSchema");
+    const h1Count = [...tplSrc.matchAll(/<h1[^>]*>/gi)].length;
+
+    console.log("📄 src/components/services/ServicePageTemplate.tsx:");
+    console.log(`   - Service Schema:       ${hasServiceSchema ? "✓" : "✗"}`);
+    console.log(`   - Breadcrumb Schema:    ${hasBreadcrumbSchema ? "✓" : "✗"}`);
+    console.log(`   - Speakable AEO Schema: ${hasSpeakableSchema ? "✓" : "✗"}`);
+    console.log(`   - AEO Summary Box:      ${hasAeoBox ? "✓" : "✗"}`);
+    console.log(`   - FaqSection (FAQPage): ${hasFaq ? "✓" : "✗"}`);
+    console.log(`   - Single <h1> Tag:      ${h1Count === 1 ? "✓ 1 H1" : `✗ ${h1Count}`}`);
+    console.log(`   - No Duplicate Org LD:  ${!hasDupOrg ? "✓" : "✗"}`);
+
+    if (!hasServiceSchema) issues.push("ServicePageTemplate.tsx is missing Service JSON-LD");
+    if (!hasBreadcrumbSchema) issues.push("ServicePageTemplate.tsx is missing BreadcrumbList JSON-LD");
+    if (!hasSpeakableSchema) issues.push("ServicePageTemplate.tsx is missing WebPage Speakable JSON-LD");
+    if (!hasFaq) issues.push("ServicePageTemplate.tsx is missing <FaqSection>");
+    if (!hasAeoBox) issues.push("ServicePageTemplate.tsx is missing .aeo-summary block");
+    if (hasDupOrg) issues.push("ServicePageTemplate.tsx duplicates root Organization schema");
+    if (h1Count !== 1) issues.push(`ServicePageTemplate.tsx has ${h1Count} <h1> tags (expected 1)`);
+  } catch (e) {
+    issues.push(`Could not read ServicePageTemplate.tsx: ${e.message}`);
+  }
+
   const serviceFiles = [
-    "src/views/services/AiDevelopment.tsx",
-    "src/views/services/AiAutomationSolutions.tsx",
     "src/views/services/WebDevelopment.tsx",
+    "src/views/services/EcommerceDevelopment.tsx",
     "src/views/services/WebDesign.tsx",
     "src/views/services/UiUxDesign.tsx",
     "src/views/services/MobileAppDevelopment.tsx",
     "src/views/services/GraphicDesign.tsx",
     "src/views/services/SeoDigitalMarketing.tsx",
     "src/views/services/DataEntryServices.tsx",
+    "src/views/services/AiDevelopment.tsx",
     "src/views/services/GenerativeAiDevelopment.tsx",
+    "src/views/services/AiSearchRag.tsx",
     "src/views/services/AiAgentDevelopment.tsx",
     "src/views/services/AiChatbotDevelopment.tsx",
+    "src/views/services/AiAutomationSolutions.tsx",
   ];
 
   for (const file of serviceFiles) {
     try {
       const src = await readFile(join(ROOT, file), "utf8");
+      const usesTemplate = src.includes("<ServicePageTemplate");
+      const inlineH1Count = [...src.matchAll(/<h1[^>]*>/gi)].length;
+      const hasDupOrg = src.includes("getOrganizationSchema");
 
-      const hasOrgSchema =
-        (src.includes("organizationSchema") || src.includes("getOrganizationSchema")) &&
-        src.includes("application/ld+json");
-      const hasServiceSchema =
-        (src.includes("serviceSchema") || src.includes("getServiceSchema")) &&
-        src.includes("application/ld+json");
-      const hasBreadcrumbSchema =
-        (src.includes("breadcrumbSchema") || src.includes("getBreadcrumbSchema")) &&
-        src.includes("application/ld+json");
-      const hasFaq = src.includes("<FaqSection");
-
-      const h1Matches = [...src.matchAll(/<h1[^>]*>/gi)];
-      const h1Count = h1Matches.length;
-
-      console.log(`📄 ${file}:`);
-      console.log(`   - Organization Schema: ${hasOrgSchema ? "✓" : "✗"}`);
-      console.log(`   - Service Schema:      ${hasServiceSchema ? "✓" : "✗"}`);
-      console.log(`   - Breadcrumb Schema:   ${hasBreadcrumbSchema ? "✓" : "✗"}`);
-      console.log(`   - FaqSection (FAQ Schema): ${hasFaq ? "✓" : "✗"}`);
-      console.log(`   - H1 Tag Count:        ${h1Count === 1 ? "✓ 1 H1" : `⚠️ ${h1Count} H1 tags`}`);
-
-      if (!hasOrgSchema) issues.push(`${file} is missing organizationSchema injection`);
-      if (!hasServiceSchema) issues.push(`${file} is missing serviceSchema injection`);
-      if (!hasBreadcrumbSchema) issues.push(`${file} is missing breadcrumbSchema injection`);
-      if (!hasFaq) issues.push(`${file} is missing FaqSection`);
-      if (h1Count !== 1) issues.push(`${file} has ${h1Count} <h1> tags (should be exactly 1)`);
+      if (!usesTemplate) issues.push(`${file} does not use shared <ServicePageTemplate>`);
+      if (inlineH1Count > 0) issues.push(`${file} defines extra inline <h1> tags beside ServicePageTemplate`);
+      if (hasDupOrg) issues.push(`${file} duplicates root Organization schema`);
+      console.log(`   ✓ ${file} -> ServicePageTemplate`);
     } catch (e) {
       issues.push(`Could not read ${file}: ${e.message}`);
     }
   }
 
   console.log("\n=================================================");
-  console.log("📊 ROUTE METADATA AUDIT REPORT (All 33 Routes):");
+  console.log(`📊 ROUTE METADATA AUDIT REPORT (All ${routes.length} Routes):`);
   console.log("=================================================");
   for (const r of report) {
     const tStatus = r.titleLen >= 30 && r.titleLen <= 75 ? "✓" : "⚠️";

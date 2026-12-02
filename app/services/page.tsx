@@ -2,20 +2,19 @@ import type { Metadata } from "next";
 import Services from "@/src/views/services/Services";
 import { generatePageMetadata } from "@/src/lib/seo";
 
-export const metadata = generatePageMetadata({
-  title: "Web, Mobile, UI/UX & AI Solutions | Digital Services | Nexovio",
+export const metadata: Metadata = generatePageMetadata({
+  title: "Digital Product Engineering & Growth | Core Services | Nexovio",
   description:
-    "Discover Nexovio's digital services including web development, mobile apps, UI/UX design, graphic design, AI solutions, SEO and digital marketing.",
+    "Explore Nexovio's 8 core digital services and 6 AI engineering capabilities: custom web & e-commerce development, UI/UX, mobile apps, SEO, data ops, and RAG systems.",
   keywords: [
-    "IT services",
-    "web development services",
-    "SEO and marketing",
-    "mobile app development",
-    "UI/UX services",
-    "Digital Solutions",
-    "Web Design Agency",
-    "Graphic Design",
-    "AI solutions",
+    "digital product engineering services",
+    "custom web development services",
+    "e-commerce website development",
+    "UI/UX design services",
+    "mobile app development services",
+    "SEO and digital marketing services",
+    "AI development company",
+    "AI search and RAG development",
   ],
   path: "/services",
 });

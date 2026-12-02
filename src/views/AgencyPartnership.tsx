@@ -408,7 +408,7 @@ export default function AgencyPartnershipClient() {
   return (
     <div className="bg-background text-foreground min-h-screen">
       {/* Full-width Breadcrumb Stripe Touching Header */}
-      <Breadcrumbs items={[{ name: 'Agency Partnership', url: '/agency-partnership' }]} />
+      <Breadcrumbs items={[{ name: 'Agency Partnership', url: '/agency-partnership' }]} renderSchema={false} />
 
       <section
         id="overview"
@@ -430,7 +430,7 @@ export default function AgencyPartnershipClient() {
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-[#fff] leading-[1.12]">
-                White-Label Digital Services for{' '}
+                White-Label Web Development Partner for{' '}
                 <span className="bg-gradient-brand bg-clip-text text-transparent">Agencies</span>
               </h1>
 

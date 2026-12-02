@@ -16,6 +16,7 @@
   "dependencies": {
     "@types/nodemailer": "^8.0.2",
     "clsx": "^2.1.1",
+    "framer-motion": "^11.18.2",
     "gsap": "^3.15.0",
     "lucide-react": "^0.446.0",
     "mongodb": "^7.7.0",

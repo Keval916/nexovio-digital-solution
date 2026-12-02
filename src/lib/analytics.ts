@@ -71,16 +71,13 @@ export function trackContactClick(channel: "whatsapp" | "phone" | "email", conte
   const payload = {
     channel,
     context: context || "direct_contact",
+    event_category: "contact_interaction",
     page_path: typeof window !== "undefined" ? window.location.pathname : "",
     page_title: typeof document !== "undefined" ? document.title : "",
   };
 
   trackEvent(`${channel}_click`, payload);
-  // Also register as high-intent lead conversion
-  trackEvent("generate_lead", {
-    ...payload,
-    lead_type: channel,
-  });
+  trackEvent("contact_click", payload);
 }
 
 export function trackPageView(url: string) {

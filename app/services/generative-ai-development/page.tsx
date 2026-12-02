@@ -3,23 +3,16 @@ import GenerativeAiDevelopment from "@/src/views/services/GenerativeAiDevelopmen
 import { generatePageMetadata } from "@/src/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Generative AI Development Services | Nexovio",
+  title: "Generative AI Development Services | Custom LLM Apps | Nexovio",
   description:
-    "Build custom generative AI solutions with Nexovio. From LLM apps and prompt engineering to AI workflows and intelligent automation, turn AI into business value.",
+    "Generative AI development services for custom LLM copilots, domain-tuned content pipelines, prompt evaluation harnesses, and safe enterprise deployment.",
   keywords: [
     "generative AI development services",
-    "custom generative AI development",
-    "generative AI solutions",
-    "generative AI development company",
-    "LLM development services",
-    "AI application development",
-    "AI workflow automation",
-    "prompt engineering services",
-    "RAG development services",
-    "AI agent development",
-    "enterprise generative AI solutions",
-    "AI content generation",
-    "custom AI solutions",
+    "custom LLM application development",
+    "enterprise generative AI",
+    "AI copilot engineering",
+    "fine-tuned AI workflows",
+    "LLM guardrail engineering",
   ],
   path: "/services/generative-ai-development",
 });

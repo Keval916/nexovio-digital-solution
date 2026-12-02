@@ -3,21 +3,16 @@ import SeoDigitalMarketing from "@/src/views/services/SeoDigitalMarketing";
 import { generatePageMetadata } from "@/src/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "SEO & Digital Marketing Services for Growth | Nexovio",
+  title: "SEO & Digital Marketing Services | Organic Lead Growth | Nexovio",
   description:
-    "Proven SEO and digital marketing services to boost search rankings, drive qualified organic traffic, and convert visitors through technical SEO, PPC, and CRO.",
+    "Technical SEO & digital marketing services combining site speed remediation, structured schema, commercial keyword strategy, and qualified lead generation.",
   keywords: [
-    "SEO & digital marketing services",
-    "search engine optimization company",
-    "social media marketing agency",
-    "pay per click advertising PPC",
-    "organic search rankings growth",
-    "technical SEO audits",
-    "content marketing strategy",
-    "conversion rate optimization CRO",
-    "Core Web Vitals performance",
-    "Google search ranking improvement",
-    "digital marketing consultation",
+    "SEO and digital marketing services",
+    "technical SEO services",
+    "on-page SEO optimization",
+    "Core Web Vitals optimization",
+    "B2B digital marketing",
+    "organic lead generation",
   ],
   path: "/services/seo-digital-marketing",
 });

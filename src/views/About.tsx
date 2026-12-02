@@ -46,9 +46,7 @@ import { Card } from "@/src/components/ui/Card";
 import { FaqSection } from "@/src/components/sections/FaqSection";
 import {
   getAboutPageSchema,
-  getOrganizationSchema,
   getBreadcrumbSchema,
-  getFaqSchema,
 } from "@/src/lib/schema";
 
 // ==========================================
@@ -450,10 +448,10 @@ const NEXOVIO_AT_A_GLANCE = [
   { capability: "Web Design", focus: "Visual experiences and website interfaces" },
   { capability: "UI/UX", focus: "Usability, journeys and interaction" },
   { capability: "Mobile Apps", focus: "Mobile digital experiences" },
-  { capability: "SEO", focus: "Search visibility and organic growth" },
-  { capability: "Digital Marketing", focus: "Digital acquisition and engagement" },
+  { capability: "SEO & Digital Marketing", focus: "Search visibility, technical SEO and organic growth" },
   { capability: "Graphic Design", focus: "Visual communication and brand assets" },
-  { capability: "AI Solutions", focus: "Practical AI-powered experiences" },
+  { capability: "Data Entry & Excel Management", focus: "Spreadsheets, CRM records and back-office data accuracy" },
+  { capability: "AI Solutions", focus: "Practical AI agents, chatbots, RAG search and automation" },
 ];
 
 const ABOUT_FAQS = [
@@ -511,12 +509,10 @@ const ABOUT_FAQS = [
 
 export default function AboutPage() {
   const aboutSchema = getAboutPageSchema();
-  const orgSchema = getOrganizationSchema();
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "About", url: "/about" },
   ]);
-  const faqSchema = getFaqSchema(ABOUT_FAQS);
 
   return (
     <div className="bg-background text-foreground min-h-screen">
@@ -527,19 +523,11 @@ export default function AboutPage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* Full-width Breadcrumb Stripe Touching Header */}
-      <Breadcrumbs items={[{ name: "About", url: "/about" }]} />
+      <Breadcrumbs items={[{ name: "About", url: "/about" }]} renderSchema={false} />
 
       <section className="pt-8 sm:pt-10 pb-16 sm:pb-20 bg-background relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -557,9 +545,9 @@ export default function AboutPage() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15]">
-                About Nexovio{" "}
+                Nexovio Digital Solutions:{" "}
                 <span className="bg-gradient-brand bg-clip-text text-transparent">
-                  Digital Solutions
+                  Engineering Useful Digital Products
                 </span>
               </h1>
 

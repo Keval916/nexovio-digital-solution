@@ -7,7 +7,7 @@ import { getStoredBlogArticlesAsync } from "@/src/lib/blog-storage";
 export const revalidate = 43200;
 
 // Stable last modification date for static pages (reflects latest SEO & internal linking release)
-const STATIC_LAST_MOD = new Date("2026-10-23T00:00:00.000Z");
+const STATIC_LAST_MOD = new Date("2026-12-01T00:00:00.000Z");
 
 /**
  * Generated directly from the route manifest, ensuring the sitemap can never drift

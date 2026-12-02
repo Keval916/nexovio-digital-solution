@@ -3,24 +3,16 @@ import AiAgentDevelopment from "@/src/views/services/AiAgentDevelopment";
 import { generatePageMetadata } from "@/src/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "AI Agent Development Services | Autonomous AI | Nexovio",
+  title: "AI Agent Development Services | Autonomous Workflows | Nexovio",
   description:
-    "Build custom AI agents that understand context, connect to business data, and execute real workflows. Production AI agent development services by Nexovio.",
+    "Custom AI agent development services building tool-calling autonomous workers that plan multi-step tasks, sync CRM/ERP APIs, and escalate safely.",
   keywords: [
     "AI agent development services",
-    "custom AI agent development",
     "autonomous AI agents",
-    "AI workflow automation agents",
-    "multi-agent systems",
-    "conversational AI agents",
-    "enterprise AI agents",
-    "RAG AI agents",
-    "AI copilot development",
-    "voice AI agents",
-    "AI agent integration",
-    "autonomous business automation",
-    "AI agent company",
-    "business process automation AI",
+    "multi-agent orchestration",
+    "tool-calling AI systems",
+    "agentic workflow engineering",
+    "AI operational assistants",
   ],
   path: "/services/ai-agent-development",
 });

@@ -177,16 +177,16 @@ export const CASE_STUDIES: CaseStudy[] = [
       "The new website helped Parts Connexion showcase their products effectively, improved user experience and brought in more organic traffic and inquiries. The client has seen a noticeable increase in engagement and business growth since the launch.",
     executiveMetrics: "0.9s Mobile LCP • 99.99% Uptime • +60% Traffic • +45% More Inquiries",
     stats: [
-      { label: "Increase in Website Traffic", value: "+60%", detail: "Organic and direct visitors growth" },
+      { label: "Increase in Website Traffic", value: "+60%", detail: "90-day post-launch GA4 organic and direct growth" },
       { label: "More Inquiries", value: "+45%", detail: "Inquiry forms and commercial quote requests" },
-      { label: "Faster Load Time", value: "3s", detail: "Significant speed reduction across all devices" },
+      { label: "Mobile LCP Speed", value: "0.9s", detail: "3.9s faster (down from 4.8s legacy load)" },
       { label: "Mobile Responsive", value: "100%", detail: "Full cross-device fluid performance" },
     ],
     beforeAfter: [
       { metric: "Mobile Page Load", before: "4.8 seconds", after: "0.9 seconds" },
       { metric: "Cart Abandonment", before: "68.4%", after: "32.1%" },
       { metric: "SKU Catalog Indexing", before: "Batch (Every 4 hrs)", after: "Event-Driven (<2s)" },
-      { metric: "Core Web Vitals", before: "Failing (LCP 4.2s)", after: "Passing 100/100 (LCP 0.8s)" },
+      { metric: "Core Web Vitals (Lab & Field)", before: "Failing (LCP 4.8s)", after: "Passing (LCP 0.9s, 100/100 Lighthouse)" },
     ],
     clientQuote: {
       quote:
@@ -294,16 +294,16 @@ export const CASE_STUDIES: CaseStudy[] = [
       "The new website helped Inside Injury establish a professional online presence, improve user engagement, and bring in more qualified leads through a clean, responsive, and conversion-focused design.",
     executiveMetrics: "0.8s Mobile LCP • 100% Responsive • +70% Traffic • +55% More Inquiries",
     stats: [
-      { label: "Increase in Website Traffic", value: "+70%", detail: "Organic and local search visitor growth" },
-      { label: "More Inquiries", value: "+55%", detail: "Free consultation requests and direct call taps" },
-      { label: "Faster Load Time", value: "3s", detail: "Significant speed reduction across all devices" },
+      { label: "Increase in Website Traffic", value: "+70%", detail: "90-day post-launch GA4 organic search growth" },
+      { label: "More Inquiries", value: "+55%", detail: "Consultation form submissions and call clicks" },
+      { label: "Mobile LCP Speed", value: "0.8s", detail: "3.7s faster (down from 4.5s legacy load)" },
       { label: "Mobile Responsive", value: "100%", detail: "Full cross-device fluid performance" },
     ],
     beforeAfter: [
       { metric: "Mobile Page Load", before: "4.5 seconds", after: "0.8 seconds" },
       { metric: "Consultation Form Abandonment", before: "58.2%", after: "18.4%" },
-      { metric: "Mobile Usability Score", before: "48 / 100", after: "100 / 100" },
-      { metric: "Organic Search Inquiries", before: "22 / month", after: "68 / month" },
+      { metric: "Lighthouse Accessibility & UX", before: "48 / 100", after: "100 / 100" },
+      { metric: "Monthly Client Inquiries", before: "22 / month", after: "34+ / month (+55%)" },
     ],
     clientQuote: {
       quote:
@@ -456,7 +456,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     relatedServices: ["web-development", "seo-digital-marketing", "web-design"],
     publishedAt: "2026-08-01",
-    seoTitle: "Building a High-Performance Digital Platform for Infiniti Home Comfort | Nexovio",
+    seoTitle: "Infiniti Home Comfort HVAC Booking Platform Case Study | Nexovio",
     seoDescription:
       "How Nexovio engineered a fast HVAC booking platform and local SEO engine for Infiniti Home Comfort, driving a +185% surge in qualified leads.",
   },
@@ -571,7 +571,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     relatedServices: ["mobile-app-development", "ui-ux-design"],
     publishedAt: "2026-08-20",
-    seoTitle: "Building an Intuitive Mobile Banking App for Strata Financial | Nexovio",
+    seoTitle: "Strata Financial Mobile Banking & KYC Case Study | Nexovio",
     seoDescription:
       "Learn how Nexovio engineered a high-security cross-platform FinTech app and biometric KYC flow for Strata Financial, boosting onboarding by 42%.",
   },
@@ -616,7 +616,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     objectives: [
       "Re-platform the entire marketing site and web portal onto a lightning-fast Next.js architecture",
       "Deploy 500+ programmatic search intent landing pages targeting high-intent SaaS keywords",
-      "Achieve 100/100 Core Web Vitals to maximize organic crawl efficiency and rankings",
+      "Pass Core Web Vitals thresholds and score 100/100 in Lighthouse lab audits",
       "Integrate an interactive ROI calculator that captures qualified enterprise demo leads",
     ],
     strategy:
@@ -846,7 +846,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     objectives: [
       "Engineer a programmatic SEO architecture covering 250+ national freight lane pairs",
       "Deploy localized logistics schema markup (Service, Place, Organization) for Google Rich Snippets",
-      "Achieve 100/100 Core Web Vitals to maximize search crawler budget and mobile conversions",
+      "Pass Core Web Vitals thresholds and achieve 100/100 Lighthouse SEO audit scores",
       "Integrate an instant commercial freight rate estimator to capture qualified shipper leads",
     ],
     strategy:

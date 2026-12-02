@@ -3,22 +3,18 @@ import About from "@/src/views/About";
 import { generatePageMetadata } from "@/src/lib/seo";
 
 export const metadata = generatePageMetadata({
-  title: "About Nexovio | Global Web Development & Digital Solutions",
+  title: "Nexovio Digital Solutions | Web, App & AI Engineering Studio",
   description:
-    "Learn about Nexovio Digital Solutions. We deliver custom web development, UI/UX design, mobile apps, and enterprise AI solutions engineered to scale.",
+    "Meet Nexovio Digital Solutions, a software engineering and design studio delivering custom web apps, UI/UX, mobile apps, technical SEO, and practical AI.",
   keywords: [
+    "Nexovio Digital Solutions",
     "About Nexovio Digital Solutions",
-    "web development company",
-    "digital solutions company",
-    "web design company",
-    "website development company",
-    "UI/UX design services",
+    "custom web development company",
+    "software engineering studio",
+    "UI/UX design studio",
     "mobile app development",
-    "SEO services",
-    "digital marketing services",
-    "custom website development",
-    "e-commerce development",
-    "AI solutions",
+    "technical SEO services",
+    "enterprise AI development",
   ],
   path: "/about",
 });

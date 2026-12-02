@@ -19,6 +19,8 @@ import {
   MessageSquareCode,
   Wand2,
   FileSpreadsheet,
+  ShoppingBag,
+  BrainCircuit,
 } from "lucide-react";
 import { Breadcrumbs } from "@/src/components/layout/Breadcrumbs";
 import { Button } from "@/src/components/ui/Button";
@@ -45,10 +47,10 @@ const CORE_SERVICES: CoreService[] = [
     slug: "web-development",
     title: "Web Development",
     description:
-      "Scalable, high-performance websites and web applications built with modern technologies and best practices.",
+      "Scalable, high-performance websites, SaaS portals, and web applications built with Next.js, React, and modern APIs.",
     bullets: [
       "Custom Website Development",
-      "CMS Development",
+      "SaaS & Client Portals",
       "API Integration",
       "Performance Optimization",
     ],
@@ -59,16 +61,34 @@ const CORE_SERVICES: CoreService[] = [
     href: "/services/web-development",
   },
   {
+    id: "ecommerce-development",
+    slug: "ecommerce-development",
+    title: "E-Commerce Development",
+    description:
+      "High-converting Shopify, WooCommerce, and custom headless storefronts engineered for fast checkout and inventory scale.",
+    bullets: [
+      "Shopify & Shopify Plus",
+      "WooCommerce & Custom Carts",
+      "Headless Commerce Architecture",
+      "ERP, CRM & Payment Sync",
+    ],
+    icon: ShoppingBag,
+    iconBg: "bg-amber-50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/50",
+    iconColor: "text-amber-600 dark:text-amber-400",
+    image: "/images/home/workflow-cards/ecommerce-online-stores.jpg",
+    href: "/services/ecommerce-development",
+  },
+  {
     id: "web-design",
     slug: "web-design",
     title: "Web Design",
     description:
-      "Visually appealing and user-friendly web designs that bring your brand to life and improve engagement.",
+      "Visually appealing and conversion-focused website designs that bring your brand to life and improve engagement.",
     bullets: [
-      "UI/UX Design",
-      "Wireframing & Prototyping",
-      "Design Systems",
-      "Responsive Design",
+      "Custom Website Layouts",
+      "Conversion Landing Pages",
+      "Website Redesigns",
+      "Responsive Visual Design",
     ],
     icon: Palette,
     iconBg: "bg-purple-50 dark:bg-purple-950/40 border border-purple-100 dark:border-purple-900/50",
@@ -199,6 +219,12 @@ const AI_SERVICES = [
     href: "/services/generative-ai-development",
     icon: Wand2,
   },
+  {
+    title: "AI Search & RAG Solutions",
+    desc: "Enterprise vector search and Retrieval-Augmented Generation grounded in your private documents and databases.",
+    href: "/services/ai-search-rag",
+    icon: BrainCircuit,
+  },
 ];
 
 const SERVICES_HUB_FAQS = [
@@ -232,7 +258,7 @@ const SERVICES_HUB_FAQS = [
 export default function ServicesPage() {
   const schema = getCollectionPageSchema(
     "Digital Solutions & IT Services | Nexovio",
-    "Explore Nexovio's full suite of digital engineering disciplines: Web Development, Web Design, UI/UX Design, Mobile App Development, SEO & Digital Marketing, Brand Design, and AI Solutions.",
+    "Explore Nexovio's complete digital service directory: Web Development, Web Design, UI/UX Design, Mobile App Development, Graphic Design, SEO & Digital Marketing, Data Entry & Excel Management, and AI Solutions.",
     "/services"
   );
 
@@ -271,7 +297,7 @@ export default function ServicesPage() {
               </h1>
 
               <p className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl font-normal">
-                We build modern web, mobile and AI-powered solutions that help businesses work smarter, engage their users and achieve sustainable growth. Explore our core services below and find the right solution for your next project.
+                We engineer high-converting websites, e-commerce storefronts, web &amp; mobile applications, UI/UX interfaces, SEO growth programs, operational data workflows, and production AI/RAG systems built for measurable business outcomes.
               </p>
 
               {/* 3 Value Checkmark Pills */}
@@ -475,7 +501,7 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            {/* 5 AI Discipline Cards */}
+            {/* 6 AI Discipline Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {AI_SERVICES.map((ai) => {
                 const AiIcon = ai.icon;

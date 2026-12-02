@@ -3,20 +3,18 @@ import AgencyPartnership from '@/src/views/AgencyPartnership';
 import { SITE_URL, generatePageMetadata, BRAND_LOGO_SQUARE } from '@/src/lib/seo';
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'White-Label Web Development Partner for Agencies | Nexovio',
+  title: 'White-Label Web Development Partner | Scale Delivery | Nexovio',
   description:
-    'Scale your agency with Nexovio. Confidential white-label web development, Next.js engineering, UI/UX design, and dedicated agency delivery support.',
+    'Partner with Nexovio as your confidential white-label web development partner. Scale Next.js software, mobile apps, UI/UX design, and AI delivery without overhead.',
   keywords: [
     'white-label web development partner',
-    'outsourced web development',
-    'agency delivery support',
-    'white label web development',
-    'white label software development',
-    'white label agency partner',
-    'white label mobile app development',
-    'white label UI/UX design',
-    'white label AI development',
-    'agency engineering partner',
+    'white-label software development',
+    'agency development partner',
+    'outsourced web development team',
+    'white-label development services',
+    'white-label mobile app development',
+    'white-label UI/UX design',
+    'white-label AI development',
   ],
   path: '/agency-partnership',
 });
@@ -34,6 +32,7 @@ const schema = {
       description:
         'Nexovio Digital Solutions acts as a confidential white-label technical delivery partner for creative, marketing, and digital agencies worldwide.',
       provider: {
+        '@id': `${SITE_URL}/#organization`,
         '@type': 'Organization',
         name: 'Nexovio Digital Solutions',
         url: SITE_URL,
@@ -64,123 +63,6 @@ const schema = {
           position: 2,
           name: 'Agency Partnership',
           item: `${SITE_URL}/agency-partnership`,
-        },
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is a white-label digital services partner?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'A white-label partner provides digital services behind your agency brand. Your agency manages the client relationship while the delivery partner handles the agreed technical work behind the scenes.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can Nexovio work behind our agency brand?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. We can work behind your agency as agreed, following your preferred communication process, project workflow and delivery structure.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can we outsource web development to Nexovio?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Agencies can work with Nexovio for custom websites, e-commerce, web applications, redesigns, integrations and ongoing development support.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Do you provide services beyond web development?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. The agency partnership model can cover web development, software development, mobile apps, UI/UX, AI solutions and technical SEO and performance work.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can we send our existing Figma designs?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. We can work from Figma files, wireframes, design systems and existing frontend specifications and turn them into responsive production interfaces.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Do you offer white-label mobile app development?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Mobile projects can include React Native or Flutter development, API integrations, authentication, payments, notifications and deployment support.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can Nexovio help with AI projects?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. We can support practical AI use cases such as chatbots, knowledge assistants, document search, workflow automation and AI-powered applications.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can we work on a project basis instead of hourly?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Projects with a defined scope can be handled through a project-based engagement with agreed deliverables and milestones.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can we use hourly support for overflow work?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Hourly support can be useful for development tasks, maintenance, integrations, bug fixes, feature work and additional project capacity.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Who manages communication with the client?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Normally, your agency remains the primary client-facing team. Technical participation can be arranged when it makes sense for the project and is agreed in advance.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can we sign an NDA before sharing sensitive project details?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. You can discuss NDA requirements before sharing confidential project or client information.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Do you work with international agencies?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. The partnership model is designed to support agencies working across different regions and time zones with practical communication and delivery arrangements.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can we start with one small project?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. A single project is a practical way for both teams to understand the workflow, communication style and technical requirements before discussing broader support.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How do we get started?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Send your agency and project details through the partnership form. We can then review the requirements and discuss the most suitable way to work together.',
-          },
         },
       ],
     },

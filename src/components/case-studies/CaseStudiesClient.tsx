@@ -38,10 +38,10 @@ interface CaseStudiesClientProps {
 
 const CATEGORIES = [
   "All Projects",
-  "Web Development",
-  "AI & Automation",
+  "Web Design & Development",
   "Mobile App Development",
-  "SEO & Performance",
+  "UI/UX Design",
+  "SEO & Digital Marketing",
 ];
 
 const VERIFICATION_FRAMEWORK = [
@@ -87,41 +87,41 @@ const EXECUTIVE_VERIFICATIONS = [
   {
     id: "parts-connexion",
     quote:
-      "The headless e-commerce migration executed by Nexovio was completely seamless without losing a single second of sales. Our checkout completion rate jumped 92% in the first quarter, while cart abandonment dropped to 32.1%, and warehouse ERP syncing is finally automated and rock solid.",
-    author: "David R.",
-    role: "VP of Digital Operations",
+      "Nexovio delivered a modern, user-friendly website that perfectly fits our brand and business needs. The team was professional, responsive and easy to work with. We've seen a real improvement in user engagement and leads since the launch.",
+    author: "Michael Roberts",
+    role: "Founder",
     company: "Parts Connexion",
-    initial: "D",
+    initial: "M",
     avatarBg: "from-cyan-500 to-blue-600",
-    industryBadge: "Headless E-Commerce & Retail",
-    verifiedMetricTag: "Zero Downtime Cutover",
+    industryBadge: "Automotive E-Commerce",
+    verifiedMetricTag: "0.9s Mobile LCP",
     stats: [
-      { value: "+92%", label: "Checkout Lift", colorClass: "bg-gradient-brand bg-clip-text text-transparent" },
+      { value: "+60%", label: "Website Traffic", colorClass: "bg-gradient-brand bg-clip-text text-transparent" },
       { value: "32.1%", label: "Cart Dropoff", colorClass: "text-emerald-400" },
-      { value: "0 min", label: "Cutover Downtime", colorClass: "text-brand-cyan" },
+      { value: "+45%", label: "More Inquiries", colorClass: "text-brand-cyan" },
     ],
   },
   {
     id: "inside-injury",
     quote:
-      "Nexovio didn't just build a portal; they engineered a bespoke AI triage engine that cut our legal intake response times from 4 hours down to under 30 seconds. Client onboarding completion surged 25% while admin processing time dropped by 70%.",
-    author: "Jessica M.",
-    role: "Co-Founder & COO",
+      "Nexovio delivered a clean, professional, and user-friendly website that truly represents our mission. The new design has helped us gain more client inquiries and build greater trust online.",
+    author: "Michael Carter",
+    role: "Founder",
     company: "Inside Injury",
-    initial: "J",
+    initial: "M",
     avatarBg: "from-purple-500 to-indigo-600",
-    industryBadge: "Legal Tech & AI Intake",
-    verifiedMetricTag: "70% Faster Processing",
+    industryBadge: "Legal Practice & UX Redesign",
+    verifiedMetricTag: "18.4% Form Abandonment",
     stats: [
-      { value: "+25%", label: "Intake Conversion", colorClass: "bg-gradient-brand bg-clip-text text-transparent" },
-      { value: "-70%", label: "Admin Processing", colorClass: "text-emerald-400" },
-      { value: "3.8 min", label: "Avg Intake Time", colorClass: "text-brand-cyan" },
+      { value: "+70%", label: "Website Traffic", colorClass: "bg-gradient-brand bg-clip-text text-transparent" },
+      { value: "+55%", label: "More Inquiries", colorClass: "text-emerald-400" },
+      { value: "0.8s", label: "Mobile LCP", colorClass: "text-brand-cyan" },
     ],
   },
   {
     id: "infiniti-home-comfort",
     quote:
-      "Our organic Google search leads increased by 185% within 6 months. Nexovio's localized programmatic landing page engine and frictionless mobile booking system completely transformed our seasonal acquisition pipeline.",
+      "Nexovio delivered exactly what our business needed to scale. Our online bookings doubled during peak summer, and our mobile speed index dropped under one second. The investment paid for itself within the first sixty days.",
     author: "Marcus Vance",
     role: "Founder & Operations Director",
     company: "Infiniti Home Comfort",
@@ -131,25 +131,25 @@ const EXECUTIVE_VERIFICATIONS = [
     verifiedMetricTag: "+185% Organic Growth",
     stats: [
       { value: "+185%", label: "Organic Search Leads", colorClass: "bg-gradient-brand bg-clip-text text-transparent" },
-      { value: "+54%", label: "Mobile Booking Rate", colorClass: "text-emerald-400" },
+      { value: "+54%", label: "Online Booking Rate", colorClass: "text-emerald-400" },
       { value: "0.7s", label: "Page Load Benchmark", colorClass: "text-brand-cyan" },
     ],
   },
   {
     id: "strata-financial",
     quote:
-      "Developing an enterprise-grade banking and treasury mobile platform requires rigorous security and zero-latency performance. Nexovio delivered bank-level biometric authentication, real-time portfolio streaming, and zero critical vulnerabilities.",
-    author: "Siddharth Mehta",
-    role: "VP of Engineering",
+      "Consolidating to a single React Native application with Nexovio delivered instant cost efficiencies and boosted our user onboarding completion by 42%. The speed and design quality exceeded all expectations.",
+    author: "Elena Rostova",
+    role: "Chief Technology Officer",
     company: "Strata Financial",
-    initial: "S",
+    initial: "E",
     avatarBg: "from-cyan-500 to-emerald-500",
     industryBadge: "FinTech & Secure Mobile",
-    verifiedMetricTag: "SOC 2 Compliant",
+    verifiedMetricTag: "+42% KYC Completion",
     stats: [
-      { value: "99.99%", label: "System Availability", colorClass: "bg-gradient-brand bg-clip-text text-transparent" },
-      { value: "< 120ms", label: "Live Stream Latency", colorClass: "text-emerald-400" },
-      { value: "Zero", label: "Security Defects", colorClass: "text-brand-cyan" },
+      { value: "99.98%", label: "Crash-Free Rate", colorClass: "bg-gradient-brand bg-clip-text text-transparent" },
+      { value: "<90s", label: "Biometric KYC", colorClass: "text-emerald-400" },
+      { value: "4.8★", label: "App Store Rating", colorClass: "text-brand-cyan" },
     ],
   },
 ];

@@ -53,6 +53,21 @@ const nextConfig = {
         destination: '/case-studies/fintech-mobile-app',
         permanent: true,
       },
+      {
+        source: '/portfolio',
+        destination: '/case-studies',
+        permanent: true,
+      },
+      {
+        source: '/ecommerce-development',
+        destination: '/services/ecommerce-development',
+        permanent: true,
+      },
+      {
+        source: '/ai-search-rag',
+        destination: '/services/ai-search-rag',
+        permanent: true,
+      },
     ];
   },
   async headers() {

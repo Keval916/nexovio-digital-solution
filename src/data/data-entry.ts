@@ -82,7 +82,7 @@ export const DATA_ENTRY_HOURLY_PLANS: DataEntryHourlyPlan[] = [
       "Manual & structured Excel / Google Sheets entry",
       "PDF, scanned invoice & receipt to XLSX/CSV conversion",
       "Consistent capitalization, date & number formatting",
-      "Two-pass manual accuracy check (99.5%+ QA)",
+      "Two-pass manual accuracy check (99.9% QA standard)",
       "Secure encrypted file sharing & NDA protection",
     ],
     idealFor: "One-off sheet backlogs, form digitization & clean CSV prep",

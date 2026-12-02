@@ -19,7 +19,10 @@ import { trackContactClick } from "@/src/lib/analytics";
 
 export function Footer() {
   const pathname = usePathname();
-  const hideFinalCta = pathname === "/services" || pathname === "/contact" || pathname === "/schedule-a-call";
+  const hideFinalCta =
+    pathname.startsWith("/services") ||
+    pathname === "/contact" ||
+    pathname === "/schedule-a-call";
   const currentYear = new Date().getFullYear();
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@nexoviodigitalsolutions.com";
   const contactPhone = process.env.NEXT_PUBLIC_PHONE || "+91-6351312234";
@@ -153,8 +156,18 @@ export function Footer() {
               </h3>
               <ul className="space-y-2.5 text-sm text-slate-300 keep-slate">
                 <li>
+                  <Link href="/services" className="text-cyan-400 hover:text-cyan-300 font-medium transition-colors block footer-link">
+                    All Digital Services
+                  </Link>
+                </li>
+                <li>
                   <Link href="/services/web-development" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
                     Web Development
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/ecommerce-development" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
+                    E-Commerce Development
                   </Link>
                 </li>
                 <li>
@@ -213,7 +226,7 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services/ai-development#ai-services" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
+                  <Link href="/services/ai-search-rag" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
                     <span>AI Search &amp; RAG Solutions</span>
                   </Link>
                 </li>
@@ -233,22 +246,32 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/case-studies/inside-injury" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
-                    Inside Injury AI
+                    Inside Injury Legal UX
                   </Link>
                 </li>
                 <li>
                   <Link href="/case-studies/infiniti-home-comfort" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
-                    Infiniti HVAC SEO
+                    Infiniti Home Comfort
                   </Link>
                 </li>
                 <li>
                   <Link href="/case-studies/fintech-mobile-app" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
-                    FinTech Mobile App
+                    Strata Financial App
                   </Link>
                 </li>
                 <li>
                   <Link href="/case-studies/b2b-digital-platform" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
                     Apex Cloud SaaS
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/case-studies/lumina-health-patient-experience" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
+                    Lumina Health
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/case-studies/pulse-logistics-organic-growth-engine" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
+                    Pulse Logistics
                   </Link>
                 </li>
                 <li>

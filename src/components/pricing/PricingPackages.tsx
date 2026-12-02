@@ -27,9 +27,9 @@ export function PricingPackages({
         {showTitle && (
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
-              Flexible{" "}
+              Website Development Packages{" "}
               <span className="bg-gradient-brand bg-clip-text text-transparent">
-                Website Development Packages
+                Tailored to Business Stage
               </span>
             </h1>
             <p className="mt-3 text-sm sm:text-base text-[#64748B] dark:text-slate-400 font-normal">

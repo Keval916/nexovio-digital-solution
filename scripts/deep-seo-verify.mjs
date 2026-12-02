@@ -110,8 +110,9 @@ for (let i = 0; i < routes.length; i++) {
     routeReport.errors.push(`Multiple <h1> tags found (${h1Matches.length})`);
   }
 
-  // 8. JSON-LD Structured Data
+  // 8. JSON-LD Structured Data (and duplicate singleton check)
   const jsonLdScripts = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  const schemaTypeCounts = new Map();
   if (jsonLdScripts.length === 0) {
     routeReport.warnings.push("No JSON-LD schema on page");
   } else {
@@ -121,16 +122,31 @@ for (let i = 0; i < routes.length; i++) {
         if (!parsed["@context"]) {
           routeReport.warnings.push("JSON-LD missing @context");
         }
+        const types = Array.isArray(parsed["@type"]) ? parsed["@type"] : [parsed["@type"]];
+        for (const t of types.filter(Boolean)) {
+          schemaTypeCounts.set(t, (schemaTypeCounts.get(t) || 0) + 1);
+        }
       } catch (err) {
         routeReport.errors.push(`Invalid JSON-LD syntax: ${err.message}`);
       }
     }
+    for (const singleton of ["BreadcrumbList", "FAQPage", "Organization"]) {
+      const cnt = schemaTypeCounts.get(singleton) || 0;
+      if (cnt > 1) {
+        routeReport.errors.push(`Duplicate JSON-LD @type "${singleton}" found (${cnt}x)`);
+      }
+    }
   }
 
-  // 9. Check images for alt attribute
+  // 9. Check images for alt attribute & oversized alt text (>125 chars)
   const imagesWithoutAlt = [...html.matchAll(/<img(?![^>]*\balt=)[^>]*>/gi)];
   if (imagesWithoutAlt.length > 0) {
     routeReport.warnings.push(`${imagesWithoutAlt.length} image(s) missing alt attribute`);
+  }
+  const allImgTags = [...html.matchAll(/<img[^>]+alt="([^"]*)"[^>]*>/gi)];
+  const longAlts = allImgTags.filter((m) => m[1].trim().length > 125);
+  if (longAlts.length > 0) {
+    routeReport.warnings.push(`${longAlts.length} image(s) have >125-char alt text (first: ${longAlts[0][1].length} chars)`);
   }
 
   // 10. Check CTAs / Lead Gen Presence
@@ -164,6 +180,6 @@ console.log(`======================================================\n`);
 if (totalErrors > 0) {
   process.exit(1);
 } else {
-  console.log("✓ ALL 34 PAGES PASSED DEEP FORENSIC SEO VERIFICATION!");
+  console.log(`✓ ALL ${routes.length} PAGES PASSED DEEP FORENSIC SEO VERIFICATION!`);
   process.exit(0);
 }

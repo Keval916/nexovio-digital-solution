@@ -5,18 +5,15 @@ import { headers } from "next/headers";
 import { SupportedCurrency, getCurrencyForCountry } from "@/src/data/pricing";
 
 export const metadata = generatePageMetadata({
-  title: "Website Development Pricing & Packages | Nexovio",
+  title: "Website Development Packages | Transparent Pricing | Nexovio",
   description:
-    "Explore transparent website development pricing and packages from Nexovio. Fixed-price starter, professional, and custom web application solutions.",
+    "Compare website development packages and transparent website design pricing from Nexovio. Fixed-scope starter, business growth, and custom web app builds.",
   keywords: [
-    "website development pricing",
-    "website design packages",
-    "custom web development cost",
-    "business website packages",
-    "affordable web development",
+    "website development packages",
+    "website design pricing",
+    "custom website development cost",
+    "business website development packages",
     "transparent website pricing",
-    "5 page website cost",
-    "professional website design packages",
     "ecommerce website development pricing",
     "custom web application quote",
   ],

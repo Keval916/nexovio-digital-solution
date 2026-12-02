@@ -37,36 +37,36 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       "Custom web application & website development using WordPress, React, Next.js, Vue, Node.js, PHP, and E-Commerce (Shopify/WooCommerce) platforms built for speed, security, and scalability.",
     fullDescription:
-      "We create powerful, easily maintained digital products in WordPress, React, Next.js, Vue, Node.js, and E-Commerce solutions. From tailor made WordPress CMS websites and headless WordPress configurations to React & Next.js web applications, client portals, and Shopify/WooCommerce storefronts, our engineering ensures high performance, security and effortless administration.",
+      "We create powerful, easily maintained digital products in WordPress, React, Next.js, Vue, Node.js, and E-Commerce solutions. From tailor made WordPress CMS websites and headless WordPress configurations to React & Next.js web applications, client portals, and Shopify/WooCommerce storefronts, our engineering ensures high performance, security and effortless administration.",
     businessProblem:
-      "Companies regularly complain about sluggish, heavy websites that don’t convert visitors, have security holes, and fail to scale as the product line or traffic volume grows.",
+      "Companies regularly complain about sluggish, heavy websites that don’t convert visitors, have security holes, and fail to scale as the product line or traffic volume grows.",
     whyItMatters:
-      "A fast, modern website is the digital backbone of your business. Every delay of 100 ms affects conversion, crawl efficiency of site in search, and brand credibility.",
+      "A fast, modern website is the digital backbone of your business. Every delay of 100 ms affects conversion, crawl efficiency of site in search, and brand credibility.",
     capabilities: [
       {
         title: "WordPress & Custom CMS Websites",
         description:
-          "Custom WordPress theme and plugin development, WooCommerce implementations, unique CMS solutions, and easy to use publishing systems designed for your team.",
+          "Custom WordPress theme and plugin development, WooCommerce implementations, unique CMS solutions, and easy to use publishing systems designed for your team.",
       },
       {
         title: "React & Next.js Web Applications",
         description:
-          "Powerful web platforms developed in React and Next.js providing sub-second rendering, server-side efficiency and cutting-edge web renderer experience.",
+          "Powerful web platforms developed in React and Next.js providing sub-second rendering, server-side efficiency and cutting-edge web renderer experience.",
       },
       {
         title: "Full-Stack Web Development (Vue, Node.js, PHP)",
         description:
-          "Full stack custom applications designed around your unique business needs using Vue.js, Node.js, PHP, and the latest back-end data storage solutions.",
+          "Full stack custom applications designed around your unique business needs using Vue.js, Node.js, PHP, and the latest back-end data storage solutions.",
       },
       {
         title: "E-Commerce Solutions (Shopify & WooCommerce)",
         description:
-          "Smooth checkout flows, headless commerce systems, custom Shopify theme",
+          "Smooth checkout flows, headless commerce systems, custom Shopify theme",
       },
       {
         title: "API & Third-Party Integrations",
         description:
-          "Seamless API integrations that connect your web platform to CRM systems (HubSpot, Salesforce), ERPs, payment gateways and custom backend databases.",
+          "Seamless API integrations that connect your web platform to CRM systems (HubSpot, Salesforce), ERPs, payment gateways and custom backend databases.",
       },
       {
         title: "Performance, Security & Code Refactoring",
@@ -91,13 +91,13 @@ export const SERVICES: ServiceItem[] = [
         step: "03",
         title: "API Integration & Data Binding",
         description:
-          "Building interfaces on the front end that connect to secure back-end APIs, webhook handlers, databases and third-party SaaS products.",
+          "Building interfaces on the front end that connect to secure back-end APIs, webhook handlers, databases and third-party SaaS products.",
       },
       {
         step: "04",
         title: "Rigorous Testing & QA",
         description:
-          "Performing cross-browser testing, responsive testing, load testing, accessibility testing and security scanning.",
+          "Performing cross-browser testing, responsive testing, load testing, accessibility testing and security scanning.",
       },
       {
         step: "05",
@@ -130,29 +130,29 @@ export const SERVICES: ServiceItem[] = [
     imageAlt: "web development architecture and responsive dashboard interface of Nexovio Digital Solutions",
     faqs: [
       {
-        question: "Which web development services are offered by Nexovio?",
+        question: "Which web development services are offered by Nexovio?",
         answer:
-          "We offer custom website development, WordPress development, React and Next.js development, e-commerce development, web application development, API development, and third-party integrations.",
+          "We offer custom website development, WordPress development, React and Next.js development, e-commerce development, web application development, API development, and third-party integrations.",
       },
       {
         question: "Can you build a completely custom website?",
         answer:
-          "Yes. We can design a website around your brand, content, customer journey, desired functionality, integrations, and business needs.",
+          "Yes. We can design a website around your brand, content, customer journey, desired functionality, integrations, and business needs.",
       },
       {
-        question: "Do you do WordPress websites?",
+        question: "Do you do WordPress websites?",
         answer:
-          "Yes. We can create and customize WordPress websites including custom themes, functionality, integration, WooCommerce, migration, performance optimization and more.",
+          "Yes. We can create and customize WordPress websites including custom themes, functionality, integration, WooCommerce, migration, performance optimization and more.",
       },
       {
-        question: "Do you work with React and Next.js?",
+        question: "Do you work with React and Next.js?",
         answer:
-          "Yes. React and Next.js are good choices for modern websites, SaaS experiences, the interactive user interface, dashboards, as well as custom web applications, depending on the project requirements.",
+          "Yes. React and Next.js are good choices for modern websites, SaaS experiences, the interactive user interface, dashboards, as well as custom web applications, depending on the project requirements.",
       },
       {
         question: "Can you build an e-commerce website?",
         answer:
-          "Yes. We build e-commerce solutions including product catalog, product pages, carts, checkout, payment integration, orders, shipping, customer accounts, and any other required functionality.",
+          "Yes. We build e-commerce solutions including product catalog, product pages, carts, checkout, payment integration, orders, shipping, customer accounts, and any other required functionality.",
       },
       {
         question: "Can you develop custom web applications?",
@@ -185,19 +185,19 @@ export const SERVICES: ServiceItem[] = [
           "Yes. Depending on the current platform and target technology, migration may involve pages, content, media, URLs, redirects, functionality, and other website elements as appropriate.",
       },
       {
-        question: "How long does web development take?",
+        question: "How long does web development take?",
         answer:
-          "The timeline is relative to size of project, number of pages, design, functionality, integration, content readiness, test requirements and technology. A simple business website has different needs than a custom web application, or a large-scale ecommerce platform."
+          "The timeline is relative to size of project, number of pages, design, functionality, integration, content readiness, test requirements and technology. A simple business website has different needs than a custom web application, or a large-scale ecommerce platform."
       },
       {
-        question: "How much does website development cost?",
+        question: "How much does website development cost?",
         answer:
-          "There’s no single cost that works for everyone on building a website. Price is a function of the features, design, size, technology, integration, content, and complexity of the project. We can outline the requirements and give a project-specific quote."
+          "There’s no single cost that works for everyone on building a website. Price is a function of the features, design, size, technology, integration, content, and complexity of the project. We can outline the requirements and give a project-specific quote."
       },
       {
-        question: "Post launch, can you maintain the website?",
+        question: "Post launch, can you maintain the website?",
         answer:
-          "Yes. Depending on your needs, support after the sale may also involve technical maintenance, content updates, performance improvement, feature implementation, integrations, and work on your SEO strategy."
+          "Yes. Depending on your needs, support after the sale may also involve technical maintenance, content updates, performance improvement, feature implementation, integrations, and work on your SEO strategy."
       }
     ],
   },
