@@ -618,28 +618,37 @@ export function StickyMethodologyShowcase() {
 // =========================================================================
 export function CaseStudiesVisualStage() {
   const sectionRef = useRef<HTMLElement>(null);
+  const runwayRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const horizontalBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!sectionRef.current || !trackRef.current) return;
+    if (!sectionRef.current || !runwayRef.current || !trackRef.current) return;
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 1024px)", () => {
+        const runway = runwayRef.current!;
         const track = trackRef.current!;
         const getScrollDistance = () =>
           Math.max(0, track.scrollWidth - window.innerWidth + 140);
+
+        // Size the outer scroll runway without mutating DOM hierarchy (avoids GSAP pin-spacer removeChild crashes on Next.js route changes)
+        const syncRunwayHeight = () => {
+          const distance = Math.max(900, getScrollDistance());
+          runway.style.height = `${Math.round(window.innerHeight + distance)}px`;
+        };
+        syncRunwayHeight();
+        ScrollTrigger.addEventListener("refreshInit", syncRunwayHeight);
 
         gsap.to(track, {
           x: () => -getScrollDistance(),
           ease: "none",
           scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 110px",
-            end: () => `+=${Math.max(900, getScrollDistance())}`,
-            pin: true,
+            trigger: runway,
+            start: "top 84px",
+            end: "bottom bottom",
             scrub: 1,
             invalidateOnRefresh: true,
           },
@@ -653,15 +662,20 @@ export function CaseStudiesVisualStage() {
               scaleX: 1,
               ease: "none",
               scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "top 110px",
-                end: () => `+=${Math.max(900, getScrollDistance())}`,
+                trigger: runway,
+                start: "top 84px",
+                end: "bottom bottom",
                 scrub: true,
                 invalidateOnRefresh: true,
               },
             }
           );
         }
+
+        return () => {
+          ScrollTrigger.removeEventListener("refreshInit", syncRunwayHeight);
+          runway.style.height = "";
+        };
       });
     }, sectionRef);
 
@@ -673,96 +687,100 @@ export function CaseStudiesVisualStage() {
       id="trust"
       ref={sectionRef}
       aria-label="Verified Client Case Studies Horizontal Showcase"
-      className="py-16 sm:py-20 bg-background overflow-hidden"
+      className="bg-background overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-2xl space-y-2.5">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-bright block">
-              HORIZONTAL CASE STUDY STAGE • SCROLL TO GLIDE
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Case Studies Proven in{" "}
-              <span className="bg-gradient-brand bg-clip-text text-transparent">
-                Live Production
-              </span>
-            </h2>
+      <div ref={runwayRef} className="relative">
+        <div className="py-16 sm:py-20 lg:py-8 lg:sticky lg:top-[84px] lg:h-[calc(100vh-84px)] lg:flex lg:flex-col lg:justify-center overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10 w-full">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="max-w-2xl space-y-2.5">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-bright block">
+                  HORIZONTAL CASE STUDY STAGE • SCROLL TO GLIDE
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  Case Studies Proven in{" "}
+                  <span className="bg-gradient-brand bg-clip-text text-transparent">
+                    Live Production
+                  </span>
+                </h2>
+              </div>
+
+              <Button
+                href="/case-studies"
+                variant="secondary"
+                size="md"
+                trackingName="homepage_view_all_case_studies"
+                trackingLocation="case_studies_stage"
+                icon={<ArrowRight className="w-4 h-4" />}
+              >
+                View All 7 Case Studies
+              </Button>
+            </div>
+
+            {/* Horizontal Scrub Progress Bar */}
+            <div className="hidden lg:block mt-5 h-[3px] w-full rounded-full bg-border-subtle overflow-hidden">
+              <div
+                ref={horizontalBarRef}
+                className="h-full w-full bg-gradient-brand origin-left"
+              />
+            </div>
           </div>
 
-          <Button
-            href="/case-studies"
-            variant="secondary"
-            size="md"
-            trackingName="homepage_view_all_case_studies"
-            trackingLocation="case_studies_stage"
-            icon={<ArrowRight className="w-4 h-4" />}
-          >
-            View All 7 Case Studies
-          </Button>
-        </div>
-
-        {/* Horizontal Scrub Progress Bar */}
-        <div className="hidden lg:block mt-5 h-[3px] w-full rounded-full bg-border-subtle overflow-hidden">
-          <div
-            ref={horizontalBarRef}
-            className="h-full w-full bg-gradient-brand origin-left"
-          />
-        </div>
-      </div>
-
-      {/* Horizontal Card Track (GSAP Pinned Scrub on Desktop, Horizontal Snap on Mobile) */}
-      <div className="pl-4 sm:pl-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-        <div
-          ref={trackRef}
-          className="flex lg:flex-nowrap gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-4 lg:pb-2 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
-        >
-          {HORIZONTAL_CASE_STUDIES.map((cs) => (
+          {/* Horizontal Card Track (Sticky Runway Scrub on Desktop, Horizontal Snap on Mobile) */}
+          <div className="pl-4 sm:pl-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] w-full">
             <div
-              key={cs.slug}
-              className="shrink-0 w-[86vw] sm:w-[460px] lg:w-[540px] snap-start group"
+              ref={trackRef}
+              className="flex lg:flex-nowrap gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-4 lg:pb-2 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
             >
-              <Link href={`/case-studies/${cs.slug}`} className="block h-full">
-                <MagneticSpotlightCard
-                  className="relative rounded-[2rem] overflow-hidden border border-border-subtle shadow-2xl bg-slate-900 keep-dark h-[430px] sm:h-[470px]"
-                  tiltStrength={3}
+              {HORIZONTAL_CASE_STUDIES.map((cs) => (
+                <div
+                  key={cs.slug}
+                  className="shrink-0 w-[86vw] sm:w-[460px] lg:w-[540px] snap-start group"
                 >
-                  <Image
-                    src={cs.image}
-                    alt={cs.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 86vw, 540px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/15" />
+                  <Link href={`/case-studies/${cs.slug}`} className="block h-full">
+                    <MagneticSpotlightCard
+                      className="relative rounded-[2rem] overflow-hidden border border-border-subtle shadow-2xl bg-slate-900 keep-dark h-[430px] sm:h-[470px]"
+                      tiltStrength={3}
+                    >
+                      <Image
+                        src={cs.image}
+                        alt={cs.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 86vw, 540px"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/15" />
 
-                  <div className="absolute top-5 left-5 right-5 z-20 flex flex-wrap items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-full bg-slate-950/85 keep-dark border border-white/15 keep-border text-xs font-mono font-bold text-brand-cyan">
-                      {cs.num} • {cs.service}
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-xs font-mono font-bold text-emerald-300">
-                      {cs.metricPrimary}
-                    </span>
-                  </div>
+                      <div className="absolute top-5 left-5 right-5 z-20 flex flex-wrap items-center justify-between gap-2">
+                        <span className="px-3 py-1 rounded-full bg-slate-950/85 keep-dark border border-white/15 keep-border text-xs font-mono font-bold text-brand-cyan">
+                          {cs.num} • {cs.service}
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-xs font-mono font-bold text-emerald-300">
+                          {cs.metricPrimary}
+                        </span>
+                      </div>
 
-                  <div className="absolute bottom-6 left-6 right-6 z-20 space-y-2.5">
-                    <span className="text-xs font-mono font-bold text-brand-cyan block">
-                      {cs.client} — {cs.metricSecondary}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-white keep-white leading-snug">
-                      {cs.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-200 keep-slate line-clamp-2 leading-relaxed">
-                      {cs.approach}
-                    </p>
-                    <div className="pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan group-hover:text-white keep-white transition-colors">
-                      <span>Read Full Case Study</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </MagneticSpotlightCard>
-              </Link>
+                      <div className="absolute bottom-6 left-6 right-6 z-20 space-y-2.5">
+                        <span className="text-xs font-mono font-bold text-brand-cyan block">
+                          {cs.client} — {cs.metricSecondary}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-extrabold text-white keep-white leading-snug">
+                          {cs.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-200 keep-slate line-clamp-2 leading-relaxed">
+                          {cs.approach}
+                        </p>
+                        <div className="pt-2 inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan group-hover:text-white keep-white transition-colors">
+                          <span>Read Full Case Study</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </div>
+                    </MagneticSpotlightCard>
+                  </Link>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>
