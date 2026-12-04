@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { getStoredBlogArticlesAsync, getBlogArticleBySlugAsync } from "@/src/lib/blog-storage";
+import { sanitizeBlogHtmlBlock } from "@/src/lib/sanitize-blog-html";
 import { BlogArticle } from "@/src/data/blog";
 import { generatePageMetadata, SITE_URL } from "@/src/lib/seo";
 import BlogDetail from "@/src/views/blog/BlogDetail";
@@ -62,6 +63,7 @@ export async function generateMetadata({ params }: BlogArticlePageProps) {
     keywords: keywordsList,
     path: `/blog/${article.slug}`,
     canonicalOverride: canonicalUrl,
+    ogImage: article.ogImage || article.featuredImage || undefined,
     type: "article",
     publishedTime: article.publishedAt,
     modifiedTime: article.updatedAt || article.publishedAt,
@@ -83,13 +85,12 @@ export default async function Page({ params }: BlogArticlePageProps) {
     redirect(`/blog/${article.slug}`);
   }
 
-  // Guarantee strict semantic hierarchy: exactly one <h1> per page (the title).
-  // Convert any <h1> tags inside the article content to <h2>.
+  // Guarantee strict semantic hierarchy:
+  // 1) Exactly one <h1> per page (the article title)
+  // 2) Body copy accidentally formatted as <h2> becomes <p>/<div> cleanly
   const sanitizedContent = Array.isArray(article.content)
     ? article.content.map((block) =>
-        typeof block === "string"
-          ? block.replace(/<h1(\s[^>]*)?>/gi, "<h2$1>").replace(/<\/h1>/gi, "</h2>")
-          : block
+        typeof block === "string" ? sanitizeBlogHtmlBlock(block) : block
       )
     : article.content;
 

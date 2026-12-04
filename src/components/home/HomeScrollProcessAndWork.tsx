@@ -459,18 +459,18 @@ export function StickyMethodologyShowcase() {
     <section
       id="process"
       ref={processRef}
-      aria-label="4-Phase Sticky Engineering Process"
+      aria-label="Sticky Engineering and Delivery Workflow"
       className="py-16 sm:py-24 bg-surface-subtle/50 border-y border-border-subtle"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12 sm:mb-16 space-y-3">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider border border-brand-cyan/30 bg-surface-elevated text-brand-bright">
-            DISCIPLINED STUDIO WORKFLOW
+            HOW WE WORK TOGETHER
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
-            Four Transparent Stages From{" "}
+            From First Conversation to{" "}
             <span className="bg-gradient-brand bg-clip-text text-transparent">
-              Discovery to Live Scale
+              Reliable Launch &amp; Growth
             </span>
           </h2>
         </div>
@@ -515,7 +515,7 @@ export function StickyMethodologyShowcase() {
                         : "bg-surface-subtle text-muted"
                     )}
                   >
-                    PHASE {phase.num} • {phase.tag}
+                    {phase.tag}
                   </span>
 
                   <div className="lg:hidden relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-4 bg-slate-900 keep-dark">
@@ -580,10 +580,10 @@ export function StickyMethodologyShowcase() {
               </AnimatePresence>
 
               <div className="absolute top-5 left-5 z-20 px-4 py-1.5 rounded-full bg-slate-950/85 keep-dark backdrop-blur-md border border-white/15 keep-border text-xs font-mono font-bold text-brand-cyan">
-                Stage {currentPhase.num} of 04 — {currentPhase.tag}
+                {currentPhase.tag}
               </div>
 
-              <div className="absolute bottom-6 left-6 right-6 z-20 space-y-2">
+              <div className="absolute bottom-6 left-6 right-6 z-20 space-y-2" aria-hidden="true">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`phase-copy-${currentPhase.num}`}
@@ -596,9 +596,9 @@ export function StickyMethodologyShowcase() {
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400 block">
                       Deliverable: {currentPhase.deliverable}
                     </span>
-                    <h3 className="text-2xl font-extrabold text-white keep-white">
+                    <p className="text-2xl font-extrabold text-white keep-white">
                       {currentPhase.title}
-                    </h3>
+                    </p>
                     <p className="text-sm text-slate-200 keep-slate">
                       {currentPhase.description}
                     </p>
@@ -695,12 +695,12 @@ export function CaseStudiesVisualStage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-2.5">
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-bright block">
-                  HORIZONTAL CASE STUDY STAGE • SCROLL TO GLIDE
+                  VERIFIED CLIENT OUTCOMES
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  Case Studies Proven in{" "}
+                  Real Websites, Stores &amp; AI Systems{" "}
                   <span className="bg-gradient-brand bg-clip-text text-transparent">
-                    Live Production
+                    Delivering Measurable Growth
                   </span>
                 </h2>
               </div>
@@ -713,7 +713,7 @@ export function CaseStudiesVisualStage() {
                 trackingLocation="case_studies_stage"
                 icon={<ArrowRight className="w-4 h-4" />}
               >
-                View All 7 Case Studies
+                Explore All Case Studies
               </Button>
             </div>
 
@@ -753,7 +753,7 @@ export function CaseStudiesVisualStage() {
 
                       <div className="absolute top-5 left-5 right-5 z-20 flex flex-wrap items-center justify-between gap-2">
                         <span className="px-3 py-1 rounded-full bg-slate-950/85 keep-dark border border-white/15 keep-border text-xs font-mono font-bold text-brand-cyan">
-                          {cs.num} • {cs.service}
+                          {cs.service}
                         </span>
                         <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-xs font-mono font-bold text-emerald-300">
                           {cs.metricPrimary}
@@ -1012,7 +1012,7 @@ export function HumanVoicesAndPartnershipSection({
                 icon={<Calendar className="w-4 h-4" />}
                 className="cursor-pointer"
               >
-                Book 20-Min Scope Call
+                Book 30-Min Discovery Call
               </Button>
               <Button
                 href="/pricing"

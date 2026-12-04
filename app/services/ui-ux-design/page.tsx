@@ -16,6 +16,7 @@ export const metadata: Metadata = generatePageMetadata({
     "UX design for web applications",
   ],
   path: "/services/ui-ux-design",
+  ogImage: "/images/services/uiux-hero-designer.jpg",
 });
 
 export default function Page() {

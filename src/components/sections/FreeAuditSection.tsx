@@ -15,7 +15,7 @@ import {
   User,
   Zap,
 } from "lucide-react";
-import { trackFormSubmit } from "@/src/lib/analytics";
+import { trackFormSubmit, getAcquisitionContext } from "@/src/lib/analytics";
 
 interface FreeAuditSectionProps {
   className?: string;
@@ -63,7 +63,9 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
           company: company.trim() || "Not Specified",
           service: "free-website-audit",
           budget: "free-audit",
-          message: `Free 5-Minute Technical & Core Web Vitals Audit Request for Website: ${formattedUrl}. Requested by: ${name.trim() || "Website Owner"} (${email.trim()}). Company: ${company.trim() || "Not Specified"}.`,
+          message: `Free Technical & Core Web Vitals Audit Request for Website: ${formattedUrl}. Requested by: ${name.trim() || "Website Owner"} (${email.trim()}). Company: ${company.trim() || "Not Specified"}.`,
+          inquiryTopic: "Free Technical & Core Web Vitals Audit (Mon-Fri 24 Business Hours)",
+          acquisitionContext: getAcquisitionContext(),
           website_url: honeypot,
           form_started_at: formStartedAt,
         }),
@@ -74,7 +76,10 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
       if (res.ok && data.success !== false) {
         setIsSuccess(true);
         try {
-          trackFormSubmit("free_website_audit", "free-website-audit");
+          trackFormSubmit("free_website_audit", "free-website-audit", {
+            leadType: "free_audit",
+            topic: "core_web_vitals_audit",
+          });
         } catch { }
       } else {
         setErrorMsg(data.message || "Failed to submit audit request. Please try again or email info@nexoviodigitalsolutions.com.");
@@ -123,7 +128,7 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
             <div className="lg:col-span-7 space-y-6 text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan text-xs font-mono font-bold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5 animate-pulse text-brand-cyan" />
-                <span>Zero Cost • Delivered in 24 Hours</span>
+                <span>Zero Cost • Report Within 24 Business Hours (Mon–Fri)</span>
               </div>
 
               <div className="space-y-3">
@@ -134,7 +139,7 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
                   </span>
                 </h2>
                 <p className="text-sm sm:text-base text-slate-200 keep-slate leading-relaxed font-normal">
-                  Wondering why your website gets traffic but not enough qualified inquiries? Takes 60 seconds to submit. Our senior engineering team conducts an in-depth review combining automated Core Web Vitals telemetry with manual architecture and conversion analysis, delivering an actionable roadmap directly to your inbox within 24 business hours.
+                  Wondering why your website gets traffic but not enough qualified inquiries? Takes 60 seconds to submit. Our senior engineering team conducts an in-depth review combining automated Core Web Vitals telemetry with manual architecture and conversion analysis, delivering an actionable roadmap directly to your inbox within 24 business hours (Monday–Friday).
                 </p>
               </div>
 
@@ -193,7 +198,7 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-sm mx-auto">
                         Our engineering team is analyzing{" "}
                         <strong className="text-brand-cyan font-mono">{url}</strong>. You will receive your complete technical performance report at{" "}
-                        <strong className="text-slate-900 dark:text-white font-mono">{email}</strong> within 24 hours.
+                        <strong className="text-slate-900 dark:text-white font-mono">{email}</strong> within 24 business hours (Mon–Fri).
                       </p>
                     </div>
                     <button
@@ -345,7 +350,7 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
                     </div>
 
                     <p className="text-[10px] text-center text-muted font-mono">
-                      No credit card required. Free report sent in 24 hours.
+                      No credit card required. Free report sent within 24 business hours (Mon–Fri).
                     </p>
                   </form>
                 )}

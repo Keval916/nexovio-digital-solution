@@ -786,7 +786,7 @@ export function Header() {
                             className="text-xs font-bold uppercase tracking-wider text-brand-bright hover:underline inline-flex items-center gap-1.5"
                           >
                             <Calendar className="w-3.5 h-3.5" />
-                            <span>Book 20-Min Discovery Call</span>
+                            <span>Book 30-Min Discovery Call</span>
                           </Link>
                         </div>
 

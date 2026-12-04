@@ -31,7 +31,220 @@ import { Breadcrumbs } from "@/src/components/layout/Breadcrumbs";
 import { Button } from "@/src/components/ui/Button";
 import { formatDate, cn, getAuthorInitials } from "@/src/lib/utils";
 import { getArticleSchema, getFaqSchema } from "@/src/lib/schema";
+import { sanitizeBlogHtmlBlock } from "@/src/lib/sanitize-blog-html";
 import { BlogReadingModal } from "@/src/components/blog/BlogReadingModal";
+
+interface ArticleActionModule {
+  badge: string;
+  title: string;
+  description: string;
+  items: { heading: string; detail: string }[];
+  primaryLink: { label: string; href: string };
+  secondaryLink?: { label: string; href: string };
+  ctaLink?: { label: string; href: string };
+}
+
+const BLOG_ACTION_MODULES: Record<string, ArticleActionModule> = {
+  "data-entry-services-worldwide": {
+    badge: "DEDICATED DATA ENTRY OPERATIONS",
+    title: "Outsource Spreadsheets & Client Records From $4/hr USD",
+    description:
+      "Compare transparent $4, $6, and $8/hr USD tiers and validate formatting accuracy on your own file before paying.",
+    items: [
+      {
+        heading: "5-Hour Minimum Commitment",
+        detail: "Start a one-off backlog cleanup from $20 USD (5 hrs at $4/hr) or lock 40–160 hr packs with 10%–20% volume discounts.",
+      },
+      {
+        heading: "Free 20–30 Row Trial Batch",
+        detail: "Send up to 30 sample rows or invoices and inspect 99.9% QA verification before approving paid hours.",
+      },
+    ],
+    primaryLink: { label: "Explore Data Entry Services ($4–$8/hr USD)", href: "/services/data-entry-services" },
+    ctaLink: { label: "Request 20–30 Row Trial Batch", href: "/contact?service=data-entry-services&plan=standard-data-entry&hours=10&topic=20-30-Row-Trial-Batch" },
+  },
+  "website-traffic-but-no-leads": {
+    badge: "CONVERSION & SEARCH DIAGNOSTIC",
+    title: "Convert Existing Traffic Into Qualified Inquiries",
+    description:
+      "Pair clear above-the-fold positioning with fast mobile layouts and isolated form/booking conversion tracking.",
+    items: [
+      {
+        heading: "Messaging & UX Hierarchy",
+        detail: "Separate marketing site conversion design from complex software UX so buyers reach the right offer immediately.",
+      },
+      {
+        heading: "Technical SEO & Attribution",
+        detail: "Eliminate canonical splits, fix mobile LCP/INP bottlenecks, and track accepted inquiries distinctly from clicks.",
+      },
+    ],
+    primaryLink: { label: "Explore Website Design & Redesign", href: "/services/web-design" },
+    secondaryLink: { label: "SEO & Digital Marketing Services", href: "/services/seo-digital-marketing" },
+  },
+  "customer-self-service-portal-business-guide": {
+    badge: "SCOPED PORTAL PILOT",
+    title: "Turn Portal Planning Into a Phased Web Development Pilot",
+    description:
+      "Start with one high-volume workflow—such as live order/project status or document handoff—before investing in a full portal suite.",
+    items: [
+      {
+        heading: "Portal Web Development Track",
+        detail: "Authenticated Next.js dashboards synced directly with HubSpot, Zoho, or custom ERP APIs in 6–10 weeks.",
+      },
+      {
+        heading: "Proven Portal Impact: Lumina Health",
+        detail: "Accessible self-service intake redesign achieved -46% incomplete session drop-off and 98.2% completion rate.",
+      },
+    ],
+    primaryLink: { label: "Web Application & Portal Development", href: "/services/web-development" },
+    secondaryLink: { label: "See Lumina Health Portal Case Study", href: "/case-studies/lumina-health-patient-experience" },
+  },
+  "ai-automation-for-business": {
+    badge: "SPECIALIST AUTOMATION ROUTE",
+    title: "Ready to Replace a Repetitive Workflow With Automation?",
+    description:
+      "Choose a single workflow—such as vendor invoice parsing or inbound ticket triage—while reserving bespoke ML/OCR models strictly for proprietary prediction needs.",
+    items: [
+      {
+        heading: "Workflow Selection Criteria",
+        detail: "Best immediate candidates handle 150+ weekly documents/tickets with predictable CRM/ERP schemas and idempotent retry needs.",
+      },
+      {
+        heading: "Custom AI vs. Workflow Automation",
+        detail: "Use our specialist AI Automation track for operational speedups, or Custom AI Engineering when training domain models.",
+      },
+    ],
+    primaryLink: { label: "Explore AI Automation Solutions", href: "/services/ai-automation-solutions" },
+    secondaryLink: { label: "Bespoke Custom AI Development", href: "/services/ai-development" },
+  },
+  "ecommerce-solutions-for-businesses": {
+    badge: "E-COMMERCE ENGINEERING & MIGRATION",
+    title: "Fix Catalog Speed, Checkout Drop-Off & Platform Fit",
+    description:
+      "Compare Shopify Plus, WooCommerce, and Headless Next.js migration paths grounded in SKU count, SEO redirect parity, and ERP sync.",
+    items: [
+      {
+        heading: "Replatforming & Store Speed",
+        detail: "Preserve ranked collection/product URLs via direct 301 maps while slashing mobile category load times.",
+      },
+      {
+        heading: "Real Store Proof: Parts Connexion",
+        detail: "High-SKU parts rebuild drove +60% organic traffic, +45% inquiries, and 0.9s mobile Lighthouse LCP.",
+      },
+    ],
+    primaryLink: { label: "E-Commerce Website Development Services", href: "/services/ecommerce-development" },
+    secondaryLink: { label: "Read Parts Connexion Store Case Study", href: "/case-studies/parts-connexion" },
+  },
+  "mastering-core-web-vitals-performance": {
+    badge: "FIELD TELEMETRY vs. LAB DIAGNOSTICS",
+    title: "Schedule a Technical SEO & Core Web Vitals Audit",
+    description:
+      "Combine 28-day CrUX field metrics (real user traffic where threshold volume exists) with mobile throttled Lighthouse lab traces to isolate JS/LCP bottlenecks cleanly.",
+    items: [
+      {
+        heading: "When Field vs. Lab Data Applies",
+        detail: "CrUX reflects 75th-percentile Chrome real users over 28 days; Lighthouse lab profiling isolates render-blocking code pre-launch and on lower-traffic routes.",
+      },
+      {
+        heading: "Direct Engineering Remediation",
+        detail: "Get actionable code patches covering LCP preload priority, React hydration splitting (INP), and layout stability (CLS).",
+      },
+    ],
+    primaryLink: { label: "Technical SEO & Performance Services", href: "/services/seo-digital-marketing" },
+    ctaLink: { label: "Request Technical Performance Audit", href: "/contact?service=seo-digital-marketing&topic=Core-Web-Vitals-Performance-Audit" },
+  },
+  "headless-cms-architecture-scalability": {
+    badge: "PRACTICAL MIGRATION READINESS CHECKLIST",
+    title: "Pre-Migration Checklist Before Moving to a Headless CMS",
+    description:
+      "Confirm editorial readiness and SEO parity before moving off WordPress or a monolithic suite onto Next.js custom web development.",
+    items: [
+      {
+        heading: "Draft Previews & 301 Redirect Matrix",
+        detail: "Wire Next.js Draft Mode webhooks for editors AND verify direct 301 redirects for every legacy category and slug.",
+      },
+      {
+        heading: "Staging Isolation & Component Governance",
+        detail: "Block staging domains with X-Robots-Tag noindex and lock reusable rich-text components so editors keep heading hierarchy clean.",
+      },
+    ],
+    primaryLink: { label: "Custom Web & Headless Architecture Services", href: "/services/web-development" },
+    ctaLink: { label: "Plan a Headless Migration Discovery", href: "/contact?service=web-development&topic=Headless-CMS-Migration-Readiness" },
+  },
+  "why-slow-websites-sabotage-lead-conversion": {
+    badge: "MEASURABLE SPEED-TO-LEADS PLAN",
+    title: "How to Measure Conversion Gains Without Guessing Causation",
+    description:
+      "Track real page latency alongside qualified inquiry completions rather than assuming speed changes caused conversion lifts.",
+    items: [
+      {
+        heading: "Connect CrUX Field LCP & INP to Funnel Steps",
+        detail: "Log 75th-percentile page load & interaction delay segmented cleanly against form_start, inquiry_submitted, and booking_confirmed events.",
+      },
+      {
+        heading: "Measured Before & After Benchmark (Parts Connexion)",
+        detail: "Speed rebuild achieved 0.9s mobile LCP alongside +45% qualified inquiries tracked post-redesign.",
+      },
+    ],
+    primaryLink: { label: "Read Full Core Web Vitals Guide", href: "/blog/mastering-core-web-vitals-performance" },
+    secondaryLink: { label: "See Parts Connexion Case Study", href: "/case-studies/parts-connexion" },
+  },
+  "custom-web-development-vs-website-builders": {
+    badge: "BUILD vs. WEBSITE BUILDER WORKSHEET",
+    title: "Score Your Project Fit Across Key Commercial Criteria",
+    description:
+      "Use this quick evaluation matrix before choosing Webflow/Wix templates versus custom Next.js development—and bring your notes into a scoping call.",
+    items: [
+      {
+        heading: "Integration Depth & IP Ownership",
+        detail: "Custom build wins whenever custom CRM/ERP portals, auth roles, proprietary calculators, or full source-code IP ownership matter.",
+      },
+      {
+        heading: "Team Editing Workflow & Multi-Year Cost",
+        detail: "Compare SaaS builder per-seat + plugin fees over 36 months against clean CMS-backed Next.js hosting.",
+      },
+    ],
+    primaryLink: { label: "Explore Custom Web Development", href: "/services/web-development" },
+    secondaryLink: { label: "Compare Transparent Packages (/pricing)", href: "/pricing" },
+    ctaLink: { label: "Bring Worksheet to Project Fit Call", href: "/contact?service=web-development&topic=Build-Vs-Builder-Evaluation" },
+  },
+  "ai-agents-and-automation-web-applications": {
+    badge: "AGENT PILOT-READINESS PROMPT",
+    title: "Evaluate One Approval-Gated Agent Workflow Before Coding",
+    description:
+      "Scope an accountable AI agent pilot cleanly around clear engineering constraints before connecting production databases.",
+    items: [
+      {
+        heading: "Single Workflow & Scoped Tool Permissions",
+        detail: "Define one concrete trigger/output AND enforce read-only vs. write API tool boundaries with strict schema checks.",
+      },
+      {
+        heading: "Human Approval Gate & Measurable Outcome",
+        detail: "Require human sign-off prior to external emails/refunds and measure extraction/routing accuracy against baseline handling time.",
+      },
+    ],
+    primaryLink: { label: "Scope AI Agent Development", href: "/services/ai-agent-development" },
+    secondaryLink: { label: "Fixed AI Automation Solutions", href: "/services/ai-automation-solutions" },
+  },
+  "technical-seo-checklist-for-modern-websites": {
+    badge: "ACTIONABLE FIRST-PASS SEQUENCE",
+    title: "Run Priority Technical Checks First (And Act on Failures)",
+    description:
+      "Before auditing dozens of edge-case items, run this critical first pass across your top commercial pages.",
+    items: [
+      {
+        heading: "Index Parity, Mobile Core Web Vitals & Schema JSON-LD",
+        detail: "Verify HTTP 200, Googlebot allowance, and 1:1 self-canonicals in Search Console, check CrUX/Lighthouse LCP <= 2.5s, and validate Organization/Service/FAQPage schemas.",
+      },
+      {
+        heading: "Found a Failed Check?",
+        detail: "Send your domain and the failing check straight to our technical SEO engineering team for a targeted remediation plan.",
+      },
+    ],
+    primaryLink: { label: "Technical SEO & Growth Services", href: "/services/seo-digital-marketing" },
+    ctaLink: { label: "Request Targeted SEO Remediation Audit", href: "/contact?service=seo-digital-marketing&topic=Failed-Technical-SEO-Check" },
+  },
+};
 
 interface BlogArticlePageProps {
   params: {
@@ -49,7 +262,7 @@ function renderTitleWithGradient(title: string) {
     return (
       <span className="block">
         <span className="text-slate-950 dark:text-white font-extrabold">{mainPart}</span>
-        <span className="text-slate-400 dark:text-slate-600 font-light mx-2">:</span>
+        <span className="text-slate-400 dark:text-slate-600 font-light mr-1.5">:{" "}</span>
         <span className="bg-gradient-brand bg-clip-text text-transparent font-black block sm:inline mt-1 sm:mt-0">
           {subPart}
         </span>
@@ -431,7 +644,7 @@ export default function SingleBlogArticlePage({
           title="Copy Link"
         >
           {copiedLink ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
-          <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-900 text-white text-[10px] font-mono rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-md">
+          <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-900 keep-dark text-white keep-white text-[10px] font-mono rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-md">
             {copiedLink ? "Copied!" : "Copy Link"}
           </span>
         </button>
@@ -444,7 +657,7 @@ export default function SingleBlogArticlePage({
           title="Share on Twitter / X"
         >
           𝕏
-          <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-900 text-white text-[10px] font-mono rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-md">
+          <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-900 keep-dark text-white keep-white text-[10px] font-mono rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-md">
             Share on 𝕏
           </span>
         </a>
@@ -457,7 +670,7 @@ export default function SingleBlogArticlePage({
           title="Share on LinkedIn"
         >
           in
-          <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-900 text-white text-[10px] font-mono rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-md">
+          <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-slate-900 keep-dark text-white keep-white text-[10px] font-mono rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-md">
             Share on LinkedIn
           </span>
         </a>
@@ -621,14 +834,8 @@ export default function SingleBlogArticlePage({
                 }
                 const isHtml = /<[a-z][\s\S]*>/i.test(trimmed);
                 if (isHtml) {
-                  // Sanitize: strip embedded empty paragraphs/divs, collapse excessive <br>, and demote any <h1> in article body to semantic <h2>
-                  const cleanHtml = trimmed
-                    .replace(/<p[^>]*>\s*(<br\s*\/?>|\s|&nbsp;)*\s*<\/p>/gi, "")
-                    .replace(/<div[^>]*>\s*(<br\s*\/?>|\s|&nbsp;)*\s*<\/div>/gi, "")
-                    .replace(/(<br\s*\/?\s*>[\s]*){3,}/gi, "<br><br>")
-                    .replace(/<h1(\s[^>]*)?>/gi, "<h2$1>")
-                    .replace(/<\/h1>/gi, "</h2>")
-                    .trim();
+                  // Sanitize via shared SSR/CSR semantic HTML cleaner (demotes embedded H1 & oversized body-style H2s)
+                  const cleanHtml = sanitizeBlogHtmlBlock(trimmed);
                   if (!cleanHtml) return null;
                   return (
                     <div
@@ -644,6 +851,68 @@ export default function SingleBlogArticlePage({
                 );
               })}
             </div>
+
+            {/* Contextual Service, Proof & Action Next Steps Matched to Article Intent */}
+            {BLOG_ACTION_MODULES[article.slug] && (() => {
+              const mod = BLOG_ACTION_MODULES[article.slug];
+              return (
+                <div className="mt-10 rounded-3xl border border-brand-cyan/30 bg-surface-elevated p-6 sm:p-8 shadow-md space-y-5">
+                  <div className="space-y-2">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-bright block">
+                      {mod.badge}
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                      {mod.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                      {mod.description}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {mod.items.map((item) => (
+                      <div
+                        key={item.heading}
+                        className="rounded-xl border border-border-subtle bg-surface p-4 space-y-1.5"
+                      >
+                        <div className="text-xs font-bold text-slate-900 dark:text-white">
+                          {item.heading}
+                        </div>
+                        <p className="text-xs text-muted leading-relaxed">{item.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
+                    <Link
+                      href={mod.primaryLink.href}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-brand text-white keep-white text-xs font-bold shadow-sm hover:brightness-110 transition-all"
+                    >
+                      <span>{mod.primaryLink.label}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    {mod.secondaryLink && (
+                      <Link
+                        href={mod.secondaryLink.href}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-border-subtle bg-surface hover:border-brand-bright/50 text-xs font-bold text-slate-900 dark:text-white transition-colors"
+                      >
+                        <span>{mod.secondaryLink.label}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
+                    {mod.ctaLink && (
+                      <Link
+                        href={mod.ctaLink.href}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-bright hover:underline px-2 py-1.5"
+                      >
+                        <span>{mod.ctaLink.label}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Dedicated Article FAQ Accordion Section */}
             {article.faqs && article.faqs.length > 0 && (
@@ -896,7 +1165,7 @@ export default function SingleBlogArticlePage({
                           : "text-muted hover:text-slate-900 dark:hover:text-white hover:bg-surface-subtle"
                           }`}
                       >
-                        {item.title}
+                        {item.title.replace(/^(?:Step\s+\d+\s*:\s*|\d+\.\s*)/i, "")}
                       </a>
                     );
                   })}

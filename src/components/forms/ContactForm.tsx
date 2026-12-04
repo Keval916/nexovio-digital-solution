@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Send, CheckCircle2, AlertCircle, Loader2, Lock, User, Building2, Mail, Phone, Layers, DollarSign, MessageSquare } from "lucide-react";
-import { trackFormSubmit } from "@/lib/analytics";
+import { Send, CheckCircle2, AlertCircle, Loader2, Lock, Tag, X } from "lucide-react";
+import { trackFormSubmit, getAcquisitionContext, AcquisitionContext } from "@/lib/analytics";
 
 interface FormData {
   name: string;
@@ -13,6 +13,34 @@ interface FormData {
   budget: string;
   message: string;
 }
+
+const PLAN_LABELS: Record<string, string> = {
+  starter: "Starter Package ($149 USD / ₹9,999 / AED 549)",
+  professional: "Professional Package ($399 USD / ₹29,999 / AED 1,499)",
+  custom: "Custom Web App / AI Architecture Build",
+  specialized: "Specialized High-Impact Overhaul or Retainer",
+  "standard-data-entry": "Standard Data Entry ($4/hr USD)",
+  "excel-client-data": "Excel & Client CRM Management ($6/hr USD)",
+  "dedicated-data-ops": "Dedicated Data Ops Specialist ($8/hr USD)",
+};
+
+const VALID_SERVICES = new Set([
+  "web-development",
+  "ecommerce-development",
+  "web-design",
+  "ui-ux-design",
+  "mobile-app-development",
+  "graphic-design",
+  "digital-marketing",
+  "data-entry-services",
+  "ai-development",
+  "generative-ai-development",
+  "ai-search-rag",
+  "ai-agent-development",
+  "ai-chatbot-development",
+  "ai-automation-solutions",
+  "full-solution",
+]);
 
 const INITIAL_FORM: FormData = {
   name: "",
@@ -26,6 +54,11 @@ const INITIAL_FORM: FormData = {
 
 export function ContactForm() {
   const [formData, setFormData] = useState<FormData>(INITIAL_FORM);
+  const [selectedPlan, setSelectedPlan] = useState<string>("");
+  const [estimatedHours, setEstimatedHours] = useState<string>("");
+  const [inquiryTopic, setInquiryTopic] = useState<string>("");
+  const [workflowScope, setWorkflowScope] = useState<string>("");
+  const [acquisitionContext, setAcquisitionContext] = useState<AcquisitionContext>({});
   const [honeypot, setHoneypot] = useState("");
   const [formStartedAt] = useState(() => Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -34,45 +67,63 @@ export function ContactForm() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const serviceParam = params.get("service");
-    const planParam = params.get("plan");
-    const hoursParam = params.get("hours");
-    const topicParam = params.get("topic");
+    const acq = getAcquisitionContext();
+    setAcquisitionContext(acq);
 
-    if (serviceParam) {
-      const validServices = new Set([
-        "web-development",
-        "web-design",
-        "ui-ux-design",
-        "mobile-app-development",
-        "graphic-design",
-        "digital-marketing",
-        "data-entry-services",
-        "ai-development",
-        "full-solution",
-      ]);
-      const normalized =
-        serviceParam === "seo-digital-marketing" ? "digital-marketing" : serviceParam;
-      if (validServices.has(normalized)) {
-        const extra = [
-          planParam ? `Plan: ${planParam}` : null,
-          hoursParam ? `Estimated Hours: ${hoursParam} hrs` : null,
-          topicParam ? `Focus: ${topicParam}` : null,
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get("service")?.trim() || "";
+    const planParam = params.get("plan")?.trim().toLowerCase() || "";
+    const hoursParam = params.get("hours")?.trim() || "";
+    const topicParam = params.get("topic")?.trim() || "";
+    const workflowParam = params.get("workflow")?.trim() || "";
+    const volumeParam = params.get("volume")?.trim() || "";
+
+    const rawServiceAlias =
+      serviceParam === "seo-digital-marketing"
+        ? "digital-marketing"
+        : serviceParam;
+    const normalizedService = VALID_SERVICES.has(rawServiceAlias)
+      ? rawServiceAlias
+      : planParam && ["starter", "professional", "custom", "specialized"].includes(planParam)
+      ? planParam === "custom"
+        ? "full-solution"
+        : "web-development"
+      : "";
+
+    if (planParam) setSelectedPlan(planParam);
+    if (hoursParam) setEstimatedHours(hoursParam);
+    if (topicParam) setInquiryTopic(topicParam.replace(/[-_]+/g, " "));
+    if (workflowParam || volumeParam) {
+      setWorkflowScope(
+        [
+          workflowParam ? `Workflow: ${workflowParam.replace(/[-_]+/g, " ")}` : null,
+          volumeParam ? `Volume: ${volumeParam}` : null,
         ]
           .filter(Boolean)
-          .join(" | ");
+          .join(" | ")
+      );
+    }
 
-        setFormData((prev) => ({
-          ...prev,
-          service: normalized,
-          message:
-            prev.message ||
-            (normalized === "data-entry-services" && extra
-              ? `Inquiry for Data Entry Services (${extra}). Please share onboarding steps and free sample availability.`
-              : prev.message),
-        }));
-      }
+    const planReadable = PLAN_LABELS[planParam] || planParam;
+    const contextParts = [
+      planParam ? `Selected Plan: ${planReadable}` : null,
+      hoursParam ? `Estimated Hours: ${hoursParam} hrs` : null,
+      topicParam ? `Focus: ${topicParam.replace(/[-_]+/g, " ")}` : null,
+      workflowParam ? `Target Workflow: ${workflowParam.replace(/[-_]+/g, " ")}` : null,
+    ].filter(Boolean);
+
+    if (normalizedService || contextParts.length > 0) {
+      setFormData((prev) => ({
+        ...prev,
+        ...(normalizedService ? { service: normalizedService } : {}),
+        message:
+          prev.message ||
+          (normalizedService === "data-entry-services" && contextParts.length > 0
+            ? `Inquiry for Data Entry Services (${contextParts.join(" | ")}). Please share onboarding steps and 20-30 row free sample availability.`
+            : contextParts.length > 0
+            ? `Project inquiry (${contextParts.join(" | ")}). Here are our project goals and timeline:`
+            : prev.message),
+      }));
     }
   }, []);
 
@@ -113,6 +164,13 @@ export function ContactForm() {
         },
         body: JSON.stringify({
           ...formData,
+          selectedPlan: selectedPlan || undefined,
+          planLabel: selectedPlan ? (PLAN_LABELS[selectedPlan] || selectedPlan) : undefined,
+          estimatedHours: estimatedHours || undefined,
+          inquiryTopic: inquiryTopic || undefined,
+          workflowScope: workflowScope || undefined,
+          acquisitionContext,
+          sourcePage: typeof window !== "undefined" ? window.location.pathname : "/contact",
           website_url: honeypot,
           form_started_at: formStartedAt,
         }),
@@ -121,9 +179,18 @@ export function ContactForm() {
       const result = await res.json();
 
       if (res.ok && result.success !== false) {
-        trackFormSubmit("contact_page_form", formData.service);
+        trackFormSubmit("contact_page_form", formData.service, {
+          plan: selectedPlan || undefined,
+          hours: estimatedHours || undefined,
+          topic: inquiryTopic || workflowScope || undefined,
+          leadType: "contact_inquiry",
+        });
         setSubmitStatus("success");
         setFormData(INITIAL_FORM);
+        setSelectedPlan("");
+        setEstimatedHours("");
+        setInquiryTopic("");
+        setWorkflowScope("");
       } else {
         setSubmitStatus("error");
         setErrorMessage(
@@ -158,7 +225,7 @@ export function ContactForm() {
             Inquiry Received Successfully!
           </h4>
           <p className="text-sm text-muted max-w-md mx-auto mb-6">
-            Thank you for reaching out. We have logged your project requirements and our engineering lead will review them within 24 hours.
+            Thank you for reaching out. We have logged your project requirements and our engineering lead will review them within 24 business hours (Mon–Fri).
           </p>
           <button
             type="button"
@@ -170,6 +237,38 @@ export function ContactForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          {(selectedPlan || estimatedHours || inquiryTopic || workflowScope) && (
+            <div className="rounded-xl border border-brand-cyan/35 bg-brand-cyan/10 p-3.5 sm:p-4 flex items-start justify-between gap-3">
+              <div className="space-y-1 text-xs">
+                <div className="inline-flex items-center gap-1.5 font-mono font-bold uppercase tracking-wider text-brand-bright">
+                  <Tag className="w-3.5 h-3.5" />
+                  <span>Pre-Selected Plan &amp; Scope Attached</span>
+                </div>
+                <div className="text-slate-800 dark:text-slate-100 font-semibold flex flex-wrap gap-x-3 gap-y-1">
+                  {selectedPlan && (
+                    <span>Package: {PLAN_LABELS[selectedPlan] || selectedPlan}</span>
+                  )}
+                  {estimatedHours && <span>Hours: {estimatedHours} hrs</span>}
+                  {inquiryTopic && <span>Focus: {inquiryTopic}</span>}
+                  {workflowScope && <span>{workflowScope}</span>}
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label="Clear selected plan context"
+                onClick={() => {
+                  setSelectedPlan("");
+                  setEstimatedHours("");
+                  setInquiryTopic("");
+                  setWorkflowScope("");
+                }}
+                className="p-1 rounded-lg text-muted hover:text-foreground hover:bg-white/40 dark:hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
           {submitStatus === "error" && (
             <div className="flex items-start gap-3 p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-500/30 text-red-700 dark:text-red-200 text-sm">
               <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
@@ -274,15 +373,21 @@ export function ContactForm() {
                 onChange={handleChange}
                 className="w-full rounded-xl border border-slate-200 dark:border-border-subtle bg-slate-50/50 dark:bg-[#071120] px-4 py-3 text-sm text-slate-900 dark:text-white focus:border-brand-cyan focus:bg-white dark:focus:bg-[#071120] focus:outline-none focus:ring-2 focus:ring-brand-cyan/20 transition-all cursor-pointer"
               >
-                <option value="web-development">Web Development</option>
-                <option value="web-design">Web Design</option>
-                <option value="ui-ux-design">UI/UX Design</option>
+                <option value="web-development">Web Development &amp; Portals</option>
+                <option value="ecommerce-development">E-Commerce Development</option>
+                <option value="web-design">Website Design &amp; Redesign</option>
+                <option value="ui-ux-design">UI/UX &amp; Product Design</option>
                 <option value="mobile-app-development">Mobile App Development</option>
-                <option value="graphic-design">Graphic Design</option>
-                <option value="digital-marketing">Digital Marketing &amp; SEO</option>
+                <option value="graphic-design">Graphic &amp; Brand Design</option>
+                <option value="digital-marketing">SEO &amp; Digital Marketing</option>
                 <option value="data-entry-services">Data Entry &amp; Excel Management</option>
-                <option value="ai-development">AI Agent &amp; Automation</option>
-                <option value="full-solution">Complete Digital Solution</option>
+                <option value="ai-development">Custom AI Development</option>
+                <option value="generative-ai-development">Generative AI &amp; Copilots</option>
+                <option value="ai-search-rag">AI Search &amp; RAG Systems</option>
+                <option value="ai-agent-development">AI Agent Development</option>
+                <option value="ai-chatbot-development">AI Chatbot Development</option>
+                <option value="ai-automation-solutions">AI Automation Solutions</option>
+                <option value="full-solution">Complete End-to-End Solution</option>
               </select>
             </div>
           </div>

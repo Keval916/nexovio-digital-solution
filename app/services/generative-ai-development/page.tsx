@@ -15,6 +15,7 @@ export const metadata: Metadata = generatePageMetadata({
     "LLM guardrail engineering",
   ],
   path: "/services/generative-ai-development",
+  ogImage: "/images/services/generative-ai/generative-ai-development-services.jpg",
 });
 
 export default function Page() {

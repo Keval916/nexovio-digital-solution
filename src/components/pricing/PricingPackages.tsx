@@ -222,7 +222,11 @@ export function PricingPackages({
                 Speed Overhauls, Custom AI Agents, or Agency White-Label?
               </h4>
               <p className="text-xs text-slate-600 dark:text-slate-300 max-w-2xl">
-                We provide fixed-outcome engagements including <strong>Guaranteed 95+ Core Web Vitals Overhauls</strong>, <strong>Customer Support AI Agents</strong>, and <strong>Dedicated Agency White-Label Retainers</strong> under strict NDA.
+                We provide fixed-outcome engagements including <strong>Performance Overhauls targeting 95+ Lighthouse Performance scores</strong> (measured under mobile &amp; desktop lab profiles alongside CrUX Core Web Vitals field targets of LCP &le; 2.5s, INP &le; 200ms, and CLS &le; 0.1 where traffic volume exists —{" "}
+                <Link href="/blog/mastering-core-web-vitals-performance" className="text-brand-bright hover:underline font-semibold">
+                  see measurement methodology
+                </Link>
+                ), <strong>Customer Support AI Agents</strong>, and <strong>Dedicated Agency White-Label Retainers</strong> under mutual NDA.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0 flex-wrap">

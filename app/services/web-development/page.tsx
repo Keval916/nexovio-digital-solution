@@ -16,6 +16,7 @@ export const metadata: Metadata = generatePageMetadata({
     "enterprise web development",
   ],
   path: "/services/web-development",
+  ogImage: "/images/services/web-development/web-dev-hero.jpg",
 });
 
 export default function Page() {

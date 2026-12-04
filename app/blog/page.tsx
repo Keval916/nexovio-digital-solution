@@ -20,6 +20,7 @@ export const metadata = generatePageMetadata({
     "Core Web Vitals Guide",
   ],
   path: "/blog",
+  ogImage: "/images/blog/custom-web-development-vs-website-builders.webp",
 });
 
 export default async function Page() {

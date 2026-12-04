@@ -26,7 +26,7 @@ import { Card } from "@/src/components/ui/Card";
 import { FaqSection } from "@/src/components/sections/FaqSection";
 import { SITE_NAME, SITE_URL } from "@/src/lib/seo";
 import { getBreadcrumbSchema } from "@/src/lib/schema";
-import { trackContactClick, trackCtaClick, trackFormSubmit } from "@/src/lib/analytics";
+import { trackContactClick, trackCtaClick, trackBookingConfirmed } from "@/src/lib/analytics";
 
 // ==========================================
 // CALL AGENDA PILLARS
@@ -117,7 +117,7 @@ export default function ScheduleCallPage() {
     const handleCalendlyMessage = (e: MessageEvent) => {
       if (e.origin !== "https://calendly.com") return;
       if (e.data && e.data.event === "calendly.event_scheduled") {
-        trackFormSubmit("calendly_discovery_call", "discovery_call");
+        trackBookingConfirmed("calendly_discovery_call", { topic: "30_min_discovery_call" });
       }
     };
     window.addEventListener("message", handleCalendlyMessage);
@@ -265,6 +265,29 @@ export default function ScheduleCallPage() {
                 className="w-full min-h-[700px] sm:min-h-[750px] rounded-xl border-0"
                 loading="eager"
               />
+            </div>
+
+            {/* Mobile & Strict Cookie-Blocker Fallback Strip */}
+            <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
+              <span>
+                On mobile or blocking third-party cookies? Use the{" "}
+                <a
+                  href="https://calendly.com/nexoviodigitalsolutions-info/30min?back=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brand-bright hover:underline"
+                >
+                  direct 30-minute Calendly link
+                </a>{" "}
+                or send a written brief via our{" "}
+                <Link href="/contact" className="font-semibold text-brand-bright hover:underline">
+                  project contact form
+                </Link>
+                .
+              </span>
+              <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
+                30-Min Discovery Call • Auto-Timezone
+              </span>
             </div>
           </div>
         </div>

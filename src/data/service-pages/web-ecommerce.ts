@@ -270,7 +270,7 @@ export const webDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "Structured 4-Stage Engineering Process",
+  methodologyTitle: "Our Custom Web Engineering Workflow",
   methodologySubtitle:
     "Weekly demos, transparent Git milestones, and zero surprise launch weeks.",
   methodology: [
@@ -386,11 +386,62 @@ export const webDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
+  scopeMatrix: {
+    badge: "SCOPE BY BUILD TYPE",
+    title: "Buyer-Ready Scope Guide: Websites vs. Portals vs. SaaS",
+    subtitle:
+      "Select the engineering track that fits your project stage—each with fixed milestone deliverables, realistic timelines, and verified production proof.",
+    columns: ["Project Track", "Core Deliverables", "Ballpark Timeline", "Qualifying Inputs"],
+    rows: [
+      {
+        label: "High-Speed Business Website",
+        cells: [
+          "Next.js/WordPress architecture, mobile-first conversion layout, CMS collections, technical schema, Core Web Vitals optimization",
+          "3 – 6 weeks",
+          "Target sitemap, primary buyer offers, brand assets, analytics/CRM endpoints",
+        ],
+        proofLabel: "Infiniti Home Comfort (+185% Leads)",
+        proofHref: "/case-studies/infiniti-home-comfort",
+        ctaLabel: "Scope Website",
+        ctaHref: "/contact?service=web-development&topic=Business-Website-Build",
+      },
+      {
+        label: "Customer & B2B Portal",
+        cells: [
+          "Authenticated client dashboard, role-based access control, order/ticket/document status sync with HubSpot/ERP, audit logging",
+          "6 – 10 weeks",
+          "Core repetitive workflows, source system APIs, user roles & pilot group size",
+        ],
+        proofLabel: "Lumina Health Portal (-46% Drop-Off)",
+        proofHref: "/case-studies/lumina-health-patient-experience",
+        ctaLabel: "Scope Portal Pilot",
+        ctaHref: "/contact?service=web-development&topic=Customer-Portal-Pilot",
+      },
+      {
+        label: "Custom SaaS Web Application",
+        cells: [
+          "Multi-tenant Next.js + PostgreSQL architecture, Stripe subscription billing, SSO/permissions, API documentation & staging CI/CD",
+          "8 – 16 weeks",
+          "Product PRD/wireframes, tenant isolation needs, MVP feature priority list",
+        ],
+        proofLabel: "Apex Cloud SaaS (+240% Demos)",
+        proofHref: "/case-studies/b2b-digital-platform",
+        ctaLabel: "Scope SaaS Build",
+        ctaHref: "/contact?service=web-development&topic=SaaS-Application-Build",
+      },
+    ],
+    guideNote:
+      "Evaluating a customer portal pilot first? Read our practical scoping breakdown on when a portal pays back.",
+    guideLinkLabel: "Read Customer Self-Service Portal Guide",
+    guideLinkHref: "/blog/customer-self-service-portal-business-guide",
+  },
+
   ctaBadge: "CUSTOM WEB ARCHITECTURE",
   ctaTitle: "Ready to Upgrade Your Website or Web Application?",
   ctaDescription:
-    "Share your technical goals, legacy URLs, or portal requirements with our engineering team and get a transparent roadmap and scope estimate.",
+    "Share your project type, portal pilot goals, or technical bottlenecks with our engineering team for a clear scope and timeline estimate.",
   ctaPrimaryLabel: "Request Web Architecture Proposal",
+  ctaHref: "/contact?service=web-development&topic=Custom-Web-Architecture-Proposal",
 };
 
 export const ecommerceDevelopmentConfig: ServicePageConfig = {
@@ -672,7 +723,7 @@ export const ecommerceDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "4-Phase E-Commerce Delivery Roadmap",
+  methodologyTitle: "How We Architect & Launch Online Stores",
   methodologySubtitle:
     "Built to protect active revenue and search rankings throughout platform launches or migrations.",
   methodology: [
@@ -788,9 +839,63 @@ export const ecommerceDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
+  scopeMatrix: {
+    badge: "PLATFORM DECISION TABLE",
+    title: "Choose the Right E-Commerce Platform: Shopify vs. WooCommerce vs. Headless",
+    subtitle:
+      "Compare platform fit objectively across catalog complexity, URL/SEO migration risk, internal team editing workflow, and ongoing operating costs.",
+    columns: ["Platform Option", "SKU & Catalog Fit", "Migration Constraints", "Team Workflow", "Operating Cost Profile"],
+    rows: [
+      {
+        label: "Shopify / Shopify Plus",
+        cells: [
+          "50 – 50,000+ SKUs with fast native checkout and built-in POS/shipping ecosystems",
+          "Preserves/maps collection & product URLs via 301 redirect matrix; script migration required",
+          "Low developer dependency for daily promotions, bundles, and merchandising",
+          "SaaS platform fee + transaction/app stack fees; predictable hosting SLA",
+        ],
+        proofLabel: "See Store Speed Architecture",
+        proofHref: "/case-studies/parts-connexion",
+        ctaLabel: "Plan Shopify Build",
+        ctaHref: "/contact?service=ecommerce-development&topic=Shopify-Store-Architecture",
+      },
+      {
+        label: "WooCommerce Engineering",
+        cells: [
+          "Custom B2B wholesale pricing, quote-to-cart rules, and deep WordPress content hubs",
+          "Clean database & media optimization needed at >10k SKUs to keep queries sub-second",
+          "Familiar WordPress editorial control alongside flexible custom PHP/REST hooks",
+          "No SaaS revenue tax; pay managed cloud hosting & scheduled plugin/security upkeep",
+        ],
+        proofLabel: "Read E-Commerce Solutions Guide",
+        proofHref: "/blog/ecommerce-solutions-for-businesses",
+        ctaLabel: "Plan WooCommerce Build",
+        ctaHref: "/contact?service=ecommerce-development&topic=WooCommerce-Store-Build",
+      },
+      {
+        label: "Headless Next.js Storefront",
+        cells: [
+          "Multi-region brands or 100k+ technical parts SKUs needing sub-second LCP and complex search",
+          "Requires structured PIM/ERP webhook sync plus careful canonical & faceted crawl rules",
+          "Content editors use headless CMS while engineering ships ultra-fast React UI",
+          "Higher initial build scope; minimal per-transaction app bloat and full IP control",
+        ],
+        proofLabel: "Parts Connexion (+60% Traffic, 0.9s LCP)",
+        proofHref: "/case-studies/parts-connexion",
+        ctaLabel: "Plan Headless Store",
+        ctaHref: "/contact?service=ecommerce-development&topic=Headless-Ecommerce-Migration",
+      },
+    ],
+    guideNote:
+      "Comparing migration risks and catalog speed tradeoffs before replatforming?",
+    guideLinkLabel: "Read Ecommerce Solutions & Migration Guide",
+    guideLinkHref: "/blog/ecommerce-solutions-for-businesses",
+  },
+
   ctaBadge: "REVENUE-READY COMMERCE",
   ctaTitle: "Ready to Launch or Scale Your Online Store?",
   ctaDescription:
-    "Tell us about your current platform, catalog complexity, and conversion goals to receive an architectural recommendation.",
+    "Tell us about your SKU count, current platform, and conversion bottlenecks to receive a clear architecture recommendation.",
   ctaPrimaryLabel: "Get E-Commerce Proposal",
+  ctaHref: "/contact?service=ecommerce-development&topic=Ecommerce-Platform-Proposal",
 };

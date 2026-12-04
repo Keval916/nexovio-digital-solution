@@ -18,6 +18,11 @@ const nextConfig = {
         permanent: false,
       },
       {
+        source: '/ai-development',
+        destination: '/services/ai-development',
+        permanent: true,
+      },
+      {
         source: '/generative-ai-development',
         destination: '/services/generative-ai-development',
         permanent: true,

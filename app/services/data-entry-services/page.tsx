@@ -15,6 +15,7 @@ export const metadata: Metadata = generatePageMetadata({
     "virtual data entry team",
   ],
   path: "/services/data-entry-services",
+  ogImage: "/images/services/data-entry/data-entry-operations-specialist-hero.jpg",
 });
 
 export default function Page() {

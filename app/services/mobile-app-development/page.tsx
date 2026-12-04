@@ -15,6 +15,7 @@ export const metadata: Metadata = generatePageMetadata({
     "enterprise mobile applications",
   ],
   path: "/services/mobile-app-development",
+  ogImage: "/images/services/mobile-app-development/mobile-app-development-hero.webp",
 });
 
 export default function Page() {

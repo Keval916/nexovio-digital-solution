@@ -12,16 +12,27 @@ function formatBudgetLabel(budgetVal?: string): string {
 
 function formatServiceLabel(serviceVal?: string): string {
   if (!serviceVal) return "General Inquiry";
-  if (serviceVal === "web-development") return "Web Development";
-  if (serviceVal === "web-design") return "Web Design";
-  if (serviceVal === "ui-ux-design") return "UI/UX Design";
-  if (serviceVal === "mobile-app-development") return "Mobile App Development";
-  if (serviceVal === "graphic-design") return "Graphic Design";
-  if (serviceVal === "digital-marketing" || serviceVal === "seo-digital-marketing") return "Digital Marketing / SEO";
-  if (serviceVal === "data-entry-services") return "Data Entry & Excel Management";
-  if (serviceVal === "free-website-audit" || serviceVal === "website-growth-review") return "Free Website Growth Review";
-  if (serviceVal === "full-solution") return "Complete End-to-End Digital Solution";
-  return serviceVal;
+  const map: Record<string, string> = {
+    "web-development": "Web Development & Portals",
+    "ecommerce-development": "E-Commerce Development",
+    "web-design": "Website Design & Redesign",
+    "ui-ux-design": "UI/UX & Product Design",
+    "mobile-app-development": "Mobile App Development",
+    "graphic-design": "Graphic & Brand Design",
+    "digital-marketing": "SEO & Digital Marketing",
+    "seo-digital-marketing": "SEO & Digital Marketing",
+    "data-entry-services": "Data Entry & Excel Management",
+    "ai-development": "Custom AI Development",
+    "generative-ai-development": "Generative AI & Copilots",
+    "ai-search-rag": "AI Search & RAG Systems",
+    "ai-agent-development": "AI Agent Development",
+    "ai-chatbot-development": "AI Chatbot Development",
+    "ai-automation-solutions": "AI Automation Solutions",
+    "free-website-audit": "Free Technical & Core Web Vitals Audit",
+    "website-growth-review": "Free Website Growth Review",
+    "full-solution": "Complete End-to-End Digital Solution",
+  };
+  return map[serviceVal] || serviceVal;
 }
 
 // In-memory IP rate limiter: max 5 requests per 10 minutes per IP
@@ -94,6 +105,12 @@ export async function POST(request: Request) {
       targetWebsite,
       siteUrl,
       primaryGoal,
+      selectedPlan,
+      planLabel,
+      estimatedHours,
+      inquiryTopic,
+      workflowScope,
+      acquisitionContext,
       website_url,
       honeypot,
       hp_check,
@@ -209,6 +226,25 @@ export async function POST(request: Request) {
 
     const formattedBudget = formatBudgetLabel(budget);
     const formattedService = formatServiceLabel(service);
+    const formattedPlan = planLabel || selectedPlan || "";
+    const formattedScopeContext = [
+      formattedPlan ? `Plan: ${formattedPlan}` : null,
+      estimatedHours ? `Estimated Hours: ${estimatedHours} hrs` : null,
+      inquiryTopic ? `Topic: ${inquiryTopic}` : null,
+      workflowScope ? workflowScope : null,
+    ]
+      .filter(Boolean)
+      .join(" | ");
+    const acq = acquisitionContext && typeof acquisitionContext === "object" ? acquisitionContext : {};
+    const formattedAcquisition = [
+      acq.utm_source ? `utm_source=${acq.utm_source}` : null,
+      acq.utm_medium ? `utm_medium=${acq.utm_medium}` : null,
+      acq.utm_campaign ? `utm_campaign=${acq.utm_campaign}` : null,
+      acq.referrer_host ? `referrer=${acq.referrer_host}` : null,
+      acq.landing_path ? `landing=${acq.landing_path}` : null,
+    ]
+      .filter(Boolean)
+      .join(", ");
     const recipientEmail = (process.env.CONTACT_RECEIVER_EMAIL || "info@nexoviodigitalsolutions.com").trim();
 
     // 2. Direct Backend Hostinger SMTP Configuration
@@ -289,7 +325,9 @@ Email Address: ${email}
 Company: ${company || "Not Specified"}
 Phone / WhatsApp: ${phone || "Not Provided"}
 Service Needed: ${formattedService}
+Selected Package / Scope: ${formattedScopeContext || "Not Pre-Selected"}
 Budget Range: ${formattedBudget}
+Acquisition Context: ${formattedAcquisition || "Direct / Organic"}
 
 Project Details & Goals:
 ${resolvedMessage}
@@ -451,6 +489,22 @@ Sent via Nexovio Digital Solutions Lead Server
                   <td class="label">Service Required</td>
                   <td class="value service-text">${formattedService}</td>
                 </tr>
+                ${
+                  formattedScopeContext
+                    ? `<tr>
+                  <td class="label">Selected Package / Scope</td>
+                  <td class="value" style="color: #0284c7;">${formattedScopeContext}</td>
+                </tr>`
+                    : ""
+                }
+                ${
+                  formattedAcquisition
+                    ? `<tr>
+                  <td class="label">Acquisition Attribution</td>
+                  <td class="value" style="font-size: 12px; color: #475569;">${formattedAcquisition}</td>
+                </tr>`
+                    : ""
+                }
                 <tr>
                   <td class="label">Budget Range</td>
                   <td class="value">
@@ -545,7 +599,7 @@ Our technical engineering team is currently evaluating your project details. We 
 
 Summary of Your Submission:
 - Service Required: ${formattedService}
-- Company: ${company || "Not Specified"}
+${formattedScopeContext ? `- Selected Plan / Scope: ${formattedScopeContext}\n` : ""}- Company: ${company || "Not Specified"}
 - Estimated Budget: ${formattedBudget}
 - Your Message: ${message}
 
@@ -721,6 +775,14 @@ https://www.nexoviodigitalsolutions.com
                     <td class="label">Service Required</td>
                     <td class="value" style="color: #00c6ff;">${formattedService}</td>
                   </tr>
+                  ${
+                    formattedScopeContext
+                      ? `<tr>
+                    <td class="label">Selected Plan / Scope</td>
+                    <td class="value" style="color: #38bdf8;">${formattedScopeContext}</td>
+                  </tr>`
+                      : ""
+                  }
                   <tr>
                     <td class="label">Company</td>
                     <td class="value">${company || "Not Specified"}</td>

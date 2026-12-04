@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   Mail,
@@ -27,7 +27,7 @@ import {
 import { Breadcrumbs } from "@/src/components/layout/Breadcrumbs";
 import { ContactForm } from "@/src/components/forms/ContactForm";
 import { getContactPageSchema } from "@/src/lib/schema";
-import { trackContactClick } from "@/src/lib/analytics";
+import { trackContactClick, trackBookingConfirmed } from "@/src/lib/analytics";
 import { FaqSection } from "../components/sections/FaqSection";
 
 const WHY_CHOOSE_US = [
@@ -57,7 +57,7 @@ const FAQS = [
   {
     question: "How quickly will I get a response?",
     answer:
-      "Our engineering and strategy leads review all project inquiries within 24 hours (1 business day) with a preliminary scope evaluation.",
+      "Our engineering and strategy leads review all project inquiries within 24 business hours (Monday–Friday) with a preliminary scope evaluation.",
   },
   {
     question: "Do you work with international clients?",
@@ -86,6 +86,17 @@ export default function ContactPage() {
   const contactPhone = process.env.NEXT_PUBLIC_PHONE || "+91-6351312234";
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+91-6351312234";
   const contactSchema = getContactPageSchema();
+
+  useEffect(() => {
+    const handleCalendlyMessage = (e: MessageEvent) => {
+      if (e.origin !== "https://calendly.com") return;
+      if (e.data && e.data.event === "calendly.event_scheduled") {
+        trackBookingConfirmed("contact_page_calendly", { topic: "30_min_discovery_call" });
+      }
+    };
+    window.addEventListener("message", handleCalendlyMessage);
+    return () => window.removeEventListener("message", handleCalendlyMessage);
+  }, []);
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -142,8 +153,8 @@ export default function ContactPage() {
                     <MessageSquare className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">Quick Response</h4>
-                    <p className="text-[11px] text-muted">Usually within 24 hours</p>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">Quick Response</div>
+                    <p className="text-[11px] text-muted">Within 24 business hrs (Mon–Fri)</p>
                   </div>
                 </div>
 
@@ -152,7 +163,7 @@ export default function ContactPage() {
                     <Users className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">Talk to Experts</h4>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">Talk to Experts</div>
                     <p className="text-[11px] text-muted">Get the right guidance</p>
                   </div>
                 </div>
@@ -162,7 +173,7 @@ export default function ContactPage() {
                     <Lightbulb className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">Custom Solutions</h4>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">Custom Solutions</div>
                     <p className="text-[11px] text-muted">Built for your business</p>
                   </div>
                 </div>
@@ -182,7 +193,7 @@ export default function ContactPage() {
                     className="object-cover object-top"
                   />
                   {/* Floating live indicator */}
-                  <div className="absolute bottom-4 left-4 right-4 p-3 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/10 text-white flex items-center justify-between shadow-xl">
+                  <div className="absolute bottom-4 left-4 right-4 p-3 rounded-2xl bg-slate-900/90 keep-dark backdrop-blur-md border border-white/15 keep-border text-white keep-white flex items-center justify-between shadow-xl">
                     <div className="flex items-center gap-2.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                       <span className="text-xs font-medium">Direct Engineering Lead Review</span>
@@ -239,7 +250,7 @@ export default function ContactPage() {
                           {contactEmail}
                         </span>
                         <span className="text-xs text-blue-200 mt-1 block font-medium">
-                          We reply within 24 hours
+                          Replies within 24 business hours (Mon–Fri)
                         </span>
                       </div>
                     </a>
@@ -387,12 +398,12 @@ export default function ContactPage() {
                 </span>
               </div>
               <a
-                href="https://calendly.com/nexoviodigitalsolutions-info"
+                href="https://calendly.com/nexoviodigitalsolutions-info/30min?back=1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:underline"
               >
-                <span>Open Calendly in New Tab</span>
+                <span>Open 30-Min Calendly in New Tab</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -403,7 +414,7 @@ export default function ContactPage() {
                 width="100%"
                 height="700"
                 frameBorder="0"
-                title="Schedule a Call with Nexovio Digital Solutions"
+                title="Schedule a 30-Minute Discovery Call with Nexovio Digital Solutions"
                 className="w-full min-h-[680px] sm:min-h-[720px] rounded-xl border-0"
               />
             </div>

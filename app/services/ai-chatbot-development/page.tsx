@@ -15,6 +15,7 @@ export const metadata: Metadata = generatePageMetadata({
     "RAG support assistant",
   ],
   path: "/services/ai-chatbot-development",
+  ogImage: "/images/services/ai-chatbots/ai-chatbot-hero-interface.jpg",
 });
 
 export default function Page() {

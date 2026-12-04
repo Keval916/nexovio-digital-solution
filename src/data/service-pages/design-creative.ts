@@ -227,7 +227,7 @@ export const webDesignConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "Collaborative 4-Step Website Design Workflow",
+  methodologyTitle: "Our Collaborative Website Design Workflow",
   methodologySubtitle:
     "Structured creative checkpoints so visual direction aligns cleanly with business goals before full page rollout.",
   methodology: [
@@ -338,11 +338,67 @@ export const webDesignConfig: ServicePageConfig = {
     },
   ],
 
+  buyerProofModule: {
+    badge: "MARKETING REDESIGN vs. PRODUCT UX",
+    title: "Website Redesign Deliverables Checklist & Boundary With Product UI/UX",
+    subtitle:
+      "Need a high-converting corporate marketing site refresh or deep SaaS workflow prototyping? See exactly what this redesign service includes—without opening two pages.",
+    blocks: [
+      {
+        label: "Website Design Scope (Marketing & Lead Sites)",
+        badge: "THIS SERVICE",
+        tone: "info",
+        summary: "Built to position your brand, clarify offers, pass mobile readability benchmarks, and turn organic/paid visits into booked calls.",
+        details: [
+          "Homepage, service landing pages, comparison tables & conversion funnel layout",
+          "Mobile-responsive Figma templates ready for clean Web/CMS implementation",
+          "Visual trust hierarchy, above-the-fold CTA placement & Core Web Vitals-friendly typography",
+        ],
+      },
+      {
+        label: "Inside Injury Redesign Benchmark",
+        badge: "PROVEN EXAMPLE",
+        tone: "success",
+        summary: "Modernized a high-trust legal firm website with mobile thumb-friendly intake, clear case evaluation pathways, and fast LCP.",
+        details: [
+          "+70% website traffic growth following structural redesign & navigation clarity",
+          "+55% increase in qualified client inquiries via mobile-first form UX",
+          "0.8s mobile LCP load time across service pages",
+        ],
+      },
+      {
+        label: "When You Need Product UI/UX Design Instead",
+        badge: "DISTINCT SCOPE",
+        tone: "warning",
+        summary: "Designing multi-step SaaS dashboards, authenticated customer portals, or mobile app state flows belongs in our dedicated UI/UX practice.",
+        details: [
+          "User interviews, task-flow mapping & clickable Figma app prototypes",
+          "Design systems with complex table states, permissions & empty/error flows",
+          "Explore dedicated UI/UX Product Systems if you are building software screens",
+        ],
+      },
+    ],
+    checklistTitle: "Marketing Website Redesign Checklist",
+    checklistItems: [
+      "Audit existing traffic pages & top exit URLs",
+      "Clarify H1 offer, proof metrics & ICP fit above the fold",
+      "Standardize mobile nav & zero-friction contact forms",
+      "Align redesign CTAs with active sales calendar/CRM flow",
+    ],
+    ctaLabel: "Request Marketing Website Redesign",
+    ctaHref: "/contact?service=web-design&topic=Marketing-Website-Redesign",
+    secondaryLinkLabel: "Need SaaS App UX Instead? See UI/UX Design",
+    secondaryLinkHref: "/services/ui-ux-design",
+    proofCaseLabel: "View Inside Injury Case Study →",
+    proofCaseHref: "/case-studies/inside-injury",
+  },
+
   ctaBadge: "CONVERSION WEB DESIGN",
   ctaTitle: "Give Your Brand a Website Buyers Immediately Trust",
   ctaDescription:
-    "Share your current URL or upcoming launch goals with our design team for a custom scope and timeline.",
+    "Share your current website URL or upcoming launch goals with our design team for a focused redesign plan and quote.",
   ctaPrimaryLabel: "Request Website Design Quote",
+  ctaHref: "/contact?service=web-design&topic=Marketing-Website-Redesign",
 };
 
 export const uiUxDesignConfig: ServicePageConfig = {
@@ -612,7 +668,7 @@ export const uiUxDesignConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "Iterative 4-Stage Product UX Process",
+  methodologyTitle: "Our Research-Led Product UX Process",
   methodologySubtitle:
     "Test assumptions quickly in Figma before spending engineering sprints building the wrong interface.",
   methodology: [
@@ -723,11 +779,60 @@ export const uiUxDesignConfig: ServicePageConfig = {
     },
   ],
 
+  buyerProofModule: {
+    badge: "ANNOTATED HANDOFF SPECIMEN",
+    title: "What a Complete Figma & Developer Handoff Package Includes",
+    subtitle:
+      "Before engineering writes a single component, your product lead can inspect research inputs, structured revision checkpoints, and documented Figma dev specs.",
+    blocks: [
+      {
+        label: "Discovery & UX Research Inputs",
+        badge: "INPUTS",
+        tone: "info",
+        summary: "Every wireframe starts from documented user friction—never guesswork.",
+        details: [
+          "Audit of live session funnels, drop-off points, and support ticket blockers",
+          "Task-flow diagrams covering edge cases, empty states, and permission boundaries",
+          "Low-fidelity structural review approved prior to high-fidelity visual polish",
+        ],
+      },
+      {
+        label: "Two Structured Revision Cycles",
+        badge: "PROTOTYPE SIGN-OFF",
+        tone: "default",
+        summary: "Predictable stakeholder review cadence with interactive Figma prototypes.",
+        details: [
+          "Cycle 1: Interactive click-through prototype usability walkthrough with async Loom annotations",
+          "Cycle 2: Edge-case refinement, responsive breakpoint pass & accessibility contrast QA (WCAG 2.1 AA)",
+          "Full interactive prototype approved on mobile & desktop frames before handoff",
+        ],
+      },
+      {
+        label: "Developer-Ready Figma Specification",
+        badge: "DEV HANDOFF",
+        tone: "success",
+        summary: "Clean component specs engineers can translate directly into React / Tailwind tokens.",
+        details: [
+          "Named CSS variable design tokens (color, spacing, type scale, dark/light modes)",
+          "Every component state documented: hover, focus, active, loading, error & validation",
+          "Lumina Health onboarding redesign cut drop-off by 46% using this exact handoff workflow",
+        ],
+      },
+    ],
+    ctaLabel: "Request UI/UX Discovery & Prototype",
+    ctaHref: "/contact?service=ui-ux-design&topic=Product-UX-Prototype-And-Handoff",
+    secondaryLinkLabel: "Need a Corporate Marketing Site Instead? →",
+    secondaryLinkHref: "/services/web-design",
+    proofCaseLabel: "Inspect Lumina Health Patient Portal Case Study →",
+    proofCaseHref: "/case-studies/lumina-health-patient-experience",
+  },
+
   ctaBadge: "PRODUCT UX ARCHITECTURE",
   ctaTitle: "Design Software Interfaces Users Adopt Effortlessly",
   ctaDescription:
-    "Share your product brief, active app URL, or MVP feature list to map a clear UX sprint timeline.",
+    "Share your product brief, active app URL, or MVP feature list to map research inputs, revision rounds, and Figma developer handoff.",
   ctaPrimaryLabel: "Discuss Product UI/UX",
+  ctaHref: "/contact?service=ui-ux-design&topic=Product-UX-Design-Sprint",
 };
 
 export const graphicDesignConfig: ServicePageConfig = {
@@ -966,7 +1071,7 @@ export const graphicDesignConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "4-Step Brand & Graphic Design Process",
+  methodologyTitle: "How We Craft Memorable Brand Identities",
   methodologySubtitle:
     "Structured exploration ensuring distinct original work rather than off-the-shelf clip art.",
   methodology: [
@@ -1077,9 +1182,56 @@ export const graphicDesignConfig: ServicePageConfig = {
     },
   ],
 
+  buyerProofModule: {
+    badge: "BRAND IDENTITY & HANDOFF MINI-PORTFOLIO",
+    title: "Approved Brand Identity Deliverables & Production File Handoff",
+    subtitle:
+      "See how our branding engagements package vector logos, application mockups, and source files—and seamlessly connect to your website redesign.",
+    blocks: [
+      {
+        label: "Scalable Logo System & Brand Book",
+        badge: "IDENTITY ASSETS",
+        tone: "info",
+        summary: "Clean geometric wordmarks, icon marks, light/dark lockups, and typographic hierarchy.",
+        details: [
+          "Primary horizontal, stacked square, and monochrome favicon variants",
+          "HEX, RGB, CMYK, and Pantone color specifications with minimum contrast pairings",
+          "Typography rules tested for crisp web and print legibility",
+        ],
+      },
+      {
+        label: "Digital & Marketing Application Mockups",
+        badge: "CAMPAIGN READY",
+        tone: "default",
+        summary: "Real-world mockups validating how your new identity performs across touchpoints.",
+        details: [
+          "Social media, LinkedIn carousel, and paid ad banner templates",
+          "Sales/investor pitch deck master layouts and one-pager PDF templates",
+          "Web hero banner & email header previews aligned for website build handoff",
+        ],
+      },
+      {
+        label: "Complete Source File Handoff Kit",
+        badge: "FULL OWNERSHIP",
+        tone: "success",
+        summary: "Zero locked proprietary formats—you receive every editable vector and production file.",
+        details: [
+          "Editable vector masters: SVG, AI, EPS, and high-res transparent PNG",
+          "Figma brand library tokens & Canva/Figma editable social marketing kit",
+          "Print-ready CMYK PDF/X exports with bleed and trim marks",
+        ],
+      },
+    ],
+    ctaLabel: "Start Brand Identity & Creative Brief",
+    ctaHref: "/contact?service=graphic-design&topic=Brand-Identity-And-File-Handoff",
+    secondaryLinkLabel: "Pair With a Website Redesign →",
+    secondaryLinkHref: "/services/web-design",
+  },
+
   ctaBadge: "BRAND IDENTITY & DESIGN",
   ctaTitle: "Build a Visual Identity Your Market Remembers",
   ctaDescription:
     "Whether launching a brand book, upgrading an investor deck, or scaling campaign creative, share your goals for a clean estimate.",
   ctaPrimaryLabel: "Start Creative Brief",
+  ctaHref: "/contact?service=graphic-design&topic=Brand-Identity-And-Creative-Brief",
 };

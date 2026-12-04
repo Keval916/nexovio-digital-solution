@@ -438,6 +438,97 @@ export function ServicePageTemplate({
         </div>
       </section>
 
+      {/* Optional Buyer Decision & Scope Matrix */}
+      {config.scopeMatrix && (
+        <section className="py-16 sm:py-20 bg-background border-b border-border-subtle/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              badge={config.scopeMatrix.badge}
+              title={config.scopeMatrix.title}
+              description={config.scopeMatrix.subtitle}
+            />
+
+            <div className="rounded-3xl border border-border-subtle bg-surface-elevated overflow-hidden shadow-md">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse min-w-[680px]">
+                  <thead>
+                    <tr className="bg-surface-subtle border-b border-border-subtle">
+                      {config.scopeMatrix.columns.map((col) => (
+                        <th
+                          key={col}
+                          className="py-3.5 px-5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200"
+                        >
+                          {col}
+                        </th>
+                      ))}
+                      <th className="py-3.5 px-5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 text-right">
+                        Next Step
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border-subtle/70 text-xs sm:text-sm">
+                    {config.scopeMatrix.rows.map((row) => (
+                      <tr
+                        key={row.label}
+                        className="hover:bg-surface-subtle/40 transition-colors align-top"
+                      >
+                        <td className="py-4 px-5 font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                          {row.label}
+                          {row.proofHref && row.proofLabel && (
+                            <Link
+                              href={row.proofHref}
+                              className="mt-1.5 block text-[11px] font-semibold text-brand-bright hover:underline whitespace-normal"
+                            >
+                              {row.proofLabel} →
+                            </Link>
+                          )}
+                        </td>
+                        {row.cells.map((cell, idx) => (
+                          <td
+                            key={idx}
+                            className="py-4 px-5 text-muted leading-relaxed"
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                        <td className="py-4 px-5 text-right whitespace-nowrap">
+                          {row.ctaHref && row.ctaLabel && (
+                            <Link
+                              href={row.ctaHref}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-bright/10 text-brand-bright hover:bg-brand-bright hover:text-white keep-white font-semibold text-xs transition-colors"
+                            >
+                              <span>{row.ctaLabel}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {(config.scopeMatrix.guideNote || config.scopeMatrix.guideLinkHref) && (
+                <div className="px-5 py-4 bg-surface-subtle/60 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  {config.scopeMatrix.guideNote && (
+                    <span className="text-muted">{config.scopeMatrix.guideNote}</span>
+                  )}
+                  {config.scopeMatrix.guideLinkHref && config.scopeMatrix.guideLinkLabel && (
+                    <Link
+                      href={config.scopeMatrix.guideLinkHref}
+                      className="inline-flex items-center gap-1.5 font-bold text-brand-bright hover:underline shrink-0"
+                    >
+                      <span>{config.scopeMatrix.guideLinkLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 7. TECHNOLOGY & INTEGRATION OPTIONS */}
       <section className="py-16 sm:py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -542,11 +633,9 @@ export function ServicePageTemplate({
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-2xl font-extrabold bg-gradient-brand bg-clip-text text-transparent font-mono">
-                      {step.step}
-                    </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-cyan/10 text-brand-bright">
-                      {step.tag}
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-brand-cyan/10 text-brand-bright border border-brand-cyan/20">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      <span>{step.tag}</span>
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -647,6 +736,133 @@ export function ServicePageTemplate({
         </div>
       </section>
 
+      {/* Optional Buyer Proof, Scoped Pilot / Sample Handoff & Conversion CTA */}
+      {config.buyerProofModule && (
+        <section className="py-16 sm:py-20 bg-surface-subtle/45 border-y border-border-subtle/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <SectionHeading
+              badge={config.buyerProofModule.badge}
+              title={config.buyerProofModule.title}
+              description={config.buyerProofModule.subtitle}
+            />
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {config.buyerProofModule.blocks.map((block) => {
+                const badgeClass =
+                  block.tone === "success"
+                    ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+                    : block.tone === "warning"
+                    ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30"
+                    : block.tone === "info"
+                    ? "bg-brand-cyan/15 text-brand-bright dark:text-brand-cyan border-brand-cyan/30"
+                    : "bg-surface-subtle text-brand-bright border-border-subtle";
+
+                return (
+                  <div
+                    key={block.label}
+                    className="rounded-2xl border border-border-subtle bg-surface-elevated p-6 shadow-sm flex flex-col justify-between space-y-4"
+                  >
+                    <div className="space-y-3">
+                      {block.badge && (
+                        <span
+                          className={`inline-flex px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider border ${badgeClass}`}
+                        >
+                          {block.badge}
+                        </span>
+                      )}
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                        {block.label}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                        {block.summary}
+                      </p>
+                    </div>
+
+                    <ul className="space-y-2 pt-3 border-t border-border-subtle/70">
+                      {block.details.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-xs text-foreground leading-relaxed"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 text-brand-cyan shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+
+            {config.buyerProofModule.checklistItems &&
+              config.buyerProofModule.checklistItems.length > 0 && (
+                <div className="rounded-2xl border border-border-subtle bg-surface-elevated p-6 shadow-sm space-y-4">
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-brand-bright">
+                    {config.buyerProofModule.checklistTitle || "What to Include in Your Request"}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {config.buyerProofModule.checklistItems.map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-start gap-2 text-xs text-foreground p-3 rounded-xl bg-surface border border-border-subtle"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+            <div className="rounded-2xl border border-brand-cyan/30 bg-slate-950 keep-dark text-white keep-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
+              <div className="space-y-2 max-w-2xl">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-cyan block">
+                  {config.ctaBadge}
+                </span>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-white keep-white">
+                  {config.ctaTitle}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300 keep-slate leading-relaxed">
+                  {config.ctaDescription}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <Button
+                  href={config.buyerProofModule.ctaHref}
+                  variant="primary"
+                  size="lg"
+                  trackingName={`${config.slug}_proof_cta`}
+                  trackingLocation={`${config.slug}_buyer_proof`}
+                  icon={<ArrowRight className="w-4 h-4" />}
+                  className="shadow-glow"
+                >
+                  {config.buyerProofModule.ctaLabel}
+                </Button>
+                {config.buyerProofModule.secondaryLinkHref &&
+                  config.buyerProofModule.secondaryLinkLabel && (
+                    <Link
+                      href={config.buyerProofModule.secondaryLinkHref}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:underline px-3 py-2"
+                    >
+                      <span>{config.buyerProofModule.secondaryLinkLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+                {config.buyerProofModule.proofCaseHref &&
+                  config.buyerProofModule.proofCaseLabel && (
+                    <Link
+                      href={config.buyerProofModule.proofCaseHref}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 keep-slate hover:text-white keep-white hover:underline px-2 py-2"
+                    >
+                      <span>{config.buyerProofModule.proofCaseLabel}</span>
+                    </Link>
+                  )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 12. SERVICE-SPECIFIC FAQS (Renders single FAQPage JSON-LD) */}
       <FaqSection
         faqs={config.faqs}
@@ -673,7 +889,7 @@ export function ServicePageTemplate({
               href="/services"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-bright hover:underline"
             >
-              <span>View All 14 Services</span>
+              <span>Explore All Services</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

@@ -223,7 +223,7 @@ export const aiAgentDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "4-Step Safe Agent Engineering Process",
+  methodologyTitle: "Our Safe AI Agent Engineering Workflow",
   methodologySubtitle:
     "Sandbox tool testing first, live human-in-the-loop rollout second, full autonomy only where earned.",
   methodology: [
@@ -334,11 +334,94 @@ export const aiAgentDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
+  scopeMatrix: {
+    badge: "AGENT vs. DETERMINISTIC AUTOMATION",
+    title: "When a Workflow Actually Needs an Autonomous Agent (vs. Fixed Rules)",
+    subtitle:
+      "Avoid over-engineering simple API syncs. Use an agent only when multi-step reasoning, dynamic tool selection, and ambiguous unstructured inputs require decision-making with human guardrails.",
+    columns: ["Criteria", "Autonomous AI Agent", "Fixed Deterministic Automation"],
+    rows: [
+      {
+        label: "Input & Reasoning Shape",
+        cells: [
+          "Unstructured emails/tickets needing cross-system lookups, planning & dynamic branching",
+          "Predictable webhook/CSV triggers following rigid if-this-then-that field mappings",
+        ],
+        proofLabel: "Read Agent Architecture Guide",
+        proofHref: "/blog/ai-agents-and-automation-web-applications",
+        ctaLabel: "Scope Agent",
+        ctaHref: "/contact?service=ai-agent-development&topic=Approval-Gated-Agent-Pilot",
+      },
+      {
+        label: "Side-Effect & Approval Risk",
+        cells: [
+          "Requires scoped tool allowlists, dry-run validation & explicit Human-in-the-Loop sign-off before financial/CRM writes",
+          "Lower variability—standard schema validation, retries & dead-letter alerts suffice",
+        ],
+        proofLabel: "Compare Fixed AI Automation",
+        proofHref: "/services/ai-automation-solutions",
+        ctaLabel: "Scope Fixed Workflow",
+        ctaHref: "/services/ai-automation-solutions",
+      },
+    ],
+    guideNote:
+      "Want a full breakdown of event-driven architecture vs agent loops before scoping?",
+    guideLinkLabel: "Read AI Agents & Automation Architecture Guide",
+    guideLinkHref: "/blog/ai-agents-and-automation-web-applications",
+  },
+
+  buyerProofModule: {
+    badge: "APPROVAL-GATED AGENT WORKFLOW",
+    title: "Sample Multi-Step Agent Flow With Explicit Human Sign-Off Gate",
+    subtitle:
+      "See how our agents combine autonomous data gathering with hard human control before touching billing, refunds, or outbound client communications.",
+    blocks: [
+      {
+        label: "Autonomous Triage & Cross-Lookup",
+        badge: "READ-ONLY TOOLS",
+        tone: "info",
+        summary: "Inbound customer billing dispute arrives via Zendesk.",
+        details: [
+          "Agent extracts Invoice #4821, queries Stripe payment ledger (read-only tool)",
+          "Fetches matching contract terms via private RAG doc search",
+          "Identifies duplicate charge ($240) and drafts verified reconciliation summary",
+        ],
+      },
+      {
+        label: "Mandatory Human Approval Gate",
+        badge: "HUMAN IN CONTROL",
+        tone: "warning",
+        summary: "Hard policy blocks agent from firing refund APIs unilaterally.",
+        details: [
+          "Posts one-click Slack/Admin approval card showing ledger evidence + proposed $240 Stripe refund",
+          "Operator inspects trace, edits response text if needed, or clicks Reject / Approve",
+          "Automatic timeout escalates stale tickets without silent retries",
+        ],
+      },
+      {
+        label: "Audited Execution & CRM Sync",
+        badge: "LOGGED EXECUTION",
+        tone: "success",
+        summary: "Only upon explicit human approval does the agent execute write tools.",
+        details: [
+          "Triggers idempotent Stripe refund API + updates HubSpot ticket & invoice status",
+          "Appends full prompt, tool call, approver ID, and timestamp to compliance audit trail",
+          "Next: see fixed high-volume workflow automation if human planning isn't needed",
+        ],
+      },
+    ],
+    ctaLabel: "Scope an Approval-Gated Agent Pilot",
+    ctaHref: "/contact?service=ai-agent-development&topic=Approval-Gated-Agent-Pilot",
+    secondaryLinkLabel: "Explore Fixed AI Automation Solutions →",
+    secondaryLinkHref: "/services/ai-automation-solutions",
+  },
+
   ctaBadge: "AUTONOMOUS TOOL AGENTS",
   ctaTitle: "Deploy Safe, Accountable AI Agents Into Real Workflows",
   ctaDescription:
-    "Outline the multi-step tasks slowing down your operators and let's evaluate an exact agentic pilot.",
+    "Outline the multi-step tasks slowing down your operators and let's define exact tool permissions and human approval gates for a pilot.",
   ctaPrimaryLabel: "Scope an AI Agent Pilot",
+  ctaHref: "/contact?service=ai-agent-development&topic=Approval-Gated-Agent-Pilot",
 };
 
 export const aiChatbotDevelopmentConfig: ServicePageConfig = {
@@ -607,7 +690,7 @@ export const aiChatbotDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "4-Step Chatbot Design & Rollout",
+  methodologyTitle: "How We Design & Roll Out Conversational AI",
   methodologySubtitle:
     "Real customer transcript auditing shapes accuracy before public widget activation.",
   methodology: [
@@ -718,11 +801,58 @@ export const aiChatbotDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
+  buyerProofModule: {
+    badge: "OMNICHANNEL CHAT & CRM HANDOFF",
+    title: "Support Handoff Specimen: Resolved in Chat vs. Escalated With CRM Payload",
+    subtitle:
+      "Supported channels: Website Widget, WhatsApp Business Cloud API, Slack, Intercom & Zendesk. See how conversations resolve autonomously or pass clean context to a human agent.",
+    blocks: [
+      {
+        label: "Scenario A • Resolved in Web / WhatsApp Chat",
+        badge: "AUTO-RESOLVED",
+        tone: "success",
+        summary: "Customer on WhatsApp asks: \"What are your SLA turnaround & Shopify API capabilities?\"",
+        details: [
+          "Bot searches verified pricing & capability docs via RAG (zero hallucinated rates)",
+          "Replies cleanly with inline service summary + offers live 30-min discovery booking slot",
+          "Logs conversation tag 'inquiry_faq_resolved' directly to CRM without waking an engineer",
+        ],
+      },
+      {
+        label: "Scenario B • Escalated to Human Engineer / Support",
+        badge: "LIVE ESCALATION",
+        tone: "warning",
+        summary: "Customer uploads urgent ERP mismatch screenshot or requests custom enterprise pricing.",
+        details: [
+          "Confidence / billing intent rule triggers immediate warm handoff notice in chat",
+          "User sees live ETA confirmation while ticket routes straight to Zendesk/Slack channel",
+          "Zero repetitive re-explaining required when human teammate joins",
+        ],
+      },
+      {
+        label: "Exact CRM Handoff JSON Fields Attached",
+        badge: "CRM PAYLOAD SPEC",
+        tone: "info",
+        summary: "Every escalated session populates structured fields cleanly inside HubSpot, Zendesk, or Salesforce:",
+        details: [
+          "channel ('web_widget' | 'whatsapp' | 'zendesk'), visitor_email, company_domain",
+          "intent_category, escalation_reason ('custom_scope' | 'low_confidence' | 'urgent_bug')",
+          "3-line AI summary_notes + full timestamped transcript URL & source page",
+        ],
+      },
+    ],
+    ctaLabel: "Demo Chatbot Handoff for Web, WhatsApp or Zendesk",
+    ctaHref: "/contact?service=ai-chatbot-development&topic=Omnichannel-Chatbot-And-CRM-Handoff-Demo",
+    secondaryLinkLabel: "Power Bot Answers With Grounded RAG →",
+    secondaryLinkHref: "/services/ai-search-rag",
+  },
+
   ctaBadge: "24/7 CONVERSATIONAL AI",
   ctaTitle: "Automate Support Questions & Inbound Qualification Without Losing the Human Touch",
   ctaDescription:
-    "Share your primary channels (web, WhatsApp, helpdesk) and core customer inquiries to map a tailored chatbot rollout.",
-  ctaPrimaryLabel: "Discuss Your Chatbot Project",
+    "Tell us which channel (Web Chat, WhatsApp, Slack or Zendesk) and handoff workflow you want to see in a live discovery demo.",
+  ctaPrimaryLabel: "Request Chatbot Channel Demo",
+  ctaHref: "/contact?service=ai-chatbot-development&topic=Omnichannel-Chatbot-Demo",
 };
 
 export const aiAutomationSolutionsConfig: ServicePageConfig = {
@@ -949,7 +1079,7 @@ export const aiAutomationSolutionsConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "4-Step Workflow Automation Blueprint",
+  methodologyTitle: "Our Workflow Automation Blueprint",
   methodologySubtitle:
     "Map real exceptions clearly before automating a single click.",
   methodology: [
@@ -1060,9 +1190,63 @@ export const aiAutomationSolutionsConfig: ServicePageConfig = {
     },
   ],
 
+  buyerProofModule: {
+    badge: "SCOPED WORKFLOW PILOT SPEC",
+    title: "Scoped Automation Pilot: Invoice Parsing or Support Ticket Triage",
+    subtitle:
+      "Start with one measurable operational workflow rather than a vague consulting engagement. Here is our exact pilot template including retry guards and qualification inputs.",
+    blocks: [
+      {
+        label: "Track A • AP Invoice & PO Parsing Pilot",
+        badge: "FINANCE WORKFLOW",
+        tone: "info",
+        summary: "Eliminate manual PDF-to-ERP line-item entry while catching supplier anomalies before posting.",
+        details: [
+          "Target Weekly Volume: 150 – 1,500 vendor invoices / week (PDF & email attachments)",
+          "Baseline Handling Benchmark: ~4–6 mins manual entry + tax/PO cross-check per document",
+          "Success Criteria: >= 98% JSON field extraction accuracy on PO match + < 20s per invoice",
+        ],
+      },
+      {
+        label: "Track B • Support Ticket & Lead Triage Pilot",
+        badge: "OPERATIONS WORKFLOW",
+        tone: "default",
+        summary: "Classify, enrich, and route multi-channel customer requests cleanly into CRM/Helpdesk.",
+        details: [
+          "Target Weekly Volume: 200 – 2,000 inbound emails, forms, or support tickets / week",
+          "Baseline Handling Benchmark: Manual reading, priority tagging & account lookup delays",
+          "Success Criteria: < 30s automated CRM enrichment & accurate department routing >= 92%",
+        ],
+      },
+      {
+        label: "Reliability: Idempotent Retries & Exception Queue",
+        badge: "ZERO SILENT DROPS",
+        tone: "success",
+        summary: "Every pilot ships with production failure protection so noisy APIs never duplicate invoices or drop tickets.",
+        details: [
+          "Idempotency keys prevent double-posting to QuickBooks/Xero/HubSpot during transient 5xx retries",
+          "Exponential backoff (3 attempts) + Dead-Letter Queue (DLQ) Slack alert for manual inspection",
+          "Human review dashboard catches low-confidence totals (< 0.92) before ERP commit",
+        ],
+      },
+    ],
+    checklistTitle: "Include These 2 Details in Your Pilot Inquiry",
+    checklistItems: [
+      "Target workflow (e.g., vendor invoices, lead triage or CRM sync)",
+      "Weekly transaction volume (e.g., 250 invoices/wk)",
+      "Source & destination tools (Gmail, Shopify, HubSpot, Xero, Sheets)",
+      "Current manual handling time & top error headaches",
+    ],
+    ctaLabel: "Submit Workflow & Weekly Volume for Pilot",
+    ctaHref: "/contact?service=ai-automation-solutions&topic=Scoped-Workflow-Pilot&workflow=invoice-or-support-triage",
+    secondaryLinkLabel: "Read Our Workflow Selection & ROI Guide →",
+    secondaryLinkHref: "/blog/ai-automation-for-business",
+  },
+
   ctaBadge: "OPERATIONAL EFFICIENCY",
   ctaTitle: "Stop Paying Talented Teams to Do Repetitive Copy-Paste Work",
   ctaDescription:
-    "Send two or three manual workflows currently bottlenecking operations and let's map their fastest automated fix.",
-  ctaPrimaryLabel: "Audit Your Manual Workflows",
+    "Send your single highest-volume manual workflow and weekly transaction volume to qualify a scoped automation pilot.",
+  ctaPrimaryLabel: "Submit Workflow & Volume Pilot",
+  ctaHref: "/contact?service=ai-automation-solutions&topic=Scoped-Workflow-Pilot",
 };

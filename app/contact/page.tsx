@@ -5,7 +5,7 @@ import { generatePageMetadata } from "@/src/lib/seo";
 export const metadata = generatePageMetadata({
   title: "Contact Nexovio Digital Solutions | Start Your Project",
   description:
-    "Contact Nexovio Digital Solutions to scope your custom website, SaaS platform, mobile app, technical SEO, or AI project. Engineering replies within 24 hours.",
+    "Contact Nexovio Digital Solutions to scope your custom website, SaaS platform, mobile app, technical SEO, or AI project. Replies within 24 business hours.",
   keywords: [
     "Contact Nexovio Digital Solutions",
     "contact web development agency",
@@ -15,6 +15,7 @@ export const metadata = generatePageMetadata({
     "hire web developers",
   ],
   path: "/contact",
+  ogImage: "/images/contact/contact-hero-consultant.jpg",
 });
 
 export default function Page() {

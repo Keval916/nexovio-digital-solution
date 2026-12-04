@@ -15,6 +15,7 @@ export const metadata: Metadata = generatePageMetadata({
     "citation-backed semantic search",
   ],
   path: "/services/ai-search-rag",
+  ogImage: "/images/services/ai-chatbots/rag-knowledge-chatbot-card.jpg",
 });
 
 export default function Page() {

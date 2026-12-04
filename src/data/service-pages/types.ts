@@ -76,6 +76,49 @@ export interface ServiceFaqItem {
   answer: string;
 }
 
+export interface ServiceScopeMatrixRow {
+  label: string;
+  cells: string[];
+  ctaLabel?: string;
+  ctaHref?: string;
+  proofLabel?: string;
+  proofHref?: string;
+}
+
+export interface ServiceScopeMatrix {
+  badge: string;
+  title: string;
+  subtitle: string;
+  columns: string[];
+  rows: ServiceScopeMatrixRow[];
+  guideNote?: string;
+  guideLinkLabel?: string;
+  guideLinkHref?: string;
+}
+
+export interface ServiceProofBlock {
+  label: string;
+  badge?: string;
+  tone?: "default" | "success" | "warning" | "info";
+  summary: string;
+  details: string[];
+}
+
+export interface ServiceBuyerProofModule {
+  badge: string;
+  title: string;
+  subtitle: string;
+  blocks: ServiceProofBlock[];
+  checklistTitle?: string;
+  checklistItems?: string[];
+  ctaLabel: string;
+  ctaHref: string;
+  secondaryLinkLabel?: string;
+  secondaryLinkHref?: string;
+  proofCaseLabel?: string;
+  proofCaseHref?: string;
+}
+
 export interface ServicePageConfig {
   slug: string;
   url: string;
@@ -158,9 +201,14 @@ export interface ServicePageConfig {
   // 13. Related Services & Internal Links
   relatedServices: ServiceRelatedLink[];
 
+  // Optional Buyer Scope Matrix & Interactive Proof / Handoff Specimen
+  scopeMatrix?: ServiceScopeMatrix;
+  buyerProofModule?: ServiceBuyerProofModule;
+
   // 14. Strong Project Inquiry CTA
   ctaBadge: string;
   ctaTitle: string;
   ctaDescription: string;
   ctaPrimaryLabel: string;
+  ctaHref?: string;
 }

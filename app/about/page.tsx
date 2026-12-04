@@ -17,6 +17,7 @@ export const metadata = generatePageMetadata({
     "enterprise AI development",
   ],
   path: "/about",
+  ogImage: "/images/about/about-nexovio-digital-solutions-team.webp",
 });
 
 export default function Page() {

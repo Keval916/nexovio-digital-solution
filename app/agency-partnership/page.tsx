@@ -17,6 +17,7 @@ export const metadata: Metadata = generatePageMetadata({
     'white-label AI development',
   ],
   path: '/agency-partnership',
+  ogImage: '/images/agency-partnership/agency-global-delivery-workflow.jpg',
 });
 
 const schema = {

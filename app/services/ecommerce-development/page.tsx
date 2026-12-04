@@ -16,6 +16,7 @@ export const metadata: Metadata = generatePageMetadata({
     "B2B ecommerce portals",
   ],
   path: "/services/ecommerce-development",
+  ogImage: "/images/home/workflow-cards/ecommerce-online-stores.jpg",
 });
 
 export default function Page() {

@@ -541,13 +541,13 @@ export default function AboutPage() {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border border-brand-cyan/30 bg-brand-cyan/10 text-brand-cyan shadow-sm">
                 <Sparkles className="w-3.5 h-3.5 text-brand-cyan animate-pulse" />
-                Humanized, SEO-Focused Digital Solutions
+                About Nexovio Studio
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15]">
-                Nexovio Digital Solutions:{" "}
+                Meet{" "}
                 <span className="bg-gradient-brand bg-clip-text text-transparent">
-                  Engineering Useful Digital Products
+                  Nexovio Digital Solutions
                 </span>
               </h1>
 
@@ -560,7 +560,19 @@ export default function AboutPage() {
                   Nexovio Digital Solutions exists to help businesses make better use of technology, design, and digital channels.
                 </p>
                 <p>
-                  We work across web development, web design, UI/UX, mobile applications, SEO, digital marketing, graphic design, and emerging AI solutions—but our work is not really about delivering a list of services. It is about understanding what a business is trying to achieve and creating the digital work around that need.
+                  We work across{" "}
+                  <Link href="/services/web-development" className="font-semibold text-brand-bright hover:underline">
+                    custom web development
+                  </Link>
+                  , website design,{" "}
+                  <Link href="/services/ui-ux-design" className="font-semibold text-brand-bright hover:underline">
+                    UI/UX product systems
+                  </Link>
+                  , mobile applications, technical SEO, graphic design, data operations, and practical AI solutions—grounded in{" "}
+                  <Link href="/case-studies" className="font-semibold text-brand-bright hover:underline">
+                    documented client case studies
+                  </Link>{" "}
+                  and measurable business outcomes.
                 </p>
                 <p>
                   Some projects begin with a new idea. Some start with an outdated website. Some begin with a growth problem. Others begin with a process that could work better. Whatever the starting point, we believe the result should feel clear, useful, considered, and genuinely connected to the business behind it.
@@ -569,7 +581,7 @@ export default function AboutPage() {
 
               <div className="pt-2 flex flex-wrap items-center gap-4 w-full">
                 <Button
-                  href="https://calendly.com/nexoviodigitalsolutions-info"
+                  href="/schedule-a-call"
                   variant="primary"
                   size="lg"
                   trackingName="about_hero_contact"
@@ -577,18 +589,25 @@ export default function AboutPage() {
                   icon={<ArrowRight className="w-4 h-4" />}
                   className="w-full sm:w-auto shadow-glow"
                 >
-                  Schedule a Call
+                  Book 30-Min Discovery Call
                 </Button>
                 <Button
-                  href="/agency-partnership"
+                  href="/case-studies"
                   variant="secondary"
                   size="lg"
-                  trackingName="about_hero_services"
+                  trackingName="about_hero_case_studies"
                   trackingLocation="about_hero"
                   className="w-full sm:w-auto hover:border-brand-bright hover:text-brand-bright"
                 >
-                  Partner with Us
+                  Explore Case Studies
                 </Button>
+                <Link
+                  href="/agency-partnership"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-bright hover:underline"
+                >
+                  <span>Or Partner With Us</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
 
@@ -619,8 +638,8 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="OUR HOLISTIC VIEW"
-            title="More Than a Digital Services Company —"
-            highlightText="We Look at the Bigger Picture"
+            title="Looking at Your Business"
+            highlightText="as One Connected System"
             description="A business does not experience its website, marketing, design, content, and technology as separate departments. Customers do not either. They simply experience the brand."
             align="center"
           />
@@ -748,8 +767,9 @@ export default function AboutPage() {
                 className="group rounded-2xl border border-border-subtle bg-surface-elevated/70 p-7 space-y-3 hover:border-brand-cyan/45 hover:-translate-y-1.5 transition-all duration-300 ease-out shadow-xl relative overflow-hidden"
               >
                 <div className="absolute top-0 left-0 w-1 h-full bg-brand-cyan opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <span className="text-3xl font-extrabold font-mono text-brand-cyan/40 group-hover:text-brand-cyan transition-colors block">
-                  {val.number}
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-brand-cyan mb-1">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  Core Principle
                 </span>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-cyan transition-colors">{val.title}</h3>
                 <p className="text-sm text-muted leading-relaxed">{val.desc}</p>
@@ -828,8 +848,8 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="STRATEGIC DISCOVERY"
-            title="We Ask Better Questions —"
-            highlightText="Before We Recommend Anything, We Try to Understand the Why"
+            title="Understanding the Goal"
+            highlightText="Before Choosing the Tools"
             description="Instead of immediately asking, 'Which technology do you want?' we focus on understanding the real outcome you want to achieve."
             align="center"
           />
@@ -881,8 +901,8 @@ export default function AboutPage() {
           <div className="pt-8 border-t border-white/10">
             <SectionHeading
               badge="DESIGN PHILOSOPHY"
-              title="Design Is More Than Appearance —"
-              highlightText="Good Design Helps People Understand"
+              title="Thoughtful Design Makes Complex Products"
+              highlightText="Easy to Understand"
               description="We do not see design as decoration. Good design can clarify a message, reduce confusion, improve navigation, create confidence, and make important actions easier to find."
               align="center"
             />
@@ -920,8 +940,9 @@ export default function AboutPage() {
                 className="group rounded-2xl border border-border-subtle bg-surface-elevated/70 p-6 hover:border-brand-cyan/45 hover:-translate-y-1.5 transition-all duration-300 ease-out shadow-xl flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-2xl font-mono font-extrabold text-brand-cyan/40 group-hover:text-brand-cyan transition-colors block mb-2">
-                    {step.num}
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-brand-cyan mb-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    AI Review
                   </span>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-brand-cyan transition-colors">{step.title}</h3>
                   <p className="text-xs text-muted leading-relaxed">{step.desc}</p>
@@ -1025,8 +1046,8 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="INTEGRATED CAPABILITIES"
-            title="Where Our Work Comes Together —"
-            highlightText="One Company. Different Digital Capabilities."
+            title="Every Digital Capability Under"
+            highlightText="One Dedicated Team"
             description="The point is not to make every project use every capability. It is to have the right capabilities available when a project needs them."
             align="center"
           />
@@ -1054,8 +1075,8 @@ export default function AboutPage() {
           <div>
             <SectionHeading
               badge="PROBLEMS WE SOLVE"
-              title="Our Kind of Work —"
-              highlightText="Problems That Need More Than a One-Size-Fits-All Answer"
+              title="Built for Work That Needs"
+              highlightText="More Than a Template"
               description="We are naturally drawn to projects where there is something genuine to figure out."
               align="center"
             />
@@ -1077,8 +1098,8 @@ export default function AboutPage() {
           <div className="pt-8 border-t border-white/10">
             <SectionHeading
               badge="REASONS TO COLLABORATE"
-              title="Why Businesses Come to Nexovio —"
-              highlightText="They Usually Have Something They Want to Improve"
+              title="Why Growing Teams Reach Out"
+              highlightText="When Something Slows Growth"
               description="Real scenarios where our team helps transform challenges into compounding digital assets."
               align="center"
             />
@@ -1105,8 +1126,8 @@ export default function AboutPage() {
           <div>
             <SectionHeading
               badge="MEASURING IMPACT"
-              title="A Different Definition of Success —"
-              highlightText="Success Is Not Only About Launching"
+              title="Real Success Is Measured"
+              highlightText="Long After Launch Day"
               description="A website going live is a milestone. It is not the whole outcome. For us, a useful digital project should ideally make something better for both your business and your customers."
               align="center"
             />
@@ -1174,8 +1195,8 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="NEXOVIO AT A GLANCE"
-            title="What We Bring Together —"
-            highlightText="Core Capabilities & Focus"
+            title="Core Capabilities &"
+            highlightText="Strategic Focus"
             description="Overview of our primary technical disciplines and their strategic business focus."
             align="center"
           />

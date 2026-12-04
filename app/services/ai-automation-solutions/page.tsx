@@ -15,6 +15,7 @@ export const metadata: Metadata = generatePageMetadata({
     "intelligent operations workflows",
   ],
   path: "/services/ai-automation-solutions",
+  ogImage: "/images/services/ai-automation/ai-automation-hero-orchestration.jpg",
 });
 
 export default function Page() {

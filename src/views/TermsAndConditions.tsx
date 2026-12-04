@@ -29,45 +29,45 @@ export default function TermsPage() {
 
         <div className="prose prose-invert max-w-none space-y-8 text-sm sm:text-base text-muted leading-relaxed">
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">1. Agreement to Terms</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Agreement to Terms</h2>
             <p>
               By accessing or using the Nexovio Digital Solutions website (“Site”), you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, please discontinue use of this Site immediately.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">2. Scope of Services & Inquiries</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Scope of Services &amp; Inquiries</h2>
             <p>
               The content provided on this Site is for general informational purposes concerning our IT software development, web design, UI/UX, and digital marketing services. Submitting an inquiry through our consultation forms does not create a binding service contract. Binding client engagements are governed exclusively by formal Statements of Work (SOW) executed separately between Nexovio and the client.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">3. Intellectual Property Rights</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Intellectual Property Rights &amp; Package Scope</h2>
             <p>
               All trademarks, logos, visual emblems, code architectures, typography, and content displayed on this website are the intellectual property of Nexovio Digital Solutions or licensed third parties. You may not reproduce, redistribute, or reverse-engineer our assets without prior written consent.
             </p>
             <p>
-              For paid client engagements, intellectual property ownership terms are clearly specified in our formal client contracts, with full code ownership transferring upon project milestone completion and final settlement.
+              For paid client and white-label agency engagements (whether scoped via fixed packages, custom builds, or ongoing retainers), exact deliverable scope, revision cycles, and intellectual property ownership are governed by our signed Statement of Work (SOW) and mutual NDA, with full client source-code ownership transferring upon milestone completion and final settlement.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">4. Disclaimers & No Guarantees</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Disclaimers &amp; No Guarantees</h2>
             <p>
               While we strive to maintain accurate, up-to-date information, this Site is provided on an “as is” and “as available” basis without warranties of any kind. As outlined in our ethical standards, Nexovio does not promise or guarantee specific Google search rankings, organic lead volumes, or revenue increases from organic marketing activities.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">5. Limitation of Liability</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Limitation of Liability</h2>
             <p>
               To the fullest extent permitted by law, Nexovio Digital Solutions and its team members shall not be liable for any indirect, incidental, or consequential damages resulting from your use of or inability to use this website.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">6. Inquiries & Contact</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Inquiries &amp; Contact</h2>
             <p>
               For legal notices or questions regarding these terms, please reach out to:
             </p>

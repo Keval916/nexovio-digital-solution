@@ -289,10 +289,9 @@ export default function ServicesPage() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight leading-[1.15]">
-                Custom Digital Solutions <br className="hidden sm:inline" />
-                for{" "}
+                Web Development, Design &amp;{" "}
                 <span className="bg-gradient-brand bg-clip-text text-transparent">
-                  Your Business Goals
+                  AI Services
                 </span>
               </h1>
 
@@ -355,16 +354,106 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* 1B. ROUTE BY PROJECT TYPE (BUYER QUICK PATHWAYS) */}
+      <section className="py-10 bg-surface-subtle/60 border-t border-border-subtle/70" aria-label="Choose Service Path by Project Type">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-bright block">
+                CHOOSE YOUR STARTING PATH
+              </span>
+              <p className="text-base sm:text-lg font-bold text-foreground mt-0.5">
+                Start Directly From What You Need Built
+              </p>
+            </div>
+            <Link href="/pricing" className="text-xs font-semibold text-brand-bright hover:underline shrink-0">
+              Compare Package Scopes &amp; Pricing →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="rounded-2xl border border-border-subtle bg-surface-elevated p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-brand-bright/50 transition-colors">
+              <div className="space-y-1.5">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand-cyan">
+                  Conversion Redesign
+                </span>
+                <p className="text-sm font-bold text-foreground">
+                  Modernize a Corporate or Lead-Gen Website
+                </p>
+                <p className="text-xs text-muted leading-relaxed">
+                  Messaging clarity, mobile responsiveness, Core Web Vitals speed, and clean lead capture funnels.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border-subtle/70 text-xs font-semibold">
+                <Link href="/services/web-design" className="text-brand-bright hover:underline inline-flex items-center gap-1">
+                  <span>Website Design</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link href="/case-studies/inside-injury" className="text-muted hover:text-brand-cyan hover:underline">
+                  Proof: +55% Inquiries →
+                </Link>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-border-subtle bg-surface-elevated p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-brand-bright/50 transition-colors">
+              <div className="space-y-1.5">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand-bright">
+                  Custom Software &amp; Portals
+                </span>
+                <p className="text-sm font-bold text-foreground">
+                  Build a SaaS App, Client Portal or Storefront
+                </p>
+                <p className="text-xs text-muted leading-relaxed">
+                  Full-stack Next.js platforms, customer self-service portals, CRM/ERP APIs, or high-SKU e-commerce.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border-subtle/70 text-xs font-semibold">
+                <Link href="/services/web-development" className="text-brand-bright hover:underline inline-flex items-center gap-1">
+                  <span>Web App Development</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link href="/case-studies/b2b-digital-platform" className="text-muted hover:text-brand-cyan hover:underline">
+                  Proof: +240% Demo Lift →
+                </Link>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-border-subtle bg-surface-elevated p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-brand-bright/50 transition-colors">
+              <div className="space-y-1.5">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-500">
+                  AI &amp; Ops Automation
+                </span>
+                <p className="text-sm font-bold text-foreground">
+                  Automate Repetitive Workflows or Docs
+                </p>
+                <p className="text-xs text-muted leading-relaxed">
+                  Scoped invoice parsing, support triage, citation-backed RAG search, or Excel/CRM data operations.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border-subtle/70 text-xs font-semibold">
+                <Link href="/services/ai-automation-solutions" className="text-brand-bright hover:underline inline-flex items-center gap-1">
+                  <span>AI Automation</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link href="/services/ai-search-rag" className="text-muted hover:text-brand-cyan hover:underline">
+                  Private RAG Search →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 2. CORE SERVICES SECTION (Full-Width Section with Internal max-w-7xl Container) */}
       <section className="py-16 sm:py-20 bg-background border-t border-border-subtle/60" id="core-services">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Heading */}
           <div className="max-w-3xl mb-12 sm:mb-16">
             <span className="inline-block text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-bright">
-              OUR CORE SERVICES
+              CORE DIGITAL &amp; OPERATIONS SERVICES
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight leading-[1.2]">
-              End-to-End Digital Services for Lasting Impact
+              Custom Websites, Design, Search &amp; Data Support
             </h2>
             <p className="mt-4 text-sm sm:text-base text-muted leading-relaxed">
               From strategy and design to development and support, we offer a complete suite of digital services to help you stay ahead in a competitive market.
@@ -494,7 +583,7 @@ export default function ServicesPage() {
                 ARTIFICIAL INTELLIGENCE &amp; AUTOMATION
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
-                Explore Enterprise AI &amp; Autonomous Workflows
+                Practical AI Engineering, Search &amp; Workflow Automation
               </h2>
               <p className="text-sm sm:text-base text-muted leading-relaxed">
                 Empower your business with bespoke artificial intelligence architectures, conversational AI chatbots, multi-step autonomous agents, and document processing automation.

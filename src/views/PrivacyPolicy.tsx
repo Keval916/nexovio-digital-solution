@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="prose prose-invert max-w-none space-y-8 text-sm sm:text-base text-muted leading-relaxed">
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">1. Introduction & Overview</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Introduction &amp; Overview</h2>
             <p>
               Nexovio Digital Solutions (“Nexovio,” “we,” “us,” or “our”) respects your privacy and is committed to protecting the personal information you share with us through our website. This Privacy Policy details the types of information we may collect, how we utilize and safeguard that data, and your rights concerning your personal information.
             </p>
@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">2. Information We Collect</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Information We Collect</h2>
             <p>
               We collect information only when you knowingly provide it to us or when you interact with our website:
             </p>
@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">3. How We Use Your Information</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">How We Use Your Information</h2>
             <p>
               The information we collect is used strictly for legitimate business purposes:
             </p>
@@ -67,21 +67,24 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">4. Analytics, Cookies & Tracking Technologies</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Forms, Schedulers &amp; Analytics Tracking</h2>
             <p>
-              We may utilize Google Analytics 4 (GA4) and Google Tag Manager (GTM) to observe aggregate visitor traffic patterns. Where required by applicable privacy laws, non-essential analytical cookies are conditioned on user consent via our accessible cookie banner. We do not transmit sensitive personal credentials, project specifications, or passwords to third-party analytics services.
+              Our website includes interactive project contact, white-label agency partnership, newsletter subscription, and free Core Web Vitals audit forms, along with an embedded 30-minute Calendly discovery scheduler. Form submissions are routed strictly to our internal engineering inbox solely for project response and retention only for active business communication (or deleted promptly upon email request).
+            </p>
+            <p>
+              We use Google Analytics 4 (GA4) with Google Consent Mode v2 and Google Tag Manager (GTM) to record page views and aggregate conversion events (such as confirmed inquiry submissions, booking completions, and non-PII plan/service tags). Where required by law, analytics cookies honor preferences selected via our consent banner, and we never send names, email addresses, phone numbers, or sensitive specifications into analytics events.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">5. Information Sharing & Third Parties</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Information Sharing &amp; Third Parties</h2>
             <p>
               We never sell, rent, or trade your personal information to third-party marketing brokers. We may share information only with trusted cloud infrastructure providers (such as hosting providers and secure email gateways) who assist in delivering our services under strict confidentiality agreements.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">6. Your Rights & Contact Details</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Your Rights &amp; Contact Details</h2>
             <p>
               You have the right to request access to, correction of, or deletion of any personal information we hold regarding your inquiry. To exercise these rights or ask any questions regarding our data protection standards, please contact us at:
             </p>

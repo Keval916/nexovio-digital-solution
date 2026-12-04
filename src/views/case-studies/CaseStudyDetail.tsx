@@ -664,6 +664,82 @@ export default function CaseStudyDetail({ params }: CaseStudyPageProps) {
                     </div>
                   ))}
                 </div>
+
+                {/* Contextual Core Service Destinations */}
+                {(() => {
+                  const serviceMap: Record<
+                    string,
+                    { label: string; href: string }[]
+                  > = {
+                    "parts-connexion": [
+                      {
+                        label: "Explore E-Commerce Development Architecture",
+                        href: "/services/ecommerce-development",
+                      },
+                    ],
+                    "inside-injury": [
+                      {
+                        label: "Explore Conversion Website Design & Mobile UX",
+                        href: "/services/web-design",
+                      },
+                    ],
+                    "infiniti-home-comfort": [
+                      {
+                        label: "Booking & Portal Web Development",
+                        href: "/services/web-development",
+                      },
+                      {
+                        label: "Local SEO & Map Pack Growth",
+                        href: "/services/seo-digital-marketing",
+                      },
+                    ],
+                    "fintech-mobile-app": [
+                      {
+                        label: "React Native Mobile App Development",
+                        href: "/services/mobile-app-development",
+                      },
+                    ],
+                    "b2b-digital-platform": [
+                      {
+                        label: "Enterprise Web App & SaaS Architecture",
+                        href: "/services/web-development",
+                      },
+                    ],
+                    "lumina-health-patient-experience": [
+                      {
+                        label: "Product UI/UX & Accessible Intake Systems",
+                        href: "/services/ui-ux-design",
+                      },
+                    ],
+                    "pulse-logistics-organic-growth-engine": [
+                      {
+                        label: "Programmatic & Technical SEO Services",
+                        href: "/services/seo-digital-marketing",
+                      },
+                      {
+                        label: "Custom Freight Quote Web Development",
+                        href: "/services/web-development",
+                      },
+                    ],
+                  };
+                  const links = serviceMap[study.slug] || [
+                    { label: "Explore All Digital Services", href: "/services" },
+                  ];
+                  return (
+                    <div className="pt-4 mt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap gap-3">
+                      {links.map((l) => (
+                        <Link
+                          key={l.href}
+                          href={l.href}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-electric dark:text-brand-cyan hover:underline"
+                        >
+                          <span>{l.label}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      ))}
+                    </div>
+                  );
+                })()}
               </div>
             </div>
 
@@ -709,15 +785,106 @@ export default function CaseStudyDetail({ params }: CaseStudyPageProps) {
                 {study.results}
               </p>
 
-              <div className="pt-2">
-                <Link
-                  href="/case-studies"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-brand hover:opacity-95 shadow-lg shadow-brand-electric/20 transition-all group"
-                >
-                  <span>View More Case Studies</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </div>
+              {/* Measurement Definition, Test Context & Targeted Service CTA */}
+              {(() => {
+                const outcomeMeta: Record<
+                  string,
+                  {
+                    note: string;
+                    serviceLabel: string;
+                    serviceHref: string;
+                    ctaLabel: string;
+                    ctaHref: string;
+                  }
+                > = {
+                  "parts-connexion": {
+                    note: "Measurement context: +60% traffic & +45% qualified phone/contact inquiries measured post-launch; 0.9s LCP captured under mobile throttled Lighthouse test profile. Exact baseline and follow-up date range subject to client reporting release.",
+                    serviceLabel: "E-Commerce Development",
+                    serviceHref: "/services/ecommerce-development",
+                    ctaLabel: "Plan Store Speed Rebuild",
+                    ctaHref: "/contact?service=ecommerce-development&topic=Store-Speed-And-Catalog-Rebuild",
+                  },
+                  "inside-injury": {
+                    note: "Measurement context: Post-redesign website traffic and qualified consultation inquiries compared with legacy layout baseline alongside mobile LCP benchmark (0.8s lab profile).",
+                    serviceLabel: "Website Design Services",
+                    serviceHref: "/services/web-design",
+                    ctaLabel: "Request a Website Redesign",
+                    ctaHref: "/contact?service=web-design&topic=Website-Redesign-Case-Inquiry",
+                  },
+                  "infiniti-home-comfort": {
+                    note: "Measurement context: Seasonal organic leads and online technician bookings measured post-launch paired with 0.7s page load speed and local SEO regional landing optimization.",
+                    serviceLabel: "Web Dev & Local SEO",
+                    serviceHref: "/services/web-development",
+                    ctaLabel: "Scope a Booking Platform",
+                    ctaHref: "/contact?service=web-development&topic=Service-Booking-Platform-Build",
+                  },
+                  "fintech-mobile-app": {
+                    note: "Measurement context: Biometric KYC completion (+42%) and crash-free sessions (99.98%) measured across iOS and Android production telemetry.",
+                    serviceLabel: "Mobile App Development",
+                    serviceHref: "/services/mobile-app-development",
+                    ctaLabel: "Request Mobile Onboarding Review",
+                    ctaHref: "/contact?service=mobile-app-development&topic=Mobile-Onboarding-Review",
+                  },
+                  "b2b-digital-platform": {
+                    note: "Measurement context: Qualified demo signups defined as completed enterprise demo/calendar submissions (4.9% conversion vs. 1.8% legacy funnel baseline) alongside 0.8s LCP and 100/100 Lighthouse lab score. Formal before/after audit dates subject to client approval.",
+                    serviceLabel: "Enterprise Web Development",
+                    serviceHref: "/services/web-development",
+                    ctaLabel: "Scope SaaS / Web Platform",
+                    ctaHref: "/contact?service=web-development&topic=Enterprise-SaaS-Architecture",
+                  },
+                  "lumina-health-patient-experience": {
+                    note: "Measurement denominators: -46% relative reduction in incomplete intake sessions among started bookings; 98.2% completion rate among started portal flows; Accessibility 100/100 validated against WCAG 2.1 AA contrast & keyboard checks across intake views. Clinic reporting period subject to client approval.",
+                    serviceLabel: "UI/UX Product Design",
+                    serviceHref: "/services/ui-ux-design",
+                    ctaLabel: "Scope Accessible Portal UX",
+                    ctaHref: "/contact?service=ui-ux-design&topic=Accessible-Portal-UX-Redesign",
+                  },
+                  "pulse-logistics-organic-growth-engine": {
+                    note: "Measurement context: Commercial freight quote submissions (+210%) paired with regional freight lane keyword tracking, 0.8s LCP, and 100/100 Lighthouse SEO validation.",
+                    serviceLabel: "Technical SEO & Web Dev",
+                    serviceHref: "/services/seo-digital-marketing",
+                    ctaLabel: "Request Technical SEO Audit",
+                    ctaHref: "/contact?service=seo-digital-marketing&topic=Technical-SEO-Growth-Audit",
+                  },
+                };
+                const meta = outcomeMeta[study.slug];
+                if (!meta) {
+                  return (
+                    <div className="pt-2">
+                      <Link
+                        href="/case-studies"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-brand hover:opacity-95 shadow-lg shadow-brand-electric/20 transition-all group"
+                      >
+                        <span>View More Case Studies</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                      </Link>
+                    </div>
+                  );
+                }
+                return (
+                  <div className="space-y-4 pt-1">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl p-3.5 leading-relaxed">
+                      {meta.note}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <Link
+                        href={meta.ctaHref}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-brand hover:opacity-95 shadow-lg shadow-brand-electric/20 transition-all group"
+                      >
+                        <span>{meta.ctaLabel}</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                      </Link>
+                      <Link
+                        href={meta.serviceHref}
+                        className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-white/[0.04] text-xs font-bold text-slate-800 dark:text-slate-100 hover:border-brand-electric dark:hover:border-brand-cyan transition-colors"
+                      >
+                        <span>{meta.serviceLabel}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Right Column: 4 Stat Cards */}

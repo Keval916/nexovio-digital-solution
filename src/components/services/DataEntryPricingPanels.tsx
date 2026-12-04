@@ -176,6 +176,30 @@ export function DataEntryPricingPanels() {
             })}
           </div>
 
+          {/* Minimum Hours & Free Sample Batch Clarity Box */}
+          <div className="mt-8 rounded-2xl border border-brand-cyan/30 bg-white/90 dark:bg-[#071328]/90 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+            <div className="space-y-1.5 text-left">
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-brand-bright">
+                Minimum Commitment &amp; Free Trial Batch Scope
+              </div>
+              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                <strong>Minimum start:</strong> 5 hours for one-off sheet cleanup ($20 USD at $4/hr) or 10-hour Starter Pilot — zero long-term contracts. <strong>Free sample:</strong> send up to <strong>20–30 sample rows</strong> and receive cleaned XLSX/CSV formatting plus exact hourly speed benchmarks before committing paid hours.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Button
+                href="/contact?service=data-entry-services&plan=standard-data-entry&hours=5&topic=20-30-Row-Free-Trial-Batch"
+                variant="outline"
+                size="sm"
+                trackingName="data_entry_trial_sample_cta"
+                trackingLocation="data_entry_pricing_clarity"
+                icon={<ArrowRight className="w-3.5 h-3.5" />}
+              >
+                Request 20–30 Row Trial Batch
+              </Button>
+            </div>
+          </div>
+
           {/* Interactive Hourly Cost Calculator (USD) */}
           <div className="mt-12 rounded-3xl border border-brand-cyan/30 bg-white dark:bg-[#071328] p-6 sm:p-9 shadow-xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -199,7 +223,7 @@ export function DataEntryPricingPanels() {
                 {/* Tier Selector Pills */}
                 <div className="space-y-2">
                   <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
-                    1. Choose Service Tier
+                    Choose Service Tier
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     {DATA_ENTRY_HOURLY_PLANS.map((plan) => {
@@ -232,7 +256,7 @@ export function DataEntryPricingPanels() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                      2. Select Estimated Hours
+                      Select Estimated Hours
                     </span>
                     <span className="text-sm font-mono font-extrabold text-brand-electric dark:text-brand-cyan">
                       {estimatedHours} hours

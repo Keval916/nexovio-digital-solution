@@ -15,6 +15,7 @@ export const metadata: Metadata = generatePageMetadata({
     "production AI architecture",
   ],
   path: "/services/ai-development",
+  ogImage: "/images/services/ai-development/hero-ai-development.webp",
 });
 
 export default function Page() {

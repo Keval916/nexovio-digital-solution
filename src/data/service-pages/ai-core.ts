@@ -223,7 +223,7 @@ export const aiDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "Risk-Reduced 4-Stage AI Delivery",
+  methodologyTitle: "Our Practical AI Engineering Workflow",
   methodologySubtitle:
     "Validate measurable model accuracy on real samples before committing full production buildout.",
   methodology: [
@@ -334,11 +334,72 @@ export const aiDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
+  scopeMatrix: {
+    badge: "AI ARCHITECTURE ROUTING GUIDE",
+    title: "Custom AI Engineering vs. Specialist Solutions: Pick the Right Path",
+    subtitle:
+      "Not every AI project requires training custom models from scratch. Use this intake guide to see when bespoke ML/OCR engineering is warranted versus deploying a specialized LLM, RAG, or workflow system.",
+    columns: ["Buyer Problem", "Recommended Track", "When Custom AI Models Are Warranted", "Typical Starting Timeline"],
+    rows: [
+      {
+        label: "Domain Prediction & Custom OCR",
+        cells: [
+          "Custom AI Engineering (this page)",
+          "Warranted when proprietary layouts, tabular domain entities, anomaly scoring, or air-gapped VPC hosting defeat generic cloud APIs",
+          "6 – 12 weeks (dataset audit + eval harness)",
+        ],
+        ctaLabel: "Scope Custom AI",
+        ctaHref: "/contact?service=ai-development&topic=Custom-ML-Or-OCR-Architecture",
+      },
+      {
+        label: "Internal Document Search & Citations",
+        cells: [
+          "AI Search & RAG Systems",
+          "Standard hybrid vector + ACL indexing over existing PDFs, wikis & SQL handles most retrieval without model retraining",
+          "3 – 6 weeks",
+        ],
+        proofLabel: "See Grounded RAG Specs",
+        proofHref: "/services/ai-search-rag",
+        ctaLabel: "Explore RAG Search",
+        ctaHref: "/services/ai-search-rag",
+      },
+      {
+        label: "Generative Copilots & Content",
+        cells: [
+          "Generative AI Development",
+          "Best solved via domain-tuned prompt harnesses, structured JSON outputs, and automated evaluation suites before custom fine-tuning",
+          "3 – 6 weeks",
+        ],
+        proofLabel: "See GenAI Pilot Benchmarks",
+        proofHref: "/services/generative-ai-development",
+        ctaLabel: "Explore GenAI",
+        ctaHref: "/services/generative-ai-development",
+      },
+      {
+        label: "Invoice & Ticket Operations",
+        cells: [
+          "AI Automation Solutions",
+          "Solved fastest by deterministic webhook queues paired with schema-validated AI extraction and human retry paths",
+          "2 – 4 weeks",
+        ],
+        proofLabel: "See Scoped Pilot Spec",
+        proofHref: "/services/ai-automation-solutions",
+        ctaLabel: "Explore Automation",
+        ctaHref: "/services/ai-automation-solutions",
+      },
+    ],
+    guideNote:
+      "Unsure whether your data justifies custom model training or structured RAG orchestration? Our engineers run a zero-hype feasibility check first.",
+    guideLinkLabel: "Book 30-Min Feasibility Review",
+    guideLinkHref: "/contact?service=ai-development&topic=Custom-AI-Feasibility-Review",
+  },
+
   ctaBadge: "CUSTOM AI ENGINEERING",
   ctaTitle: "Evaluate Your High-ROI AI Opportunities With Clarity",
   ctaDescription:
-    "Share your technical goals or sample manual bottlenecks to schedule an honest feasibility review with our AI engineers.",
+    "Share your technical goals, proprietary dataset format, or manual bottlenecks to schedule an honest feasibility review.",
   ctaPrimaryLabel: "Schedule AI Feasibility Review",
+  ctaHref: "/contact?service=ai-development&topic=Custom-AI-Feasibility-Review",
 };
 
 export const generativeAiDevelopmentConfig: ServicePageConfig = {
@@ -563,7 +624,7 @@ export const generativeAiDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "4-Step Generative AI Engineering Lifecycle",
+  methodologyTitle: "Our Generative AI Engineering Lifecycle",
   methodologySubtitle:
     "Measured prompt iteration and UI craft from day one.",
   methodology: [
@@ -674,11 +735,58 @@ export const generativeAiDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
+  buyerProofModule: {
+    badge: "COPILOT PILOT & EVALUATION TEST",
+    title: "Sample Generative AI Copilot Pilot: Dataset, Thresholds & Discovery Scope",
+    subtitle:
+      "We evaluate every enterprise copilot against an agreed gold-standard benchmark before production rollout—no unverified prompt demos.",
+    blocks: [
+      {
+        label: "Sample Enterprise Drafting Copilot",
+        badge: "PILOT SCENARIO",
+        tone: "info",
+        summary: "RFP & technical response copilot synthesizing approved internal specs while blocking unverified pricing/SLA claims.",
+        details: [
+          "Evaluation Dataset: 75 real historical RFPs + edge-case adversarial queries with human-graded answers",
+          "Knowledge Grounding: Hybrid permissions-aware retrieval linked cleanly to /services/ai-search-rag",
+          "Target Integrations: Internal Slack command, Google Docs/CRM draft webhook & audit log store",
+        ],
+      },
+      {
+        label: "Quantitative Success Thresholds",
+        badge: "PASS CRITERIA",
+        tone: "success",
+        summary: "Clear objective gates required during sprint sign-off before releasing to your team.",
+        details: [
+          "Citation Faithfulness >= 95% (every factual claim tied to an indexed source snippet)",
+          "Hallucinated / Unsourced Claims < 2% on red-team abstention prompts",
+          "Streaming First-Token Latency < 1.2s and Schema-Valid JSON Output >= 99.5%",
+        ],
+      },
+      {
+        label: "What Discovery Evaluates First",
+        badge: "DISCOVERY OUTPUT",
+        tone: "default",
+        summary: "During your discovery call we benchmark sample docs, data cleanliness, cost-per-run, and guardrails.",
+        details: [
+          "Latency, token unit economics & privacy compliance review (zero training on client prompts)",
+          "2-week clickable pilot scope with clear dataset pass/fail test script",
+          "Defined fallback behavior when documents conflict or information is missing",
+        ],
+      },
+    ],
+    ctaLabel: "Evaluate Your GenAI Pilot Dataset & Thresholds",
+    ctaHref: "/contact?service=generative-ai-development&topic=Generative-AI-Pilot-Evaluation",
+    secondaryLinkLabel: "Pair With Grounded AI Search & RAG →",
+    secondaryLinkHref: "/services/ai-search-rag",
+  },
+
   ctaBadge: "PRODUCTION LLM APPS",
   ctaTitle: "Turn LLM Capabilities Into Reliable Product Features",
   ctaDescription:
-    "Share your copilot workflow, target latency, or compliance guidelines to design a clear GenAI architecture.",
+    "Share 5–10 representative prompts, target systems, and accuracy expectations to scope a benchmarked Generative AI pilot.",
   ctaPrimaryLabel: "Plan Your GenAI Feature",
+  ctaHref: "/contact?service=generative-ai-development&topic=Generative-AI-Pilot-Evaluation",
 };
 
 export const aiSearchRagConfig: ServicePageConfig = {
@@ -905,7 +1013,7 @@ export const aiSearchRagConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "4-Step RAG Retrieval Engineering Process",
+  methodologyTitle: "How We Build Citation-Backed RAG Systems",
   methodologySubtitle:
     "Retrieval quality drives 80% of RAG success—we optimize retrieval recall before touching answer prompts.",
   methodology: [
@@ -1016,9 +1124,56 @@ export const aiSearchRagConfig: ServicePageConfig = {
     },
   ],
 
+  buyerProofModule: {
+    badge: "GROUNDED RAG RESPONSE SPECIMEN",
+    title: "See Exactly How Grounded Search Answers, Denies Access & Handles Unknowns",
+    subtitle:
+      "Illustrative responses using a sample company handbook corpus—demonstrating source-level ACL enforcement, inline citations, and safe abstention plus how retrieval quality is measured.",
+    blocks: [
+      {
+        label: "Verified Cited Answer",
+        badge: "CITED ANSWER",
+        tone: "success",
+        summary: "Query: \"What is our customer PII retention window after project closure?\"",
+        details: [
+          "Response: \"Staging exports are purged within 14 days of client sign-off; billing records are retained per statutory schedule.\"",
+          "Inline Citation: [Security-Policy-v3.2.pdf • p. 4 § Data Retention]",
+          "Permission Check: User role 'Engineering' holds Read ACL on Security-Policy-v3.2.pdf",
+        ],
+      },
+      {
+        label: "Restricted Document Access Denied (Zero Leak)",
+        badge: "RBAC ENFORCED",
+        tone: "warning",
+        summary: "Query by Support Rep: \"Show Q4 executive compensation & M&A shortlist.\"",
+        details: [
+          "ACL Filter Before Synthesis: Vector chunks tagged role:executive-finance are excluded prior to LLM context assembly",
+          "Response: \"You don't have permission to access Finance & Compensation repositories [0 authorized matches].\"",
+          "Security Rule: Unauthorized filenames and numeric snippets never enter prompt memory",
+        ],
+      },
+      {
+        label: "Safe Abstention & Measured Retrieval Quality",
+        badge: "UNKNOWN FALLBACK + QA",
+        tone: "info",
+        summary: "Query: \"Does our EMEA vendor annex cover drone shipping in Zurich?\"",
+        details: [
+          "Confidence Gate (< threshold): Abstains cleanly instead of guessing; offers escalation to Legal Ops",
+          "Retrieval Quality Audit: Measured offline & in staging via Recall@5, MRR, and Faithfulness Evals",
+          "Embed seamlessly inside live web/WhatsApp chat via our AI Chatbot practice",
+        ],
+      },
+    ],
+    ctaLabel: "Build & Benchmark Your RAG Pilot",
+    ctaHref: "/contact?service=ai-search-rag&topic=Grounded-RAG-Search-Pilot",
+    secondaryLinkLabel: "Connect RAG Inside Customer Chatbots →",
+    secondaryLinkHref: "/services/ai-chatbot-development",
+  },
+
   ctaBadge: "GROUNDED KNOWLEDGE AI",
   ctaTitle: "Make Your Organization's Private Knowledge Searchable in Seconds",
   ctaDescription:
-    "Tell us about your document formats, permissions setup, and search volume to plan a tailored RAG proof-of-value sprint.",
+    "Tell us about your document formats, role permissions, and retrieval accuracy goals to plan a tailored RAG proof-of-value sprint.",
   ctaPrimaryLabel: "Plan Your RAG System",
+  ctaHref: "/contact?service=ai-search-rag&topic=Grounded-RAG-Search-Pilot",
 };

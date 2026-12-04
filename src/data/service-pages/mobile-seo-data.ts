@@ -227,7 +227,7 @@ export const mobileAppDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "4-Phase Mobile Engineering Roadmap",
+  methodologyTitle: "Our Mobile App Engineering Roadmap",
   methodologySubtitle:
     "Early TestFlight builds keep real devices in your hands throughout every sprint.",
   methodology: [
@@ -338,11 +338,65 @@ export const mobileAppDevelopmentConfig: ServicePageConfig = {
     },
   ],
 
+  buyerProofModule: {
+    badge: "MOBILE RELEASE READINESS",
+    title: "Buyer Launch-Readiness Checklist & Proven FinTech Onboarding Proof",
+    subtitle:
+      "Prepare these 4 operational areas early so your iOS App Store and Google Play launch ships cleanly without approval delays or blind telemetry.",
+    blocks: [
+      {
+        label: "App Store & Play Console Compliance",
+        badge: "STORE SUBMISSION",
+        tone: "info",
+        summary: "Prevent week-long review rejections by preparing store assets and legal disclosures upfront.",
+        details: [
+          "Active Apple Developer & Google Play Console organization accounts + D-U-N-S verification",
+          "In-app account deletion workflow, privacy manifest & data-safety nutrition labels",
+          "Demo credentials for Apple/Google reviewers covering authenticated KYC or paid screens",
+        ],
+      },
+      {
+        label: "Analytics, Crash Reporting & Physical QA",
+        badge: "QUALITY & TELEMETRY",
+        tone: "default",
+        summary: "Validate stability and conversion drop-off before scaling user acquisition.",
+        details: [
+          "Sentry/Crashlytics real-time stack traces + non-PII Firebase/GA4 funnel event triggers",
+          "Physical iOS & Android test matrix (notch sizes, slow 3G/offline cache recovery, biometric prompts)",
+          "OTA hotfix pipeline (EAS/CodePush) + monthly OS compatibility maintenance cadence",
+        ],
+      },
+      {
+        label: "Strata Financial Biometric KYC Case",
+        badge: "ONBOARDING PROOF",
+        tone: "success",
+        summary: "Cross-platform mobile banking app streamlining encrypted biometric onboarding and verification.",
+        details: [
+          "+42% KYC onboarding completion lift after mobile UX & offline step-save redesign",
+          "99.98% crash-free session rate across real-world iOS & Android devices",
+          "Sub-90s biometric identity flow & 4.8★ user rating",
+        ],
+      },
+    ],
+    checklistTitle: "Information to Include in Your Mobile App Inquiry",
+    checklistItems: [
+      "Target platforms (iOS, Android or both via React Native)",
+      "User login, KYC, payments or hardware/camera requirements",
+      "Existing web APIs / backend readiness or greenfield scope",
+      "Target launch window & ongoing App Store maintenance needs",
+    ],
+    ctaLabel: "Discuss Mobile App & Release Roadmap",
+    ctaHref: "/contact?service=mobile-app-development&topic=Mobile-App-Launch-Scope",
+    proofCaseLabel: "Read Strata Financial Mobile Onboarding Case Study →",
+    proofCaseHref: "/case-studies/fintech-mobile-app",
+  },
+
   ctaBadge: "IOS & ANDROID APP LAUNCH",
   ctaTitle: "Ready to Launch a Reliable Mobile App?",
   ctaDescription:
     "Share your app idea, target platform goals, or existing web product link for an engineering scope and milestone estimate.",
   ctaPrimaryLabel: "Discuss Mobile App Project",
+  ctaHref: "/contact?service=mobile-app-development&topic=Mobile-App-Project-Scope",
 };
 
 export const seoDigitalMarketingConfig: ServicePageConfig = {
@@ -573,7 +627,7 @@ export const seoDigitalMarketingConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "4-Step SEO & Growth Execution Cycle",
+  methodologyTitle: "How We Drive Sustainable Organic Growth",
   methodologySubtitle:
     "Fix structural brakes first, align every page's search intent second, then compound authority steadily.",
   methodology: [
@@ -684,11 +738,58 @@ export const seoDigitalMarketingConfig: ServicePageConfig = {
     },
   ],
 
+  buyerProofModule: {
+    badge: "REDACTED SEO AUDIT SPECIMEN",
+    title: "See What a First Technical SEO & Organic Lead Audit Delivers",
+    subtitle:
+      "No vague automated PDF scores. Here is an anonymized sample finding format plus how we tie organic visibility work directly to qualified business inquiries.",
+    blocks: [
+      {
+        label: "Audit Finding: Redirect Chains & Canonical Split",
+        badge: "CRAWL & INDEXING",
+        tone: "warning",
+        summary: "Sample Domain: Legacy service URLs 302-redirected twice and pointed canonicals back to the homepage.",
+        details: [
+          "Root Cause: Missing direct 301 map in config + shared fallback canonical string",
+          "Actionable Fix: Direct 1-hop 301 rules + unique self-canonical per landing page",
+          "Verification: Search Console URL Inspection shows exact user-selected & Google-selected match",
+        ],
+      },
+      {
+        label: "Audit Finding: Overlay Contrast & High Mobile LCP",
+        badge: "CORE WEB VITALS",
+        tone: "info",
+        summary: "Sample Domain: Hero banner image unoptimized (2.4MB PNG) and render-blocking scripts delayed INP > 320ms.",
+        details: [
+          "Lab vs Field Split: Checked 28-day CrUX field metrics alongside throttled mobile Lighthouse trace",
+          "Actionable Fix: Priority AVIF/WebP hero preload, deferred third-party tags & zero CLS layout reserves",
+          "Verification: Post-deploy LCP <= 1.8s lab & green field tracking across top entry templates",
+        ],
+      },
+      {
+        label: "How Qualified Organic Inquiries Are Measured",
+        badge: "CONVERSION ATTRIBUTION",
+        tone: "success",
+        summary: "Traffic alone is vanity. Every SEO sprint wires organic landing-page attribution to real lead actions.",
+        details: [
+          "Separate accepted inquiry submissions (generate_lead) & booked calls from raw button clicks",
+          "Preserves landing URL, organic/UTM attribution & selected service tag without leaking PII",
+          "Monthly review maps non-brand query impressions directly to qualified pipeline leads",
+        ],
+      },
+    ],
+    ctaLabel: "Request Your Technical SEO Audit",
+    ctaHref: "/contact?service=seo-digital-marketing&topic=Technical-SEO-Growth-Audit",
+    secondaryLinkLabel: "Read Our Full Technical SEO Checklist →",
+    secondaryLinkHref: "/blog/technical-seo-checklist-for-modern-websites",
+  },
+
   ctaBadge: "ORGANIC VISIBILITY & LEADS",
   ctaTitle: "Turn Organic Search Into a Predictable Lead Channel",
   ctaDescription:
-    "Share your domain URL and primary commercial goals for a practical technical audit and prioritization call.",
+    "Share your domain URL and primary commercial goals for a practical technical audit, prioritized finding sample, and inquiry-attribution setup.",
   ctaPrimaryLabel: "Request SEO Strategy Call",
+  ctaHref: "/contact?service=seo-digital-marketing&topic=Technical-SEO-Growth-Audit",
 };
 
 export const dataEntryServicesConfig: ServicePageConfig = {
@@ -777,7 +878,7 @@ export const dataEntryServicesConfig: ServicePageConfig = {
   ],
 
   capabilitiesEyebrow: "SPECIALIZED DATA CAPABILITIES",
-  capabilitiesTitle: "Six Core Data Entry & Back-Office Disciplines",
+  capabilitiesTitle: "Core Data Entry & Back-Office Support",
   capabilitiesSubtitle:
     "Every batch follows documented field schemas and secondary QA spot validation.",
   capabilities: [
@@ -962,7 +1063,7 @@ export const dataEntryServicesConfig: ServicePageConfig = {
     },
   ],
 
-  methodologyTitle: "Fast 4-Step Onboarding & QA Workflow",
+  methodologyTitle: "Fast Client Onboarding & Dual-Pass QA Workflow",
   methodologySubtitle:
     "From initial file instructions to verified clean output in 24–48 hours.",
   methodology: [
@@ -1073,9 +1174,56 @@ export const dataEntryServicesConfig: ServicePageConfig = {
     },
   ],
 
+  buyerProofModule: {
+    badge: "HOW YOUR FIRST BATCH STARTS",
+    title: "Clear USD Pricing Tiers, Minimum Hours & Free Sample Scope",
+    subtitle:
+      "Compare exact USD hourly tiers above, start risk-free with a 20–30 row formatting trial, and carry your exact tier & hour selection straight into onboarding.",
+    blocks: [
+      {
+        label: "Free 20–30 Row Trial Sample",
+        badge: "BEFORE YOU PAY",
+        tone: "success",
+        summary: "Verify speed, column rules, and 99.9% QA formatting on your actual spreadsheet or PDF before billing starts.",
+        details: [
+          "Upload or share 20–30 representative rows, invoices, or CRM sample records",
+          "Receive completed XLSX/CSV sample + time-per-100-rows productivity estimate within 24 business hours",
+          "Zero credit card or contract required to review sample quality",
+        ],
+      },
+      {
+        label: "Minimum Commitment: 5 Hours ($20+)",
+        badge: "FLEXIBLE START",
+        tone: "info",
+        summary: "No rigid annual BPO lock-in—start small and scale up or pause cleanly by the hour.",
+        details: [
+          "$4/hr Standard Data Entry: minimum 5 hours ($20 USD) for one-off cleanup backlogs",
+          "10-hr Starter Pilot Pack ($40–$80): fast validation sprint with daily progress summary",
+          "Save 10% at 40 hrs/mo, 15% at 80 hrs/mo, and 20% at 160 hrs/mo dedicated allocation",
+        ],
+      },
+      {
+        label: "Direct Inquiry Context Carry-Through",
+        badge: "SEAMLESS HANDOFF",
+        tone: "default",
+        summary: "Clicking any plan CTA ($4, $6, or $8/hr) or Calculator button automatically carries your chosen tier & hours to the contact form.",
+        details: [
+          "Pre-fills Service = Data Entry & Excel Management alongside selected plan & estimated hours",
+          "Mutual NDA signed prior to sharing live client spreadsheets or role-scoped CRM logins",
+          "Related reading: see our global outsourcing workflow guide below",
+        ],
+      },
+    ],
+    ctaLabel: "Request 20–30 Row Trial or Quote ($4/hr+)",
+    ctaHref: "/contact?service=data-entry-services&plan=standard-data-entry&hours=10&topic=20-30-Row-Trial-Sample",
+    secondaryLinkLabel: "Read Global Data Entry Outsourcing Guide →",
+    secondaryLinkHref: "/blog/data-entry-services-worldwide",
+  },
+
   ctaBadge: "STARTS AT $4/HR USD",
   ctaTitle: "Offload Excel & Client Data Management Today",
   ctaDescription:
-    "Send your spreadsheet requirements, CRM cleanup goals, or catalog row count to lock your hourly plan and start within 48 hours.",
+    "Send your spreadsheet requirements, CRM cleanup goals, or 20–30 sample rows to lock your USD hourly plan with transparent minimums.",
   ctaPrimaryLabel: "Start Data Entry Project ($4/hr+)",
+  ctaHref: "/contact?service=data-entry-services&plan=standard-data-entry&topic=Data-Entry-Onboarding",
 };

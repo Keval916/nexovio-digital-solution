@@ -226,11 +226,10 @@ export default function CaseStudiesPage() {
 
               {/* Main Heading */}
               <h1 className="text-xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-                Real Projects.{" "}
+                Web, App &amp;{" "}
                 <span className="text-brand-electric dark:text-brand-cyan">
-                  Measurable
-                </span>{" "}
-                Results.
+                  SEO Case Studies
+                </span>
               </h1>
 
               {/* Subtitle */}
@@ -314,6 +313,31 @@ export default function CaseStudiesPage() {
       {/* ================================================================== */}
       <section className="py-12 sm:py-16 bg-white dark:bg-[#030712] border-t border-slate-200/70 dark:border-white/5" id="case-studies-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+          {/* Explore Matching Service By Cluster */}
+          <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.03] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-electric dark:text-brand-cyan shrink-0">
+              Match Proof to Service:
+            </span>
+            <div className="flex flex-wrap gap-2 text-xs font-semibold">
+              {[
+                { label: "Web Development", href: "/services/web-development" },
+                { label: "E-Commerce Stores", href: "/services/ecommerce-development" },
+                { label: "Website Redesign", href: "/services/web-design" },
+                { label: "UI/UX Systems", href: "/services/ui-ux-design" },
+                { label: "Mobile Apps", href: "/services/mobile-app-development" },
+                { label: "Technical SEO", href: "/services/seo-digital-marketing" },
+              ].map((svc) => (
+                <Link
+                  key={svc.href}
+                  href={svc.href}
+                  className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-brand-electric dark:hover:border-brand-cyan hover:text-brand-electric dark:hover:text-brand-cyan transition-colors"
+                >
+                  {svc.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
           {/* Horizontal Filter Tabs */}
           <div className="flex items-center gap-2.5 sm:gap-3 overflow-x-auto pb-2 scrollbar-none">
             {FILTER_TABS.map((tab) => {

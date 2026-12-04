@@ -255,22 +255,22 @@ export function UiUxInteractiveShowcase() {
               </div>
 
               {/* Code Snippet Box */}
-              <div className="rounded-xl bg-slate-900 dark:bg-black/70 border border-slate-800 dark:border-white/10 p-3.5 relative font-mono text-xs text-slate-300">
+              <div className="rounded-xl bg-slate-900 keep-dark dark:bg-black/70 border border-slate-800 keep-border dark:border-white/10 p-3.5 relative font-mono text-xs text-slate-300 keep-slate">
                 <button
                   type="button"
                   onClick={() =>
                     handleCopy(`/* Figma Token */\n${selectedToken.name}: ${selectedToken.hex};`)
                   }
-                  className="absolute top-2.5 right-2.5 p-1 rounded-md bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all cursor-pointer"
+                  className="absolute top-2.5 right-2.5 p-1 rounded-md bg-white/10 keep-bg hover:bg-white/20 text-slate-300 keep-slate hover:text-white keep-white transition-all cursor-pointer"
                   title="Copy token code"
                 >
                   {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
-                <div className="text-slate-500 text-[11px]">// Exported CSS Variable</div>
+                <div className="text-slate-400 keep-slate text-[11px]">// Exported CSS Variable</div>
                 <div className="text-brand-cyan mt-1">
                   {selectedToken.name}: <span className="text-emerald-400 font-bold">{selectedToken.hex}</span>;
                 </div>
-                <div className="text-slate-400 text-[11px] mt-1">
+                <div className="text-slate-300 keep-slate text-[11px] mt-1">
                   category: &quot;{selectedToken.category}&quot;;
                 </div>
               </div>

@@ -235,29 +235,29 @@ export default function BlogHubPage({ initialArticles, initialCategories }: Blog
         {/* Inner Content Constrained to max-w-7xl */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-10 sm:py-14">
           <div className="max-w-3xl space-y-4 pt-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-brand-cyan/40 bg-slate-950/70 text-brand-cyan backdrop-blur-md shadow-lg shadow-brand-cyan/10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-brand-cyan/40 bg-slate-950/75 keep-dark text-brand-cyan backdrop-blur-md shadow-lg shadow-brand-cyan/10">
               <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse" />
               <Sparkles className="w-3.5 h-3.5 text-brand-cyan" />
               <span>Engineering &amp; Strategy Journal</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.14] drop-shadow-md"> Ideas, Insights {" "} <span className="bg-gradient-brand bg-clip-text text-transparent"> & Digital Innovation </span> </h1>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white keep-white tracking-tight leading-[1.14] drop-shadow-md"> Web Development,{" "} <span className="bg-gradient-brand bg-clip-text text-transparent"> AI &amp; SEO Guides </span> </h1>
 
-            <p className="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-2xl"> Stay informed with practical insights on web development, AI, SEO, digital marketing, design, technology, and business growth. Explore expert perspectives, useful guides, industry trends, and actionable strategies to help you build better digital experiences and grow your business. </p>
+            <p className="text-sm sm:text-base text-slate-100 keep-slate leading-relaxed max-w-2xl"> Stay informed with practical insights on web development, AI, SEO, digital marketing, design, technology, and business growth. Explore expert perspectives, useful guides, industry trends, and actionable strategies to help you build better digital experiences and grow your business. </p>
 
             {/* Quick Highlights / Quality Indicators */}
             <div className="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-white/15 text-brand-cyan backdrop-blur-md font-mono text-[11px]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/85 keep-dark border border-white/15 keep-border text-brand-cyan backdrop-blur-md font-mono text-[11px]">
                 <BookOpen className="w-3.5 h-3.5 text-brand-cyan" />
-                <span>Web Development & Technology</span>
+                <span>Web Development &amp; Technology</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-white/15 text-brand-cyan backdrop-blur-md font-mono text-[11px]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/85 keep-dark border border-white/15 keep-border text-brand-cyan backdrop-blur-md font-mono text-[11px]">
                 <Clock className="w-3.5 h-3.5 text-brand-cyan" />
-                <span>AI & Digital Innovation</span>
+                <span>AI &amp; Digital Innovation</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-white/15 text-brand-cyan backdrop-blur-md font-mono text-[11px]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/85 keep-dark border border-white/15 keep-border text-brand-cyan backdrop-blur-md font-mono text-[11px]">
                 <Sparkles className="w-3.5 h-3.5 text-brand-cyan" />
-                <span>SEO, Marketing & Growth</span>
+                <span>SEO, Marketing &amp; Growth</span>
               </span>
             </div>
           </div>
@@ -265,6 +265,53 @@ export default function BlogHubPage({ initialArticles, initialCategories }: Blog
       </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* STARTER GUIDES BY BUYER QUESTION */}
+        <div className="mt-8 rounded-2xl border border-border-subtle bg-surface-elevated/80 p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-bright">
+              Browse Starter Guides by Question
+            </span>
+            <Link href="/services" className="text-xs font-semibold text-brand-bright hover:underline">
+              Or Explore Our 14 Service Pages →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            {[
+              {
+                q: "Should we build a customer portal?",
+                href: "/blog/customer-self-service-portal-business-guide",
+                tag: "Portal Pilot Guide",
+              },
+              {
+                q: "Why do visits stall before inquiries?",
+                href: "/blog/why-slow-websites-sabotage-lead-conversion",
+                tag: "Speed & Conversion",
+              },
+              {
+                q: "Custom Next.js vs. website builders?",
+                href: "/blog/custom-web-development-vs-website-builders",
+                tag: "Build Worksheet",
+              },
+              {
+                q: "Where does AI automation fit first?",
+                href: "/blog/ai-automation-for-business",
+                tag: "Workflow Selection",
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="p-3.5 rounded-xl border border-border-subtle bg-surface hover:border-brand-bright/50 transition-colors flex flex-col justify-between gap-1.5 group"
+              >
+                <span className="font-bold text-slate-900 dark:text-white group-hover:text-brand-bright transition-colors">
+                  {item.q}
+                </span>
+                <span className="text-[11px] font-mono text-brand-bright">{item.tag} →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
 
         {/* CONTROLS TOOLBAR: Categories, Search, Grid/List Switcher */}
         <div className="mt-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">

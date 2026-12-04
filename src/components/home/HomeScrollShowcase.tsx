@@ -515,19 +515,19 @@ export function HeroEditorialSection({
         <div className="aeo-summary mt-12 pt-8 border-t border-border-subtle grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
           {[
             {
-              tag: "01 • Core Services",
+              tag: "Core Services",
               text: "8 core capabilities: Custom Web Dev, E-Commerce Stores, Web & UI/UX Design, Mobile Apps, Graphic Design, SEO, and Data Ops.",
             },
             {
-              tag: "02 • AI & RAG Systems",
+              tag: "AI & RAG Systems",
               text: "6 production AI practices: Custom ML/OCR, Generative LLMs, Citation-Backed AI Search & RAG, Agents, Chatbots, and Automation.",
             },
             {
-              tag: "03 • Engagement Fit",
+              tag: "Engagement Fit",
               text: "Built for high-growth B2B teams, D2C brands, healthcare portals, and agencies seeking white-label execution.",
             },
             {
-              tag: "04 • Code Standards",
+              tag: "Code Standards",
               text: "100% client Git source ownership, green Core Web Vitals targets, clean schema architecture, and NDA protection.",
             },
           ].map((col, idx) => (
@@ -633,7 +633,7 @@ export function StickyScrollSlideShowcase() {
           <div className="max-w-2xl space-y-3">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider border border-brand-cyan/30 bg-brand-cyan/10 text-brand-bright">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>SCROLL TO TRANSITION SLIDES</span>
+              <span>OUR CORE CAPABILITIES</span>
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
               Digital Systems Crafted Around{" "}
@@ -643,7 +643,7 @@ export function StickyScrollSlideShowcase() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 bg-surface-subtle p-1.5 rounded-full border border-border-subtle">
+          <div className="flex flex-wrap gap-1.5 bg-surface-subtle p-1.5 rounded-2xl border border-border-subtle">
             {STICKY_CAPABILITY_SLIDES.map((s, idx) => {
               const selected = activeSlide === idx;
               return (
@@ -652,7 +652,7 @@ export function StickyScrollSlideShowcase() {
                   type="button"
                   onClick={() => setActiveSlide(idx)}
                   className={cn(
-                    "relative px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-colors cursor-pointer",
+                    "relative px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer",
                     selected ? "text-white keep-white" : "text-muted hover:text-foreground"
                   )}
                 >
@@ -660,10 +660,10 @@ export function StickyScrollSlideShowcase() {
                     <motion.span
                       layoutId="solutionSlideActivePill"
                       transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 rounded-full bg-gradient-brand shadow-md"
+                      className="absolute inset-0 rounded-xl bg-gradient-brand shadow-md"
                     />
                   )}
-                  <span className="relative z-10">{s.num}</span>
+                  <span className="relative z-10">{s.title}</span>
                 </button>
               );
             })}
@@ -714,7 +714,7 @@ export function StickyScrollSlideShowcase() {
                     transition={{ duration: 0.28 }}
                     className="px-3.5 py-1.5 rounded-full bg-slate-950/85 keep-dark backdrop-blur-md border border-white/15 keep-border text-xs font-mono font-bold text-brand-cyan"
                   >
-                    {currentSlide.num} / 06 • {currentSlide.discipline}
+                    {currentSlide.discipline}
                   </motion.span>
                 </AnimatePresence>
 
@@ -743,9 +743,9 @@ export function StickyScrollSlideShowcase() {
                     transition={{ duration: 0.35, ease: "easeOut" }}
                     className="space-y-2"
                   >
-                    <h3 className="text-2xl font-extrabold text-white keep-white leading-snug">
+                    <p className="text-2xl font-extrabold text-white keep-white leading-snug">
                       {currentSlide.headline}
-                    </h3>
+                    </p>
                     <p className="text-sm text-slate-200 keep-slate line-clamp-2">
                       {currentSlide.description}
                     </p>
@@ -828,7 +828,7 @@ export function StickyScrollSlideShowcase() {
 
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-bright">
-                        {slide.num} — {slide.title}
+                        {slide.title}
                       </span>
                       <span
                         className={cn(
@@ -948,15 +948,15 @@ export function FullBleedHumanBanner() {
 
         {/* Multi-layer directional dark scrim for crisp AAA text contrast in both Light and Dark themes */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-slate-950/50 via-slate-950/65 to-slate-950/70 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/80 to-slate-950/70 pointer-events-none"
           style={{
             background:
-              "linear-gradient(95deg, rgba(2, 6, 23, 0.60) 0%, rgba(2, 6, 23, 0.68) 52%, rgba(2, 6, 23, 0.61) 100%)",
+              "linear-gradient(95deg, rgba(2, 6, 23, 0.78) 0%, rgba(2, 6, 23, 0.76) 52%, rgba(2, 6, 23, 0.68) 100%)",
           }}
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-slate-950/75 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-slate-950/80 pointer-events-none"
           aria-hidden="true"
         />
 
@@ -969,12 +969,12 @@ export function FullBleedHumanBanner() {
               transition={{ duration: 0.6 }}
               className="lg:col-span-7 space-y-6"
             >
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-slate-950/80 keep-dark border border-brand-cyan/50 text-brand-cyan backdrop-blur-md shadow-sm">
-                ONE SENIOR STUDIO • ZERO ACCOUNT LAYERS
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-slate-950/85 keep-dark border border-brand-cyan/50 text-brand-cyan backdrop-blur-md shadow-sm">
+                DIRECT SENIOR COLLABORATION
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white keep-white leading-[1.12] drop-shadow-sm">
-                Real Senior Strategists, Designers &amp; Engineers Working Side-by-Side
+                Senior Designers, Engineers &amp; SEO Specialists Working Directly With You
               </h2>
 
               <p className="text-base sm:text-lg text-slate-100 keep-slate max-w-2xl leading-relaxed">
@@ -1066,6 +1066,14 @@ export function FullBleedHumanBanner() {
                   </MagneticSpotlightCard>
                 </div>
               ))}
+              <div className="col-span-2 text-right">
+                <Link
+                  href="/case-studies/infiniti-home-comfort"
+                  className="text-[11px] font-mono text-slate-300 keep-slate hover:text-brand-cyan transition-colors"
+                >
+                  Metrics reflect documented client case studies &amp; cloud SLA benchmarks →
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -1093,21 +1101,21 @@ export function ServiceBentoMatrix() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="space-y-2 max-w-2xl">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-bright block">
-              UNIFIED 14-SERVICE CAPABILITY MATRIX
+              FULL-SERVICE DIGITAL STUDIO
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              8 Core Digital Services &amp;{" "}
+              Web Development, UI/UX &amp; SEO —{" "}
               <span className="bg-gradient-brand bg-clip-text text-transparent">
-                6 AI Disciplines
+                Paired With Practical AI
               </span>
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 bg-surface-elevated p-1.5 rounded-full border border-border-subtle shadow-sm">
             {[
-              { id: "all", label: "All Services (14)" },
-              { id: "core", label: "Core Web, Design & Ops (8)" },
-              { id: "ai", label: "AI, RAG & Automation (6)" },
+              { id: "all", label: "All Capabilities" },
+              { id: "core", label: "Web, Design & Growth" },
+              { id: "ai", label: "Applied AI & Automation" },
             ].map((tab) => {
               const active = filter === tab.id;
               return (

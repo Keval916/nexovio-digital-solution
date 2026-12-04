@@ -686,7 +686,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     relatedServices: ["web-development", "seo-digital-marketing", "web-design"],
     publishedAt: "2026-09-05",
-    seoTitle: "Building an Enterprise Cloud Platform for Apex Cloud Systems | Nexovio",
+    seoTitle: "Enterprise SaaS Platform & SEO Case Study | Nexovio",
     seoDescription:
       "Discover how Nexovio re-engineered the B2B SaaS platform for Apex Cloud Systems, boosting organic demo conversions by 240% with sub-second page speeds.",
   },

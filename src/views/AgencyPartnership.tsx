@@ -29,7 +29,7 @@ import {
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import { FaqSection } from '@/components/sections/FaqSection';
-import { trackFormSubmit } from '@/lib/analytics';
+import { trackFormSubmit, getAcquisitionContext } from '@/lib/analytics';
 
 const servicesData = [
   {
@@ -311,6 +311,7 @@ const globalRegions = [
 export default function AgencyPartnershipClient() {
   const [activeService, setActiveService] = useState(0);
   const [activeEngagement, setActiveEngagement] = useState(0);
+  const [showOptionalFields, setShowOptionalFields] = useState(false);
 
   // Form state
   const [formData, setFormData] = useState({
@@ -372,6 +373,7 @@ export default function AgencyPartnershipClient() {
           service: 'agency-partnership',
           budget: formData.engagement,
           message: formData.projectDetails.trim(),
+          acquisitionContext: getAcquisitionContext(),
           sourcePage: 'agency-partnership',
           website_url: honeypot,
           form_started_at: formStartedAt,
@@ -380,20 +382,12 @@ export default function AgencyPartnershipClient() {
 
       const data = await res.json();
       if (res.ok && data.success !== false) {
-        // Analytics conversion tracking
-        trackFormSubmit('agency_partnership_form', formData.primaryNeed);
-
-        // Send lead event to GTM
-        if (typeof window !== 'undefined') {
-          (window as unknown as { dataLayer: unknown[] }).dataLayer =
-            (window as unknown as { dataLayer: unknown[] }).dataLayer || [];
-          (window as unknown as { dataLayer: unknown[] }).dataLayer.push({
-            event: 'generate_lead',
-            lead_type: 'agency_partnership',
-            agency_type: formData.agencyType,
-            engagement_model: formData.engagement,
-          });
-        }
+        // Record a single deduplicated conversion event for GA4/GTM without PII
+        trackFormSubmit('agency_partnership_form', formData.primaryNeed, {
+          plan: formData.engagement,
+          topic: formData.agencyType,
+          leadType: 'agency_partnership',
+        });
         setFormSubmitted(true);
       } else {
         setFormError(data.message || 'Unable to submit your details. Please email us directly.');
@@ -1107,9 +1101,6 @@ export default function AgencyPartnershipClient() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-lg bg-brand-cyan/10 border border-brand-cyan/20 px-2.5 py-1 text-xs font-extrabold text-brand-cyan">
-                      Step {step.number}
-                    </span>
-                    <span className="rounded border border-border-subtle bg-surface-subtle px-2.5 py-1 text-[11px] font-semibold text-muted">
                       {step.tag}
                     </span>
                   </div>
@@ -1408,6 +1399,73 @@ export default function AgencyPartnershipClient() {
         </div>
       </section>
 
+      {/* 11B. CONCRETE ANONYMIZED WHITE-LABEL SPRINT & HANDOFF EXAMPLE */}
+      <section
+        id="handoff-example"
+        className="scroll-mt-28 section-white py-14 sm:py-16 border-b border-border-subtle"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-8 space-y-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border border-brand-cyan/20 bg-brand-cyan/5 text-brand-cyan">
+              Concrete White-Label Sample
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-[#fff] leading-tight">
+              Sample Milestone &amp; Clean{' '}
+              <span className="bg-gradient-brand bg-clip-text text-transparent">
+                White-Label Handoff
+              </span>
+            </h2>
+            <p className="text-sm text-muted leading-relaxed">
+              See exactly what your team sends, what Nexovio delivers inside your repo, and how your agency presents the finished milestone to your client.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="rounded-2xl border border-border-subtle bg-surface-elevated p-6 space-y-3 shadow-sm">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-bright">
+                What Your Agency Sends
+              </div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-[#fff]">
+                Figma Screens &amp; Client SOW Brief
+              </h3>
+              <ul className="space-y-2 text-xs text-muted leading-relaxed">
+                <li>• Anonymized Figma link &amp; brand style tokens (client identity optional until mutual NDA is signed)</li>
+                <li>• Target CMS / Next.js repo access or neutral staging sandbox</li>
+                <li>• Priority milestone list and target client review date</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-brand-cyan/35 bg-surface-elevated p-6 space-y-3 shadow-md">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-cyan">
+                What Nexovio Delivers
+              </div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-[#fff]">
+                Clean PRs, Staging URL &amp; QA Sign-Off Checklist
+              </h3>
+              <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                <li>✓ Approved responsive UI across mobile/desktop breakpoints + Lighthouse &gt;= 90 check</li>
+                <li>✓ Structured JSON-LD, meta tags &amp; zero broken links in staging verification</li>
+                <li>✓ Internal Loom walkthrough &amp; documented code commit ready under your brand</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-emerald-500/30 bg-surface-elevated p-6 space-y-3 shadow-sm">
+              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-500">
+                Client Communication &amp; Ownership
+              </div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-[#fff]">
+                Presented Under Your Agency Brand
+              </h3>
+              <ul className="space-y-2 text-xs text-muted leading-relaxed">
+                <li>• <strong className="text-foreground">Your agency leads all client calls &amp; invoicing</strong> — we never contact your client directly unless requested in writing.</li>
+                <li>• Mutual NDA signed prior to sharing customer names or production credentials.</li>
+                <li>• 100% repository &amp; IP ownership remains with your agency and client.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 12. PARTNER INQUIRY FORM */}
       <section
         id="partner-form"
@@ -1499,14 +1557,16 @@ export default function AgencyPartnershipClient() {
                     <form onSubmit={handleFormSubmit} className="space-y-5" noValidate>
                       <div>
                         <h3 className="text-xl font-extrabold text-slate-900 dark:text-[#fff]">
-                          Tell Us About Your Project
+                          Start With a Quick Partner Brief
                         </h3>
-                        <p className="mt-1 text-sm text-muted">A few details are enough to start the conversation.</p>
+                        <p className="mt-1 text-sm text-muted">
+                          Share your email and a short project summary — we handle further scoping details directly in our reply.
+                        </p>
                       </div>
 
                       {formError && (
-                        <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 text-xs text-red-200">
-                          <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                        <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 text-xs text-red-700 dark:text-red-200">
+                          <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
                           <span>{formError}</span>
                         </div>
                       )}
@@ -1556,100 +1616,122 @@ export default function AgencyPartnershipClient() {
                         </label>
                       </div>
 
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <label className="block">
-                          <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                            Agency Name & Website
-                          </span>
-                          <input
-                            type="text"
-                            name="agency"
-                            value={formData.agency}
-                            onChange={handleInputChange}
-                            placeholder="Your Agency (agency.com)"
-                            className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
-                          />
-                        </label>
-                        <label className="block">
-                          <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                            Engagement Model
-                          </span>
-                          <select
-                            name="engagement"
-                            value={formData.engagement}
-                            onChange={handleInputChange}
-                            className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
-                          >
-                            <option>Project-Based Development</option>
-                            <option>Hourly Technical Support</option>
-                            <option>Ongoing Development Support</option>
-                            <option>Overflow Development</option>
-                          </select>
-                        </label>
-                      </div>
-
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <label className="block">
-                          <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                            Agency Type
-                          </span>
-                          <select
-                            name="agencyType"
-                            value={formData.agencyType}
-                            onChange={handleInputChange}
-                            className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
-                          >
-                            <option>Digital Marketing Agency</option>
-                            <option>Web Design Agency</option>
-                            <option>Branding & Creative Agency</option>
-                            <option>SEO Agency</option>
-                            <option>Creative Studio</option>
-                            <option>Software / IT Consultancy</option>
-                            <option>Consultant / Independent Professional</option>
-                          </select>
-                        </label>
-                        <label className="block">
-                          <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                            Primary Need
-                          </span>
-                          <select
-                            name="primaryNeed"
-                            value={formData.primaryNeed}
-                            onChange={handleInputChange}
-                            className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
-                          >
-                            {servicesData.map((service) => (
-                              <option key={service.id}>{service.title}</option>
-                            ))}
-                            <option>Hourly Overflow Support</option>
-                          </select>
-                        </label>
-                      </div>
-
                       <label className="block">
                         <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                          Project Details *
+                          Project Brief &amp; Timeline *
                         </span>
                         <textarea
                           required
                           name="projectDetails"
-                          rows={5}
+                          rows={4}
                           value={formData.projectDetails}
                           onChange={handleInputChange}
-                          placeholder="Tell us about the client project, scope, technology, key features, timeline, or current challenge."
+                          placeholder="Briefly share the scope, tech stack, or bottleneck (e.g., Next.js build overflow, Figma-to-code sprint, AI workflow)."
                           className="w-full resize-y rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
                         />
                       </label>
 
-                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-border-subtle pt-4">
-                        <div className="flex items-start gap-2 text-xs text-muted">
-                          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
-                          <span>We discuss confidentiality & NDA requirements before sensitive details are shared.</span>
+                      <div className="rounded-xl border border-border-subtle bg-surface/60">
+                        <button
+                          type="button"
+                          onClick={() => setShowOptionalFields((prev) => !prev)}
+                          aria-expanded={showOptionalFields}
+                          className="w-full flex items-center justify-between px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-brand-bright transition-colors cursor-pointer"
+                        >
+                          <span>Optional: Specify Agency Name, Engagement Model &amp; Stack</span>
+                          <ChevronRight
+                            className={`h-4 w-4 transition-transform ${showOptionalFields ? 'rotate-90 text-brand-bright' : ''}`}
+                          />
+                        </button>
+
+                        {showOptionalFields && (
+                          <div className="p-4 pt-1 grid gap-4 sm:grid-cols-2 border-t border-border-subtle">
+                            <label className="block">
+                              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
+                                Agency Name &amp; Website
+                              </span>
+                              <input
+                                type="text"
+                                name="agency"
+                                value={formData.agency}
+                                onChange={handleInputChange}
+                                placeholder="Your Agency (agency.com)"
+                                className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
+                              />
+                            </label>
+                            <label className="block">
+                              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
+                                Engagement Model
+                              </span>
+                              <select
+                                name="engagement"
+                                value={formData.engagement}
+                                onChange={handleInputChange}
+                                className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
+                              >
+                                <option>Project-Based Development</option>
+                                <option>Hourly Technical Support</option>
+                                <option>Ongoing Development Support</option>
+                                <option>Overflow Development</option>
+                              </select>
+                            </label>
+                            <label className="block">
+                              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
+                                Agency Type
+                              </span>
+                              <select
+                                name="agencyType"
+                                value={formData.agencyType}
+                                onChange={handleInputChange}
+                                className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
+                              >
+                                <option>Digital Marketing Agency</option>
+                                <option>Web Design Agency</option>
+                                <option>Branding &amp; Creative Agency</option>
+                                <option>SEO Agency</option>
+                                <option>Creative Studio</option>
+                                <option>Software / IT Consultancy</option>
+                                <option>Consultant / Independent Professional</option>
+                              </select>
+                            </label>
+                            <label className="block">
+                              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
+                                Primary Need
+                              </span>
+                              <select
+                                name="primaryNeed"
+                                value={formData.primaryNeed}
+                                onChange={handleInputChange}
+                                className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
+                              >
+                                {servicesData.map((service) => (
+                                  <option key={service.id}>{service.title}</option>
+                                ))}
+                                <option>Hourly Overflow Support</option>
+                              </select>
+                            </label>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-3.5 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                        <div className="flex items-center gap-2 font-bold text-emerald-600 dark:text-emerald-400">
+                          <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>NDA Timing &amp; Client Ownership Protection</span>
                         </div>
+                        <p className="text-muted leading-relaxed">
+                          Mutual NDA is signed <strong>before</strong> you share client identities or repos. Your agency keeps <strong>100% direct client communication</strong> and billing ownership; Nexovio supports invisibly under white-label.
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-border-subtle pt-4">
+                        <span className="text-xs text-muted">
+                          Engineering reply within 24 business hours (Mon–Fri).
+                        </span>
                         <button
                           type="submit"
                           disabled={isSubmitting}
-                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-brand px-7 py-3 text-sm font-extrabold text-[#fff] shadow-glow transition hover:brightness-110 disabled:opacity-50"
+                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-brand px-7 py-3 text-sm font-extrabold text-[#fff] shadow-glow transition hover:brightness-110 disabled:opacity-50 cursor-pointer"
                         >
                           {isSubmitting ? (
                             <>
@@ -1658,7 +1740,7 @@ export default function AgencyPartnershipClient() {
                             </>
                           ) : (
                             <>
-                              <span className='text-[#fff]'>Send Project Details</span>
+                              <span className='text-[#fff]'>Send Partner Brief</span>
                               <Send className="h-4 w-4" aria-hidden="true" />
                             </>
                           )}

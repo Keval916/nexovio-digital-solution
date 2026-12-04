@@ -17,6 +17,7 @@ export const metadata = generatePageMetadata({
     "FinTech mobile app case study",
   ],
   path: "/case-studies",
+  ogImage: "/images/case-studies/hub/case-studies-hero-happy-client-team-project-success-hd.jpg",
 });
 
 export default function Page() {

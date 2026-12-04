@@ -15,6 +15,7 @@ export const metadata: Metadata = generatePageMetadata({
     "AI operational assistants",
   ],
   path: "/services/ai-agent-development",
+  ogImage: "/images/services/ai-agents/ai-agent-hero-orchestration.jpg",
 });
 
 export default function Page() {
