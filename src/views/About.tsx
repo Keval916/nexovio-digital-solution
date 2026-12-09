@@ -587,7 +587,7 @@ export default function AboutPage() {
                   trackingLocation="about_hero"
                   className="w-full sm:w-auto hover:border-brand-bright hover:text-brand-bright"
                 >
-                  Partner with Us
+                  White-Label Agency Delivery
                 </Button>
               </div>
             </div>

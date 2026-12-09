@@ -266,7 +266,7 @@ export const EXPLORE_MENU_COLUMNS = {
     {
       name: "White-Label Agency Partnership",
       href: "/agency-partnership",
-      description: "Confidential NDA overflow pods for design & marketing agencies.",
+      description: "Hire our in-house engineers to build your agency's client projects under NDA.",
       icon: Handshake,
     },
     {
@@ -315,13 +315,13 @@ export const EXPLORE_MENU_COLUMNS = {
       cta: "Request Free Audit",
     },
     {
-      title: "Scale Behind Your Agency Brand",
-      subtitle: "White-label Next.js, Shopify, UI/UX & AI engineers under NDA",
+      title: "Hire Us Behind Your Agency Brand",
+      subtitle: "Your agency has the client project—our in-house team builds it under NDA",
       image:
         "/images/services/seo/seo-digital-marketing-specialist-laptop.jpg",
       imageAlt: "Agency consultant coordinating white-label delivery partnership",
       href: "/agency-partnership",
-      cta: "View Partnership Model",
+      cta: "Hire Us for Client Work",
     },
   ],
 };

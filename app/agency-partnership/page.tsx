@@ -5,7 +5,7 @@ import { SITE_URL, generatePageMetadata, BRAND_LOGO_SQUARE } from '@/src/lib/seo
 export const metadata: Metadata = generatePageMetadata({
   title: 'White-Label Web Development Partner | Scale Delivery | Nexovio',
   description:
-    'Partner with Nexovio as your confidential white-label web development partner. Scale Next.js software, mobile apps, UI/UX design, and AI delivery without overhead.',
+    'Hire Nexovio as your white-label web development partner to build your agency\'s active client projects—custom Next.js web apps, mobile apps, UI/UX, and AI under NDA.',
   keywords: [
     'white-label web development partner',
     'white-label software development',
@@ -17,6 +17,7 @@ export const metadata: Metadata = generatePageMetadata({
     'white-label AI development',
   ],
   path: '/agency-partnership',
+  ogImage: '/images/agency-partnership/agency-global-delivery-workflow.jpg',
 });
 
 const schema = {
@@ -27,10 +28,10 @@ const schema = {
       '@id': `${SITE_URL}/agency-partnership#service`,
       name: 'White-Label Web Development & Engineering for Agencies',
       serviceType:
-        'White-label web development, outsourced software development, mobile app development, UI/UX design, and agency delivery support',
+        'White-label web development, custom software development, mobile app development, UI/UX design, and technical execution hired by client-facing agencies',
       url: `${SITE_URL}/agency-partnership`,
       description:
-        'Nexovio Digital Solutions acts as a confidential white-label technical delivery partner for creative, marketing, and digital agencies worldwide.',
+        'Agencies hire Nexovio Digital Solutions as their confidential in-house white-label engineering team to build and deliver active client projects.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
         '@type': 'Organization',

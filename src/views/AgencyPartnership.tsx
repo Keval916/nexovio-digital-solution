@@ -157,58 +157,70 @@ const servicesData = [
 const workflowSteps = [
   {
     number: '01',
-    title: 'Share the Project Brief',
-    tag: 'Start With Context',
+    title: 'Send Us Your Client Brief',
+    tag: 'Project Intake',
     description:
-      'Send the client requirements, Figma files, existing website, technical notes or any other information that helps us understand what needs to be delivered.',
-    result: 'A clear starting point and a list of questions, if anything needs clarification.',
+      'Share your client requirements, Figma designs, existing site links, and target deadline so our engineering team can scope what you need us to build.',
+    result: 'A clear technical assessment and scope questions before any build begins.',
   },
   {
     number: '02',
-    title: 'Review the Scope',
-    tag: 'Understand the Work',
+    title: 'Review Scope & Estimate',
+    tag: 'Estimate & Scope',
     description:
-      'We look at the functionality, integrations, technology requirements, dependencies and expected deliverables before work begins.',
-    result: 'A practical scope and commercial approach that both teams can understand.',
+      'We evaluate functionality, integrations, tech stack, and dependencies to send your agency a clean white-label build quote and timeline.',
+    result: 'Predictable milestone scope and budget your agency can share confidently.',
   },
   {
     number: '03',
-    title: 'Plan the Delivery',
-    tag: 'Agree the Workflow',
+    title: 'Lock Sprint Plan & Kickoff',
+    tag: 'Delivery Plan',
     description:
-      'Once the scope is agreed, we define milestones, technical priorities, communication points and the working process.',
-    result: 'A shared delivery plan for your agency and the technical team.',
+      'Once your client approves, we align on milestones, staging repositories, NDA protection, and Slack or email reporting points.',
+    result: 'A shared delivery schedule behind your agency brand.',
   },
   {
     number: '04',
-    title: 'Build & Share Progress',
-    tag: 'Behind the Scenes',
+    title: 'In-House Engineering Behind Your Brand',
+    tag: 'Execution',
     description:
-      'Development takes place behind your agency while progress is shared through the staging environment, agreed updates and review points.',
-    result: 'Your team can review work before it reaches the client.',
+      'Our team designs and builds the project in-house while sharing regular staging demos with your account leads—never bypassing your agency.',
+    result: 'Full visibility so your team reviews every milestone before client presentation.',
   },
   {
     number: '05',
-    title: 'Review, Test & Refine',
-    tag: 'Feedback Loop',
+    title: 'Staging QA & Client Feedback Iterations',
+    tag: 'QA & Polish',
     description:
-      'Your agency collects client feedback and shares the required changes. We handle the technical updates and testing within the agreed scope.',
-    result: 'A refined build ready for client approval and final delivery.',
+      'Your agency gathers feedback from your client and passes updates back to us. We complete QA across devices and refine within scope.',
+    result: 'A tested, production-ready build prepared for client approval.',
   },
   {
     number: '06',
-    title: 'Launch & Handover',
-    tag: 'Ready for Delivery',
+    title: 'Production Launch & Clean Handover',
+    tag: 'Handover',
     description:
-      'When the project is ready, we support deployment and handover. Depending on the engagement, this can include source code, documentation and post-launch technical support.',
-    result: 'A production-ready handover aligned with your agency workflow.',
+      'We handle final deployment and turn over source repositories, technical documentation, and optional post-launch support.',
+    result: 'Full code and IP ownership handed cleanly to your agency and client.',
   },
 ];
 
 const faqs = [
   {
+    question: 'How does Nexovio\'s white-label agency partnership work?',
+    answer: 'When your digital, marketing, branding, or SEO agency wins a client project, you bring the project requirements to Nexovio. Our in-house developers and designers handle web development, software, UI/UX design, mobile apps, e-commerce, and AI delivery behind your agency brand while you own the client relationship and billing.',
+  },
+  {
+    question: 'What types of agencies hire Nexovio for client projects?',
+    answer: 'We deliver client builds for digital marketing agencies, SEO and performance firms, branding and creative studios, PR teams, and consultancies that want reliable technical execution without expanding full-time payroll.',
+  },
+  {
+    question: 'Does Nexovio outsource work or act exclusively as our execution team?',
+    answer: 'We work solely as your in-house execution partner—meaning agencies bring their client builds to Nexovio for our team to design, develop, and launch cleanly under their brand, rather than passing projects outward.',
+  },
+  {
     question: 'What is a white-label digital services partner?',
-    answer: 'A white-label partner provides digital services behind your agency brand. Your agency manages the client relationship while the delivery partner handles the agreed technical work behind the scenes.',
+    answer: 'A white-label delivery partner handles technical production behind your agency brand. Your agency manages client communication, strategy, and account ownership while Nexovio engineers and ships the agreed deliverables.',
   },
   {
     question: 'Can Nexovio work behind our agency brand?',
@@ -317,7 +329,7 @@ export default function AgencyPartnershipClient() {
     name: '',
     email: '',
     agency: '',
-    engagement: 'Project-Based Development',
+    engagement: 'Project-Based Client Build',
     agencyType: 'Digital Marketing Agency',
     primaryNeed: 'White-Label Web Development',
     projectDetails: '',
@@ -340,13 +352,13 @@ export default function AgencyPartnershipClient() {
 
   const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setIsSubmitting(true);
     setFormError('');
+    setIsSubmitting(true);
 
     // Client-side validation matching contact form
     if (!formData.name.trim() || !formData.email.trim() || !formData.projectDetails.trim()) {
       setIsSubmitting(false);
-      setFormError('Please complete all required fields (Name, Work Email, and Project Details).');
+      setFormError('Please complete all required fields (Name, Work Email, and Client Project Scope).');
       return;
     }
 
@@ -364,11 +376,12 @@ export default function AgencyPartnershipClient() {
         body: JSON.stringify({
           name: formData.name.trim(),
           email: formData.email.trim(),
-          company: formData.agency.trim() || `${formData.name.trim()} (Agency Partner)`,
+          company: formData.agency.trim() || `${formData.name.trim()} (Client Project)`,
           agencyName: formData.agency.trim(),
           agencyType: formData.agencyType,
           primaryNeed: formData.primaryNeed,
           engagement: formData.engagement,
+          inquiryIntent: 'Agency Client Project Brief',
           service: 'agency-partnership',
           budget: formData.engagement,
           message: formData.projectDetails.trim(),
@@ -380,26 +393,14 @@ export default function AgencyPartnershipClient() {
 
       const data = await res.json();
       if (res.ok && data.success !== false) {
-        // Analytics conversion tracking
+        // trackFormSubmit already pushes both contact_form_submit and generate_lead cleanly
         trackFormSubmit('agency_partnership_form', formData.primaryNeed);
-
-        // Send lead event to GTM
-        if (typeof window !== 'undefined') {
-          (window as unknown as { dataLayer: unknown[] }).dataLayer =
-            (window as unknown as { dataLayer: unknown[] }).dataLayer || [];
-          (window as unknown as { dataLayer: unknown[] }).dataLayer.push({
-            event: 'generate_lead',
-            lead_type: 'agency_partnership',
-            agency_type: formData.agencyType,
-            engagement_model: formData.engagement,
-          });
-        }
         setFormSubmitted(true);
       } else {
         setFormError(data.message || 'Unable to submit your details. Please email us directly.');
       }
     } catch {
-      setFormError('A network error occurred. Please reach out to partners@nexoviodigitalsolutions.com.');
+      setFormError('A network error occurred. Please reach out to info@nexoviodigitalsolutions.com.');
     } finally {
       setIsSubmitting(false);
     }
@@ -426,39 +427,41 @@ export default function AgencyPartnershipClient() {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border border-brand-cyan/25 bg-brand-cyan/10 text-brand-cyan shadow-sm">
                 <Briefcase className="w-3.5 h-3.5 text-brand-cyan" aria-hidden="true" />
-                <span>White-Label Digital Partner for Modern Agencies</span>
+                <span>White-Label Delivery for Client-Facing Agencies</span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-[#fff] leading-[1.12]">
                 White-Label Web Development Partner for{' '}
-                <span className="bg-gradient-brand bg-clip-text text-transparent">Agencies</span>
+                <span className="bg-gradient-brand bg-clip-text text-transparent">
+                  Agencies Scaling Client Delivery
+                </span>
               </h1>
 
               <p className="text-lg sm:text-xl font-bold tracking-tight text-brand-cyan">
-                Your Clients. Your Brand. Our Technology Team.
+                Your Agency Brings the Client Projects. Our Team Delivers Every Build.
               </p>
 
               <div className="space-y-4 text-base text-muted leading-relaxed max-w-2xl">
                 <p>
-                  Nexovio Digital Solutions works with digital agencies, creative studios, marketing teams,
-                  consultants, and technology companies that need dependable technical support behind the
-                  scenes.
+                  Nexovio partners with digital marketing agencies, branding studios, SEO teams, and
+                  business consultancies that win client projects and need a dedicated in-house engineering
+                  and design team to execute them.
                 </p>
                 <p>
-                  From websites and e-commerce to custom software, mobile apps, UI/UX, AI solutions, and
-                  technical SEO, we help agencies deliver the work their clients need without having to build
-                  every capability in-house.
+                  When your client needs a custom website, e-commerce store, SaaS platform, UI/UX design,
+                  mobile app, or AI solution, your agency sends the project to Nexovio—and we handle all
+                  development, design, and technical delivery behind your brand.
                 </p>
               </div>
 
               <div className="p-4 sm:p-5 rounded-2xl border border-brand-cyan/30 bg-surface-elevated/70 backdrop-blur-md text-sm text-foreground shadow-sm">
                 <p className="leading-relaxed">
                   <strong className="text-slate-900 dark:text-[#fff] font-semibold">
-                    Keep the client relationship, strategy and brand in your hands.
+                    Keep the client relationship, strategy, and account margins in your hands.
                   </strong>{' '}
                   <span className="text-muted">
-                    We take care of the technical delivery that happens behind the scenes, following the
-                    process and scope agreed with your agency.
+                    Nexovio serves strictly as your confidential fulfillment team—building your
+                    agency&apos;s client projects under NDA while your brand remains front and center.
                   </span>
                 </p>
               </div>
@@ -474,7 +477,7 @@ export default function AgencyPartnershipClient() {
                   icon={<ArrowRight className="w-4 h-4" />}
                   className="w-full sm:w-auto shadow-glow font-bold"
                 >
-                  Discuss a Partnership
+                  Send a Client Project
                 </Button>
                 <Button
                   href="#services"
@@ -484,7 +487,7 @@ export default function AgencyPartnershipClient() {
                   trackingLocation="agency_partnership_hero"
                   className="w-full sm:w-auto font-medium"
                 >
-                  Explore Capabilities
+                  See What We Deliver
                 </Button>
               </div>
 
@@ -548,7 +551,7 @@ export default function AgencyPartnershipClient() {
       </section>
 
       {/* 3. STICKY IN-PAGE SUB-NAVIGATION */}
-      <div className="sticky none sm:block top-[56px] sm:top-[63px] md:top-[104px] z-30 border-b border-border-subtle bg-[#fff] py-2.5 px-4">
+      <div className="sticky hidden sm:block top-[56px] sm:top-[63px] md:top-[104px] z-30 border-b border-border-subtle bg-white/95 dark:bg-[#050B16]/95 backdrop-blur-md py-2.5 px-4">
         <div className="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto text-sm  scrollbar-none">
           {[
             ['overview', 'Overview'],
@@ -657,15 +660,15 @@ export default function AgencyPartnershipClient() {
                 </div>
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center text-xs font-bold text-slate-900 dark:text-[#fff]">
                   <div className="p-2.5 rounded-xl border border-border-subtle bg-surface-subtle w-full sm:w-auto">
-                    Client Need
+                    Client Project
                   </div>
                   <ArrowRight className="h-4 w-4 text-brand-cyan rotate-90 sm:rotate-0 shrink-0" />
                   <div className="p-2.5 rounded-xl border border-border-subtle bg-surface-subtle w-full sm:w-auto">
-                    Your Agency
+                    Your Agency Leads
                   </div>
                   <ArrowRight className="h-4 w-4 text-brand-cyan rotate-90 sm:rotate-0 shrink-0" />
                   <div className="p-2.5 rounded-xl border border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan w-full sm:w-auto">
-                    Nexovio Team
+                    Nexovio Builds &amp; Ships
                   </div>
                 </div>
               </div>
@@ -804,17 +807,26 @@ export default function AgencyPartnershipClient() {
                   </div>
                 ))}
               </div>
-              <div className="mt-6 border-t border-border-subtle pt-4 text-xs font-bold text-emerald-400 uppercase tracking-wider">
-                We stay focused on the work behind the project.
+              <div className="mt-6 border-t border-border-subtle pt-4 text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+                We stay focused on executing your client&apos;s project.
               </div>
             </div>
           </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {[
-              ['Confidentiality', 'NDA-friendly collaboration before sensitive project information is shared.'],
-              ['Client Boundaries', 'We follow the communication model agreed with your agency.'],
-              ['Your Workflow', 'We can fit into the tools, repositories and process your team already uses.'],
+              [
+                'In-House Client Fulfillment',
+                'Your agency brings active client projects to our internal engineers and designers—we execute every build end-to-end behind your brand.',
+              ],
+              [
+                'Strict NDA Protection',
+                'Mutual NDA coverage before confidential client requirements, Figma links, or production repositories are shared.',
+              ],
+              [
+                'Fits Your Agency Workflow',
+                'We collaborate seamlessly inside the Slack, Teams, GitHub, GitLab, and staging cadence your agency already relies on.',
+              ],
             ].map(([title, text]) => (
               <div
                 key={title}
@@ -969,7 +981,7 @@ export default function AgencyPartnershipClient() {
 
       <section>
         {/* Feature Banner with Generated Image - Full Width (100% Edge-to-Edge) */}
-        <div className="w-full bg-[#050A18] relative overflow-hidden group">
+        <div className="w-full bg-[#050A18] keep-dark relative overflow-hidden group">
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             <Image
               src="/images/agency-partnership/agency-capabilities-workstation.jpg"
@@ -996,15 +1008,14 @@ export default function AgencyPartnershipClient() {
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-pulse" />
                 Technical Delivery Support
               </span>
-              <h3 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#fff] leading-tight tracking-tight">
+              <h3 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#fff] keep-white leading-tight tracking-tight">
                 Add New Digital Capabilities{' '}
                 <span className="bg-gradient-brand bg-clip-text text-transparent">
                   Without Building Everything In-House
                 </span>
               </h3>
-              <p className="text-sm sm:text-base lg:text-lg text-[#fff] leading-relaxed max-w-3xl">
-                Have a client asking for something outside your current team? Bring us into the project
-                and keep the relationship, strategy, and creative direction with your agency.
+              <p className="text-sm sm:text-base lg:text-lg text-[#fff] keep-white leading-relaxed max-w-3xl">
+                Have a client project that needs reliable engineers right now? Hire our in-house team to execute the build while your agency keeps full client ownership.
               </p>
 
               {/* Action Buttons */}
@@ -1018,7 +1029,7 @@ export default function AgencyPartnershipClient() {
                   icon={<ArrowRight className="h-4 w-4" />}
                   className="w-full sm:w-auto shadow-glow font-bold"
                 >
-                  Discuss a Client Project
+                  Hire Us for a Client Build
                 </Button>
                 <Button
                   href="#workflow"
@@ -1026,7 +1037,7 @@ export default function AgencyPartnershipClient() {
                   size="md"
                   trackingName="capabilities_banner_see_workflow"
                   trackingLocation="agency_capabilities_banner"
-                  className="w-full sm:w-auto font-medium bg-white/10 text-white border-white/20 hover:bg-white/20"
+                  className="w-full sm:w-auto font-medium bg-white/10 keep-bg text-white keep-white border-white/20 keep-border hover:bg-white/20"
                 >
                   See How It Works
                 </Button>
@@ -1107,15 +1118,12 @@ export default function AgencyPartnershipClient() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-lg bg-brand-cyan/10 border border-brand-cyan/20 px-2.5 py-1 text-xs font-extrabold text-brand-cyan">
-                      Step {step.number}
-                    </span>
-                    <span className="rounded border border-border-subtle bg-surface-subtle px-2.5 py-1 text-[11px] font-semibold text-muted">
                       {step.tag}
                     </span>
                   </div>
                   <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-[#fff]">{step.title}</h3>
                   <p className="mt-2 text-sm text-muted leading-relaxed">{step.description}</p>
-                  <div className="mt-4 flex items-start gap-2 border-t border-border-subtle pt-3.5 text-xs font-semibold leading-relaxed text-emerald-400">
+                  <div className="mt-4 flex items-start gap-2 border-t border-border-subtle pt-3.5 text-xs font-semibold leading-relaxed text-emerald-600 dark:text-emerald-400">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
                     <span>{step.result}</span>
                   </div>
@@ -1321,7 +1329,7 @@ export default function AgencyPartnershipClient() {
                       </p>
                     </div>
                     <div>
-                      <div className="text-[11px] font-bold uppercase tracking-widest text-emerald-400">
+                      <div className="text-[11px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
                         The outcome
                       </div>
                       <p className="mt-2 text-xs sm:text-sm text-foreground leading-relaxed">
@@ -1419,21 +1427,21 @@ export default function AgencyPartnershipClient() {
               {/* Left Column */}
               <div className="lg:sticky lg:top-36 lg:col-span-5 space-y-6">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border border-brand-cyan/20 bg-brand-cyan/5 text-brand-cyan">
-                  Agency Collaboration
+                  Client Delivery Desk
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-[#fff] leading-tight">
                   Have a Client Project You{' '}
                   <span className="bg-gradient-brand bg-clip-text text-transparent">
-                    Need Help Delivering?
+                    Need Our Team to Build?
                   </span>
                 </h2>
                 <p className="text-base font-bold text-brand-cyan">
-                  Tell us what your agency needs. We will look at the scope, timeline, and best way to
-                  work together.
+                  Bring your agency&apos;s website, design, app, or AI brief to Nexovio. Our team handles
+                  execution seamlessly behind your brand.
                 </p>
                 <p className="text-sm text-muted leading-relaxed">
-                  Whether you need a full project delivered, additional development capacity, or ongoing
-                  technical support, send us the details and we can start from the requirements.
+                  Designed for marketing, SEO, branding, and creative agencies seeking a trusted engineering
+                  and design partner to deliver client work cleanly from kickoff to launch.
                 </p>
 
                 <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated">
@@ -1499,14 +1507,16 @@ export default function AgencyPartnershipClient() {
                     <form onSubmit={handleFormSubmit} className="space-y-5" noValidate>
                       <div>
                         <h3 className="text-xl font-extrabold text-slate-900 dark:text-[#fff]">
-                          Tell Us About Your Project
+                          Send Your Client Project Brief
                         </h3>
-                        <p className="mt-1 text-sm text-muted">A few details are enough to start the conversation.</p>
+                        <p className="mt-1 text-sm text-muted">
+                          Share details of the client build you would like our team to design, develop, and deliver behind your agency brand.
+                        </p>
                       </div>
 
                       {formError && (
-                        <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 text-xs text-red-200">
-                          <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                        <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 text-xs text-red-700 dark:text-red-200">
+                          <AlertCircle className="w-4 h-4 text-red-500 dark:text-red-400 shrink-0 mt-0.5" />
                           <span>{formError}</span>
                         </div>
                       )}
@@ -1580,10 +1590,10 @@ export default function AgencyPartnershipClient() {
                             onChange={handleInputChange}
                             className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
                           >
-                            <option>Project-Based Development</option>
-                            <option>Hourly Technical Support</option>
-                            <option>Ongoing Development Support</option>
-                            <option>Overflow Development</option>
+                            <option>Project-Based Client Build</option>
+                            <option>Dedicated White-Label Support</option>
+                            <option>Ongoing Retainer Support</option>
+                            <option>Agency Overflow Capacity</option>
                           </select>
                         </label>
                       </div>
@@ -1628,7 +1638,7 @@ export default function AgencyPartnershipClient() {
 
                       <label className="block">
                         <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                          Project Details *
+                          Client Project Scope &amp; Deliverables *
                         </span>
                         <textarea
                           required
@@ -1636,7 +1646,7 @@ export default function AgencyPartnershipClient() {
                           rows={5}
                           value={formData.projectDetails}
                           onChange={handleInputChange}
-                          placeholder="Tell us about the client project, scope, technology, key features, timeline, or current challenge."
+                          placeholder="Tell us about the client website, UI/UX, software app, mobile app, or AI project you need Nexovio to build—deliverables, preferred stack, Figma status, and target deadline."
                           className="w-full resize-y rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
                         />
                       </label>
@@ -1644,12 +1654,12 @@ export default function AgencyPartnershipClient() {
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-border-subtle pt-4">
                         <div className="flex items-start gap-2 text-xs text-muted">
                           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
-                          <span>We discuss confidentiality & NDA requirements before sensitive details are shared.</span>
+                          <span>NDA coverage available prior to sharing confidential client briefs or repositories.</span>
                         </div>
                         <button
                           type="submit"
                           disabled={isSubmitting}
-                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-brand px-7 py-3 text-sm font-extrabold text-[#fff] shadow-glow transition hover:brightness-110 disabled:opacity-50"
+                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-brand px-7 py-3 text-sm font-extrabold text-[#fff] shadow-glow transition hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                         >
                           {isSubmitting ? (
                             <>
@@ -1658,7 +1668,7 @@ export default function AgencyPartnershipClient() {
                             </>
                           ) : (
                             <>
-                              <span className='text-[#fff]'>Send Project Details</span>
+                              <span className='text-[#fff]'>Send Client Project Brief</span>
                               <Send className="h-4 w-4" aria-hidden="true" />
                             </>
                           )}

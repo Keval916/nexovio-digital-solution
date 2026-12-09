@@ -89,6 +89,7 @@ export async function POST(request: Request) {
       agencyType,
       primaryNeed,
       engagement,
+      inquiryIntent,
       sourcePage,
       website,
       targetWebsite,
@@ -272,6 +273,7 @@ Agency / Website: ${displayAgency}
 Agency Type: ${displayAgencyType}
 Primary Technical Need: ${displayPrimaryNeed}
 Engagement Model: ${displayEngagement}
+Inquiry Type: ${inquiryIntent || "Agency Hiring Nexovio for Client Work"}
 Phone / WhatsApp: ${phone || "Not Provided"}
 
 Project Scope & Delivery Requirements:

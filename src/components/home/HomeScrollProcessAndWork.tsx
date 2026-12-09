@@ -1047,13 +1047,13 @@ export function HumanVoicesAndPartnershipSection({
                   Scale Agency Delivery Without Hiring Full-Time Overhead
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-200 keep-slate leading-relaxed">
-                  Plug our Next.js, Shopify, UI/UX, and AI builders invisibly behind your creative or SEO agency brand.
+                  Have a client project that needs Next.js, Shopify, UI/UX, or AI execution? Hire our in-house engineers behind your agency brand.
                 </p>
                 <Link
                   href="/agency-partnership"
                   className="inline-flex items-center gap-2 text-xs font-bold text-brand-cyan hover:text-white keep-white pt-1"
                 >
-                  <span>Explore Agency Partnerships</span>
+                  <span>Hire Us for Client Builds</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
