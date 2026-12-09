@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 :root {
+  --font-inter: "Inter Variable";
+  --font-plus-jakarta: "Plus Jakarta Sans Variable";
+  --font-ibm-plex-mono: "IBM Plex Mono";
+  --font-playfair: "Playfair Display Variable";
+
   /* LIGHT THEME (DEFAULT) */
   --background: #fafcff;
   --foreground: #001025;
