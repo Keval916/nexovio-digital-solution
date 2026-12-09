@@ -30,7 +30,6 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import {
   MagneticSpotlightCard,
-  KineticWordCycle,
   AnimatedMetricValue,
 } from "@/src/components/home/MotionPrimitives";
 
@@ -38,13 +37,6 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const HERO_KINETIC_FOCUS = [
-  "Next.js Web Applications",
-  "High-Converting E-Commerce",
-  "Citation-Backed RAG Search",
-  "Autonomous AI Workflows",
-  "Technical SEO Growth",
-];
 
 const CAPABILITY_TICKER_ITEMS = [
   { label: "Custom Web Development", icon: Code2 },
@@ -57,20 +49,6 @@ const CAPABILITY_TICKER_ITEMS = [
   { label: "Data Entry & CRM Ops", icon: FileSpreadsheet },
 ];
 
-const HERO_AVATARS = [
-  {
-    src: "/images/case-studies/parts-connexion/michael-roberts-founder-parts-connexion.jpg",
-    alt: "Michael Roberts founder portrait",
-  },
-  {
-    src: "/images/case-studies/lumina-health-patient-experience/dr-amanda-chen-cmo-lumina-health.jpg",
-    alt: "Dr. Amanda Chen executive portrait",
-  },
-  {
-    src: "/images/case-studies/infiniti-home-comfort/marcus-vance-founder-infiniti-home-comfort.jpg",
-    alt: "Marcus Vance founder portrait",
-  },
-];
 
 interface StickySlideItem {
   num: string;
@@ -362,27 +340,18 @@ export function HeroEditorialSection({
               className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider border border-brand-cyan/30 bg-brand-cyan/10 text-brand-bright dark:text-brand-cyan"
             >
               <span className="w-2 h-2 rounded-full bg-brand-cyan animate-ping" />
-              <span>Nexovio Studio • Engineering &amp; Applied AI</span>
+              <span>Web design, development and automation</span>
             </motion.div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[3.15rem] font-extrabold tracking-tight text-slate-900 dark:text-white !leading-[1.1]">
-              Custom Web Development Company for{" "}
+              Websites and AI Automation That Help You{" "}
               <span className="bg-gradient-brand bg-clip-text text-transparent">
-                Web Apps &amp; AI Automation
+                Turn Enquiries Into Customers
               </span>
             </h1>
 
-            {/* Kinetic Sub-Capability Highlight Strip */}
-            <div className="flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">
-              <span className="text-muted font-medium">Specialized in:</span>
-              <KineticWordCycle
-                words={HERO_KINETIC_FOCUS}
-                className="min-w-[215px]"
-              />
-            </div>
-
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-              We partner with ambitious companies and agencies worldwide to architect fast business websites, high-converting e-commerce stores, intuitive UI/UX systems, technical SEO growth engines, and production AI workflows.
+              We design websites and online stores that make it easier to enquire, book or buy. We also connect chat, forms and your CRM so your team can respond and follow up faster.
             </p>
 
             {/* Primary CTA Stack */}
@@ -407,47 +376,17 @@ export function HeroEditorialSection({
                 trackingName="hero_view_work"
                 trackingLocation="hero_editorial"
               >
-                Explore Live Case Studies
+                View Our Work
               </Button>
             </div>
 
-            {/* Founder Avatars + Agency Link */}
-            <div className="pt-4 border-t border-border-subtle flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-2.5">
-                  {HERO_AVATARS.map((av, idx) => (
-                    <motion.div
-                      key={av.src}
-                      whileHover={{ y: -4, scale: 1.08, zIndex: 20 }}
-                      transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                      style={{ zIndex: 10 - idx }}
-                      className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-background shadow-sm cursor-pointer"
-                    >
-                      <Image
-                        src={av.src}
-                        alt={av.alt}
-                        fill
-                        sizes="40px"
-                        className="object-cover"
-                      />
-                    </motion.div>
-                  ))}
-                </div>
-                <div className="text-xs leading-tight">
-                  <span className="font-bold text-slate-900 dark:text-white block">
-                    35+ Production Launches
-                  </span>
-                  <span className="text-muted">
-                    US, UK, Canada, UAE &amp; Global Teams
-                  </span>
-                </div>
-              </div>
-
+            <div className="pt-4 border-t border-border-subtle flex flex-wrap gap-4">
+              <Link href="#free-audit" className="text-sm font-semibold underline">Get a free website review</Link>
               <Link
                 href="/agency-partnership"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-bright hover:underline"
               >
-                <span>White-Label Agency Delivery</span>
+                <span>Agencies: Hire Us for Client Projects</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -462,7 +401,7 @@ export function HeroEditorialSection({
               <div className="hero-parallax-img absolute -inset-4">
                 <Image
                   src="/images/home/hero-agency-collaboration.webp"
-                  alt="Nexovio engineering and strategy team collaborating around campaign telemetry in studio"
+                  alt="Team reviewing a website project"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 640px"
@@ -486,17 +425,17 @@ export function HeroEditorialSection({
                 className="hidden sm:flex absolute top-4 right-4 z-20 items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/40 text-[11px] font-mono font-bold text-emerald-300"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Green Core Web Vitals</span>
+                <span>Web + AI</span>
               </motion.div>
 
               {/* Bottom Editorial Overlay */}
               <div className="absolute bottom-4 left-4 right-4 z-20 rounded-2xl bg-slate-950/85 keep-dark backdrop-blur-md border border-white/15 keep-border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand-cyan block">
-                    MEASURABLE CLIENT IMPACT
+                    FROM ENQUIRY TO FOLLOW-UP
                   </span>
                   <p className="text-xs sm:text-sm font-bold text-white keep-white">
-                    +185% Organic Lead Growth &amp; Sub-1s Mobile Speed
+                    Capture leads, book calls and route enquiries to your team
                   </p>
                 </div>
                 <Link

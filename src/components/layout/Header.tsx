@@ -399,7 +399,7 @@ export function Header() {
                 className="flex items-center gap-2 text-xs text-slate-300 keep-slate hover:text-brand-cyan transition-colors"
               >
                 <Handshake className="w-3.5 h-3.5 text-brand-cyan" />
-                <span>Agency Partnership</span>
+                <span>For Agencies</span>
               </Link>
               <span>|</span>
               <a
@@ -736,7 +736,7 @@ export function Header() {
                         allLabel="Explore All 14 Services"
                         footerText="Need senior white-label capacity or an embedded sprint pod?"
                         footerCtaHref="/agency-partnership"
-                        footerCtaLabel="Agency & Dedicated Team Partnerships"
+                        footerCtaLabel="Hire Us for Client Projects"
                         accentTone="blue"
                         onNavigate={() => setActiveDropdown(null)}
                       />
@@ -786,7 +786,7 @@ export function Header() {
                             className="text-xs font-bold uppercase tracking-wider text-brand-bright hover:underline inline-flex items-center gap-1.5"
                           >
                             <Calendar className="w-3.5 h-3.5" />
-                            <span>Book 20-Min Discovery Call</span>
+                            <span>Book a 30-Minute Call</span>
                           </Link>
                         </div>
 
