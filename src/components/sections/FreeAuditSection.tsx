@@ -50,9 +50,16 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
     setIsSubmitting(true);
 
     try {
-      const formattedUrl = url.startsWith("http://") || url.startsWith("https://")
-        ? url
-        : `https://${url}`;
+      const input = url.trim();
+      let formattedUrl: string;
+      try {
+        const website = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`);
+        if (!website.hostname.includes(".") || website.username || website.password) throw new Error();
+        formattedUrl = website.href;
+      } catch {
+        setErrorMsg("Enter a website address such as example.com.");
+        return;
+      }
 
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -63,8 +70,10 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
           company: company.trim() || "Not Specified",
           service: "free-website-audit",
           budget: "free-audit",
-          message: `Free 5-Minute Technical & Core Web Vitals Audit Request for Website: ${formattedUrl}. Requested by: ${name.trim() || "Website Owner"} (${email.trim()}). Company: ${company.trim() || "Not Specified"}.`,
-          website_url: honeypot,
+          message: `Website Growth Review Request for Website: ${formattedUrl}. Requested by: ${name.trim() || "Website Owner"} (${email.trim()}). Company: ${company.trim() || "Not Specified"}.`,
+          targetWebsite: formattedUrl,
+          sourcePage: "website-review-section",
+          bot_trap: honeypot,
           form_started_at: formStartedAt,
         }),
       });
@@ -89,7 +98,7 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
   return (
     <section
       id="free-audit"
-      aria-label="Free Website and Core Web Vitals Audit"
+      aria-label="Free website growth review"
       className={`py-16 sm:py-24 relative overflow-hidden ${className}`}
     >
       {/* Background radial gradient glow */}
@@ -123,18 +132,18 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
             <div className="lg:col-span-7 space-y-6 text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan text-xs font-mono font-bold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5 animate-pulse text-brand-cyan" />
-                <span>Zero Cost • Delivered in 24 Hours</span>
+                <span>Free personalised feedback</span>
               </div>
 
               <div className="space-y-3">
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white keep-white tracking-tight leading-tight">
-                  Request a Free Technical &amp;{" "}
+                  Get a Free Website{" "}
                   <span className="bg-gradient-brand bg-clip-text text-transparent">
-                    Core Web Vitals Audit
+                    Growth Review
                   </span>
                 </h2>
                 <p className="text-sm sm:text-base text-slate-200 keep-slate leading-relaxed font-normal">
-                  Wondering why your website gets traffic but not enough qualified inquiries? Takes 60 seconds to submit. Our senior engineering team conducts an in-depth review combining automated Core Web Vitals telemetry with manual architecture and conversion analysis, delivering an actionable roadmap directly to your inbox within 24 business hours.
+                  Getting visitors but few enquiries? Share your website and we will suggest three changes to help people find your services, use your site on mobile and get in touch.
                 </p>
               </div>
 
@@ -143,7 +152,7 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
                 <div className="flex items-start gap-2.5 p-3 rounded-xl border border-white/15 keep-border bg-white/5 keep-bg backdrop-blur-md">
                   <CheckCircle2 className="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
                   <span className="text-xs text-slate-100 keep-slate font-medium">
-                    Sub-second LCP &amp; Core Web Vitals speed analysis
+                    Mobile speed and Core Web Vitals
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5 p-3 rounded-xl border border-white/15 keep-border bg-white/5 keep-bg backdrop-blur-md">
@@ -188,12 +197,12 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
                     </div>
                     <div className="space-y-2">
                       <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                        Audit Request Confirmed!
+                        Review request received
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-sm mx-auto">
-                        Our engineering team is analyzing{" "}
-                        <strong className="text-brand-cyan font-mono">{url}</strong>. You will receive your complete technical performance report at{" "}
-                        <strong className="text-slate-900 dark:text-white font-mono">{email}</strong> within 24 hours.
+                        We will review{" "}
+                        <strong className="text-brand-cyan font-mono">{url}</strong>. We will send our recommendations to{" "}
+                        <strong className="text-slate-900 dark:text-white font-mono">{email}</strong>.
                       </p>
                     </div>
                     <button
@@ -205,7 +214,7 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
                       }}
                       className="text-xs font-semibold text-brand-cyan hover:underline mt-2 inline-block cursor-pointer"
                     >
-                      Audit another website →
+                      Review another website →
                     </button>
                   </div>
                 ) : (
@@ -333,11 +342,11 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
                         {isSubmitting ? (
                           <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>Queuing Technical Audit...</span>
+                            <span>Requesting review...</span>
                           </>
                         ) : (
                           <>
-                            <span>Request Free Technical Audit</span>
+                            <span>Get My Free Website Review</span>
                             <ArrowRight className="w-4 h-4" />
                           </>
                         )}
@@ -345,7 +354,7 @@ export function FreeAuditSection({ className = "" }: FreeAuditSectionProps) {
                     </div>
 
                     <p className="text-[10px] text-center text-muted font-mono">
-                      No credit card required. Free report sent in 24 hours.
+                      No payment required. We will email your review.
                     </p>
                   </form>
                 )}

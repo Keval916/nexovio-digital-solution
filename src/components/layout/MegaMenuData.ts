@@ -264,15 +264,15 @@ export const EXPLORE_MENU_COLUMNS = {
       icon: Users,
     },
     {
-      name: "White-Label Agency Partnership",
+      name: "Hire Us for Client Projects",
       href: "/agency-partnership",
       description: "Hire our in-house engineers to build your agency's client projects under NDA.",
       icon: Handshake,
     },
     {
-      name: "Free Technical & Speed Audit",
+      name: "Free Website Review",
       href: "/#free-audit",
-      description: "Actionable 24-hour Core Web Vitals & SEO architecture review.",
+      description: "Find opportunities to improve speed, search visibility and enquiries.",
       icon: ShieldCheck,
     },
   ],
@@ -307,12 +307,12 @@ export const EXPLORE_MENU_COLUMNS = {
       cta: "Explore Case Studies",
     },
     {
-      title: "24-Hour Free Technical SEO Audit",
+      title: "Free Website Growth Review",
       subtitle: "Identify Core Web Vitals, crawl & conversion leaks cleanly",
       image: "/images/home/free-website-audit-workspace.webp",
       imageAlt: "Specialist analyzing Core Web Vitals speed metrics on laptop",
       href: "/#free-audit",
-      cta: "Request Free Audit",
+      cta: "Request Free Review",
     },
     {
       title: "Hire Us Behind Your Agency Brand",

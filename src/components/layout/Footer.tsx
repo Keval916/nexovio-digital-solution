@@ -295,7 +295,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/agency-partnership" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
-                    Agency Partnership
+                    For Agencies
                   </Link>
                 </li>
                 <li>
@@ -310,7 +310,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/#free-audit" className="text-slate-300 keep-slate hover:text-cyan-400 transition-colors block footer-link">
-                    Free Website Audit
+                    Free Website Review
                   </Link>
                 </li>
                 <li>

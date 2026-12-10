@@ -145,7 +145,8 @@ export function ContactForm() {
           Send Us a <span className="bg-gradient-brand bg-clip-text text-transparent">Message</span>
         </h2>
         <p className="mt-2 text-sm text-muted">
-          Fill out the form and our team will get back to you shortly.
+          Tell us what you want to build or improve. Working on a client project?{" "}
+          <a className="font-semibold underline" href="/agency-partnership#partner-form">Request a white-label estimate</a>.
         </p>
       </div>
 
