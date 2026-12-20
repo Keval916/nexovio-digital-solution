@@ -335,6 +335,8 @@ export default function AgencyPartnershipClient() {
     projectDetails: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [intent, setIntent] = useState('');
+  const acceptingBrief = Boolean(intent) && intent !== 'vendor';
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
   const [honeypot, setHoneypot] = useState('');
@@ -352,6 +354,7 @@ export default function AgencyPartnershipClient() {
 
   const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!acceptingBrief || isSubmitting) return;
     setFormError('');
     setIsSubmitting(true);
 
@@ -381,10 +384,10 @@ export default function AgencyPartnershipClient() {
           agencyType: formData.agencyType,
           primaryNeed: formData.primaryNeed,
           engagement: formData.engagement,
-          inquiryIntent: 'Agency Client Project Brief',
+          inquiryIntent: intent,
           service: 'agency-partnership',
           budget: formData.engagement,
-          message: formData.projectDetails.trim(),
+          message: [intent, formData.projectDetails.trim()].join("\n\n"),
           sourcePage: 'agency-partnership',
           website_url: honeypot,
           form_started_at: formStartedAt,
@@ -409,7 +412,7 @@ export default function AgencyPartnershipClient() {
   return (
     <div className="bg-background text-foreground min-h-screen">
       {/* Full-width Breadcrumb Stripe Touching Header */}
-      <Breadcrumbs items={[{ name: 'Agency Partnership', url: '/agency-partnership' }]} renderSchema={false} />
+      <Breadcrumbs items={[{ name: 'For Agencies', url: '/agency-partnership' }]} renderSchema={false} />
 
       <section
         id="overview"
@@ -427,44 +430,28 @@ export default function AgencyPartnershipClient() {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border border-brand-cyan/25 bg-brand-cyan/10 text-brand-cyan shadow-sm">
                 <Briefcase className="w-3.5 h-3.5 text-brand-cyan" aria-hidden="true" />
-                <span>White-Label Delivery for Client-Facing Agencies</span>
+                <span>White-label web development for agencies</span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-[#fff] leading-[1.12]">
-                White-Label Web Development Partner for{' '}
+                Outsource Your Client Projects{' '}
                 <span className="bg-gradient-brand bg-clip-text text-transparent">
-                  Agencies Scaling Client Delivery
+                  to Our Development Team
                 </span>
               </h1>
 
               <p className="text-lg sm:text-xl font-bold tracking-tight text-brand-cyan">
-                Your Agency Brings the Client Projects. Our Team Delivers Every Build.
+                You manage the client. We build under your brand.
               </p>
 
-              <div className="space-y-4 text-base text-muted leading-relaxed max-w-2xl">
-                <p>
-                  Nexovio partners with digital marketing agencies, branding studios, SEO teams, and
-                  business consultancies that win client projects and need a dedicated in-house engineering
-                  and design team to execute them.
-                </p>
-                <p>
-                  When your client needs a custom website, e-commerce store, SaaS platform, UI/UX design,
-                  mobile app, or AI solution, your agency sends the project to Nexovio—and we handle all
-                  development, design, and technical delivery behind your brand.
-                </p>
-              </div>
-
-              <div className="p-4 sm:p-5 rounded-2xl border border-brand-cyan/30 bg-surface-elevated/70 backdrop-blur-md text-sm text-foreground shadow-sm">
-                <p className="leading-relaxed">
-                  <strong className="text-slate-900 dark:text-[#fff] font-semibold">
-                    Keep the client relationship, strategy, and account margins in your hands.
-                  </strong>{' '}
-                  <span className="text-muted">
-                    Nexovio serves strictly as your confidential fulfillment team—building your
-                    agency&apos;s client projects under NDA while your brand remains front and center.
-                  </span>
-                </p>
-              </div>
+              <p className="text-base text-muted leading-relaxed max-w-2xl">
+                Send us a brief or Figma file. We estimate, design, build and test your client’s
+                website, store, web app or AI integration. You set your prices, invoice your client
+                and decide how we communicate. Choose a fixed quote or hourly support.
+              </p>
+              <p className="text-sm text-muted">
+                This page is for agencies hiring Nexovio. We are not accepting vendor pitches or distributing projects.
+              </p>
 
               {/* Action Buttons */}
               <div className="pt-2 flex flex-col sm:flex-row gap-3 sm:items-center w-full">
@@ -477,7 +464,7 @@ export default function AgencyPartnershipClient() {
                   icon={<ArrowRight className="w-4 h-4" />}
                   className="w-full sm:w-auto shadow-glow font-bold"
                 >
-                  Send a Client Project
+                  Get a Project Estimate
                 </Button>
                 <Button
                   href="#services"
@@ -1472,7 +1459,7 @@ export default function AgencyPartnershipClient() {
                 </div>
 
                 <div className="rounded-2xl border border-border-subtle bg-surface-elevated p-4 text-sm">
-                  <div className="font-bold text-slate-900 dark:text-[#fff]">Agency Partner Desk</div>
+                  <div className="font-bold text-slate-900 dark:text-[#fff]">Agency Project Enquiries</div>
                   <a
                     href="mailto:info@nexoviodigitalsolutions.com"
                     className="mt-1 block font-semibold text-brand-bright hover:underline text-xs sm:text-sm"
@@ -1497,7 +1484,7 @@ export default function AgencyPartnershipClient() {
                       </p>
                       <button
                         type="button"
-                        onClick={() => setFormSubmitted(false)}
+                        onClick={() => { setIntent(''); setFormData(prev => ({ ...prev, projectDetails: '' })); setFormSubmitted(false); }}
                         className="mt-6 px-5 py-2.5 rounded-xl border border-border-subtle text-xs font-bold text-slate-900 dark:text-[#fff] hover:bg-surface-subtle transition-colors"
                       >
                         Submit another enquiry
@@ -1510,170 +1497,190 @@ export default function AgencyPartnershipClient() {
                           Send Your Client Project Brief
                         </h3>
                         <p className="mt-1 text-sm text-muted">
-                          Share details of the client build you would like our team to design, develop, and deliver behind your agency brand.
+                          A short outline is enough. You can leave out client names and request an NDA before sending confidential files.
                         </p>
                       </div>
 
-                      {formError && (
-                        <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 text-xs text-red-700 dark:text-red-200">
-                          <AlertCircle className="w-4 h-4 text-red-500 dark:text-red-400 shrink-0 mt-0.5" />
-                          <span>{formError}</span>
-                        </div>
-                      )}
-
-                      {/* Invisible honeypot trap for automated spam bots */}
-                      <div style={{ display: 'none', position: 'absolute', left: '-9999px', opacity: 0 }} aria-hidden="true">
-                        <label htmlFor="agency_website_url">Leave this field blank</label>
-                        <input
-                          type="text"
-                          id="agency_website_url"
-                          name="website_url"
-                          value={honeypot}
-                          onChange={(e) => setHoneypot(e.target.value)}
-                          tabIndex={-1}
-                          autoComplete="off"
-                        />
-                      </div>
-
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <label className="block">
-                          <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                            Your Name *
-                          </span>
-                          <input
-                            required
-                            type="text"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleInputChange}
-                            placeholder="Your full name"
-                            className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
-                          />
-                        </label>
-                        <label className="block">
-                          <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                            Work Email *
-                          </span>
-                          <input
-                            required
-                            type="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleInputChange}
-                            placeholder="you@agency.com"
-                            className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
-                          />
-                        </label>
-                      </div>
-
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <label className="block">
-                          <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                            Agency Name & Website
-                          </span>
-                          <input
-                            type="text"
-                            name="agency"
-                            value={formData.agency}
-                            onChange={handleInputChange}
-                            placeholder="Your Agency (agency.com)"
-                            className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
-                          />
-                        </label>
-                        <label className="block">
-                          <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                            Engagement Model
-                          </span>
-                          <select
-                            name="engagement"
-                            value={formData.engagement}
-                            onChange={handleInputChange}
-                            className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
-                          >
-                            <option>Project-Based Client Build</option>
-                            <option>Dedicated White-Label Support</option>
-                            <option>Ongoing Retainer Support</option>
-                            <option>Agency Overflow Capacity</option>
-                          </select>
-                        </label>
-                      </div>
-
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <label className="block">
-                          <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                            Agency Type
-                          </span>
-                          <select
-                            name="agencyType"
-                            value={formData.agencyType}
-                            onChange={handleInputChange}
-                            className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
-                          >
-                            <option>Digital Marketing Agency</option>
-                            <option>Web Design Agency</option>
-                            <option>Branding & Creative Agency</option>
-                            <option>SEO Agency</option>
-                            <option>Creative Studio</option>
-                            <option>Software / IT Consultancy</option>
-                            <option>Consultant / Independent Professional</option>
-                          </select>
-                        </label>
-                        <label className="block">
-                          <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                            Primary Need
-                          </span>
-                          <select
-                            name="primaryNeed"
-                            value={formData.primaryNeed}
-                            onChange={handleInputChange}
-                            className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
-                          >
-                            {servicesData.map((service) => (
-                              <option key={service.id}>{service.title}</option>
-                            ))}
-                            <option>Hourly Overflow Support</option>
-                          </select>
-                        </label>
-                      </div>
-
                       <label className="block">
-                        <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
-                          Client Project Scope &amp; Deliverables *
-                        </span>
-                        <textarea
-                          required
-                          name="projectDetails"
-                          rows={5}
-                          value={formData.projectDetails}
-                          onChange={handleInputChange}
-                          placeholder="Tell us about the client website, UI/UX, software app, mobile app, or AI project you need Nexovio to build—deliverables, preferred stack, Figma status, and target deadline."
-                          className="w-full resize-y rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
-                        />
+                        <span className="block mb-2 text-sm font-semibold">What does your agency need? *</span>
+                        <select required disabled={isSubmitting} value={intent}
+                          onChange={(event) => { setIntent(event.target.value); setFormError(''); }}
+                          className="w-full rounded-xl border border-border-subtle bg-surface px-3 py-3 text-sm text-foreground focus:ring-2 focus:ring-brand-cyan">
+                          <option value="">Choose an option</option>
+                          <option>Hire Nexovio for a client project</option>
+                          <option>Get an estimate for a proposal</option>
+                          <option>Get ongoing development support</option>
+                          <option>Hire a dedicated developer</option>
+                          <option value="vendor">Offer my services to Nexovio</option>
+                        </select>
                       </label>
-
-                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-border-subtle pt-4">
-                        <div className="flex items-start gap-2 text-xs text-muted">
-                          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
-                          <span>NDA coverage available prior to sharing confidential client briefs or repositories.</span>
-                        </div>
-                        <button
-                          type="submit"
-                          disabled={isSubmitting}
-                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-brand px-7 py-3 text-sm font-extrabold text-[#fff] shadow-glow transition hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-                        >
-                          {isSubmitting ? (
-                            <>
-                              <Loader2 className="h-4 w-4 animate-spin" />
-                              <span className='text-[#fff]'>Sending...</span>
-                            </>
-                          ) : (
-                            <>
-                              <span className='text-[#fff]'>Send Client Project Brief</span>
-                              <Send className="h-4 w-4" aria-hidden="true" />
-                            </>
-                          )}
-                        </button>
+                      <div role="status">
+                        {intent === 'vendor' && (
+                          <p>Thanks for your interest. We are not accepting supplier proposals or assigning projects to outside teams. This form is for agencies hiring Nexovio.</p>
+                        )}
                       </div>
+                      <fieldset hidden={!acceptingBrief} disabled={!acceptingBrief || isSubmitting} className="min-w-0 space-y-5">
+                        {formError && (
+                          <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 text-xs text-red-700 dark:text-red-200">
+                            <AlertCircle className="w-4 h-4 text-red-500 dark:text-red-400 shrink-0 mt-0.5" />
+                            <span>{formError}</span>
+                          </div>
+                        )}
+
+                        {/* Invisible honeypot trap for automated spam bots */}
+                        <div style={{ display: 'none', position: 'absolute', left: '-9999px', opacity: 0 }} aria-hidden="true">
+                          <label htmlFor="agency_website_url">Leave this field blank</label>
+                          <input
+                            type="text"
+                            id="agency_website_url"
+                            name="website_url"
+                            value={honeypot}
+                            onChange={(e) => setHoneypot(e.target.value)}
+                            tabIndex={-1}
+                            autoComplete="off"
+                          />
+                        </div>
+
+                        <div className="grid gap-4 sm:grid-cols-2">
+                          <label className="block">
+                            <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
+                              Your Name *
+                            </span>
+                            <input
+                              required
+                              type="text"
+                              name="name"
+                              value={formData.name}
+                              onChange={handleInputChange}
+                              placeholder="Your full name"
+                              className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
+                            />
+                          </label>
+                          <label className="block">
+                            <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
+                              Work Email *
+                            </span>
+                            <input
+                              required
+                              type="email"
+                              name="email"
+                              value={formData.email}
+                              onChange={handleInputChange}
+                              placeholder="you@agency.com"
+                              className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
+                            />
+                          </label>
+                        </div>
+
+                        <div className="grid gap-4 sm:grid-cols-2">
+                          <label className="block">
+                            <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
+                              Agency Name & Website
+                            </span>
+                            <input
+                              type="text"
+                              name="agency"
+                              value={formData.agency}
+                              onChange={handleInputChange}
+                              placeholder="Your Agency (agency.com)"
+                              className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
+                            />
+                          </label>
+                          <label className="block">
+                            <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
+                              Engagement Model
+                            </span>
+                            <select
+                              name="engagement"
+                              value={formData.engagement}
+                              onChange={handleInputChange}
+                              className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
+                            >
+                              <option>Project-Based Client Build</option>
+                              <option>Dedicated White-Label Support</option>
+                              <option>Ongoing Retainer Support</option>
+                              <option>Agency Overflow Capacity</option>
+                            </select>
+                          </label>
+                        </div>
+
+                        <div className="grid gap-4 sm:grid-cols-2">
+                          <label className="block">
+                            <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
+                              Agency Type
+                            </span>
+                            <select
+                              name="agencyType"
+                              value={formData.agencyType}
+                              onChange={handleInputChange}
+                              className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
+                            >
+                              <option>Digital Marketing Agency</option>
+                              <option>Web Design Agency</option>
+                              <option>Branding & Creative Agency</option>
+                              <option>SEO Agency</option>
+                              <option>Creative Studio</option>
+                              <option>Software / IT Consultancy</option>
+                              <option>Consultant / Independent Professional</option>
+                            </select>
+                          </label>
+                          <label className="block">
+                            <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
+                              Primary Need
+                            </span>
+                            <select
+                              name="primaryNeed"
+                              value={formData.primaryNeed}
+                              onChange={handleInputChange}
+                              className="w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
+                            >
+                              {servicesData.map((service) => (
+                                <option key={service.id}>{service.title}</option>
+                              ))}
+                              <option>Hourly Overflow Support</option>
+                            </select>
+                          </label>
+                        </div>
+
+                        <label className="block">
+                          <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted">
+                            Client Project Scope &amp; Deliverables *
+                          </span>
+                          <textarea
+                            required
+                            name="projectDetails"
+                            rows={5}
+                            value={formData.projectDetails}
+                            onChange={handleInputChange}
+                            placeholder="What should we build? Include your preferred deadline, budget range and any public design links if available."
+                            className="w-full resize-y rounded-xl border border-border-subtle bg-surface px-3.5 py-3 text-sm text-foreground outline-none transition focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
+                          />
+                        </label>
+
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-border-subtle pt-4">
+                          <div className="flex items-start gap-2 text-xs text-muted">
+                            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
+                            <span>NDA coverage available prior to sharing confidential client briefs or repositories.</span>
+                          </div>
+                          <button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-brand px-7 py-3 text-sm font-extrabold text-[#fff] shadow-glow transition hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                          >
+                            {isSubmitting ? (
+                              <>
+                                <Loader2 className="h-4 w-4 animate-spin" />
+                                <span className='text-[#fff]'>Sending...</span>
+                              </>
+                            ) : (
+                              <>
+                                <span className='text-[#fff]'>Request an Estimate</span>
+                                <Send className="h-4 w-4" aria-hidden="true" />
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </fieldset>
                     </form>
                   )}
                 </div>

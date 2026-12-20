@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FreeAuditSection } from "@/src/components/sections/FreeAuditSection";
 import {
@@ -13,7 +14,6 @@ import {
   ServiceBentoMatrix,
 } from "@/src/components/home/HomeScrollShowcase";
 import {
-  DataEntryEditorialBand,
   StickyMethodologyShowcase,
   CaseStudiesVisualStage,
   HumanVoicesAndPartnershipSection,
@@ -168,6 +168,25 @@ export default function Homepage({
       {/* 01. Editorial Split Hero + AEO Spec Strip + Capabilities Marquee */}
       <HeroEditorialSection />
 
+      <section aria-labelledby="project-goal" className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+        <h2 id="project-goal" className="text-2xl font-bold tracking-tight sm:text-3xl">What would you like to improve?</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ["/services/web-development", "Build a website or web app", "Plan a new site, customer portal or digital product."],
+            ["#free-audit", "Get more website enquiries", "Request a free review of what might be stopping visitors from contacting you."],
+            ["/services/ecommerce-development", "Sell products online", "Make it easier to find products and complete checkout."],
+            ["/services/ai-chatbot-development", "Answer customer questions", "Explore chat assistants that can pass complex enquiries to your team."],
+            ["/services/ai-automation-solutions", "Automate lead follow-up", "Connect forms, customer records and follow-up tasks."],
+            ["/agency-partnership", "Outsource a client project", "Hire Nexovio to design and develop under your agency brand."],
+          ].map(([href, title, detail]) => (
+            <Link key={href} href={href} className="rounded-2xl border border-border-subtle p-5 hover:border-brand-cyan focus-visible:ring-2 focus-visible:ring-brand-cyan">
+              <h3 className="font-bold">{title} <span aria-hidden="true">→</span></h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{detail}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* 02. On-Scroll Sticky Realistic Human Photo Frame + 6 Slide-Change Disciplines */}
       <StickyScrollSlideShowcase />
 
@@ -177,8 +196,6 @@ export default function Homepage({
       {/* 04. Interactive 14-Service Studio Directory Matrix (8 Core + 6 AI) */}
       <ServiceBentoMatrix />
 
-      {/* 05. Dedicated Human Photo Mosaic: Data Entry & Back-Office Ops (No Pricing on Home) */}
-      <DataEntryEditorialBand />
 
       {/* 06. Opposite-Column On-Scroll Sticky Process Timeline (4 Stages) */}
       <StickyMethodologyShowcase />

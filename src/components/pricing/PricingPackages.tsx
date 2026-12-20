@@ -222,7 +222,7 @@ export function PricingPackages({
                 Speed Overhauls, Custom AI Agents, or Agency White-Label?
               </h4>
               <p className="text-xs text-slate-600 dark:text-slate-300 max-w-2xl">
-                We provide fixed-outcome engagements including <strong>Guaranteed 95+ Core Web Vitals Overhauls</strong>, <strong>Customer Support AI Agents</strong>, and <strong>Dedicated Agency White-Label Retainers</strong> under strict NDA.
+                We provide fixed-outcome engagements including <strong>Website Speed and Core Web Vitals Improvements</strong>, <strong>Customer Support AI Agents</strong>, and <strong>Dedicated Agency White-Label Retainers</strong> under strict NDA.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0 flex-wrap">
@@ -230,7 +230,7 @@ export function PricingPackages({
                 href="/agency-partnership"
                 className="px-4 py-2 rounded-xl border border-brand-cyan/40 bg-white/80 dark:bg-slate-900/80 text-xs font-bold text-brand-cyan hover:bg-brand-cyan/10 transition-colors"
               >
-                Agency Partnerships
+                Hire Us for Client Projects
               </Link>
               <Link
                 href="/contact?plan=specialized"

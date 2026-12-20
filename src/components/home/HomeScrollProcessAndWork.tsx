@@ -1012,7 +1012,7 @@ export function HumanVoicesAndPartnershipSection({
                 icon={<Calendar className="w-4 h-4" />}
                 className="cursor-pointer"
               >
-                Book 20-Min Scope Call
+                Book a 30-Minute Call
               </Button>
               <Button
                 href="/pricing"

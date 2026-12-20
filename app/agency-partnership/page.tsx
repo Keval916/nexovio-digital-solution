@@ -3,9 +3,9 @@ import AgencyPartnership from '@/src/views/AgencyPartnership';
 import { SITE_URL, generatePageMetadata, BRAND_LOGO_SQUARE } from '@/src/lib/seo';
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'White-Label Web Development Partner | Scale Delivery | Nexovio',
+  title: 'White-Label Web Development for Agencies | Nexovio',
   description:
-    'Hire Nexovio as your white-label web development partner to build your agency\'s active client projects—custom Next.js web apps, mobile apps, UI/UX, and AI under NDA.',
+    'Outsource client websites, WordPress builds, UI/UX and AI integrations to Nexovio under your agency brand. Request a fixed quote or hourly support.',
   keywords: [
     'white-label web development partner',
     'white-label software development',
@@ -62,7 +62,7 @@ const schema = {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Agency Partnership',
+          name: 'For Agencies',
           item: `${SITE_URL}/agency-partnership`,
         },
       ],

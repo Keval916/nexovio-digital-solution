@@ -8,9 +8,9 @@ import type { BlogArticle } from "@/src/data/blog";
 export const revalidate = 60;
 
 export const metadata = generatePageMetadata({
-  title: "Custom Web Development Company | Web, App & AI | Nexovio",
+  title: "Web Development & AI Automation Services | Nexovio",
   description:
-    "Nexovio is a custom web development company building scalable websites, SaaS web apps, AI automation workflows, UI/UX design systems, and SEO growth platforms.",
+    "Hire Nexovio for website design, e-commerce, web apps and AI follow-up automation. We also build client projects under your agency brand.",
   keywords: [
     "custom web development company",
     "custom web application development",
@@ -34,8 +34,8 @@ export default async function Page() {
   }
 
   const speakableSchema = getWebPageSpeakableSchema(
-    "Custom Web Development Company for Web Apps & AI Automation",
-    "Nexovio Digital Solutions builds custom websites, SaaS web applications, e-commerce stores, UI/UX systems, mobile apps, technical SEO, data operations, and production AI/RAG software.",
+    "Websites and AI Automation That Help You Turn Enquiries Into Customers",
+    "We design websites and online stores that make it easier to enquire, book or buy. We also connect chat, forms and your CRM so your team can respond and follow up faster.",
     "/"
   );
 

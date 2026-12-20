@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, IBM_Plex_Mono, Playfair_Display } from "next/font/google";
+// Bundle fonts with the site so preview builds do not fetch Google Fonts.
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
+import "@fontsource-variable/playfair-display";
 import Script from "next/script";
 import "@/src/index.css";
 import SiteChrome from "@/src/components/common/SiteChrome";
@@ -7,33 +12,6 @@ import { GoogleTagManager } from "@/src/components/analytics/GoogleTagManager";
 import { GoogleAnalytics } from "@/src/components/analytics/GoogleAnalytics";
 import { getOrganizationSchema, getWebSiteSchema } from "@/src/lib/schema";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL, DEFAULT_OG_IMAGE } from "@/src/lib/seo";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-ibm-plex-mono",
-  weight: ["500", "600"],
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  weight: ["500", "600", "700", "800", "900"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -104,7 +82,7 @@ export default function RootLayout({
   const webSiteSchema = getWebSiteSchema();
 
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
@@ -147,7 +125,7 @@ export default function RootLayout({
         <meta name="rating" content="General" />
         <meta name="revisit-after" content="2 days" />
       </head>
-      <body className={`${inter.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable} ${playfair.variable} min-h-screen bg-background text-foreground selection:bg-brand-bright selection:text-white flex flex-col font-sans transition-colors duration-300`}>
+      <body className="min-h-screen bg-background text-foreground selection:bg-brand-bright selection:text-white flex flex-col font-sans transition-colors duration-300">
         <GoogleAnalytics />
         <GoogleTagManager />
         <SiteChrome>{children}</SiteChrome>

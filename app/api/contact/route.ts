@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+function escapeHtml(value: unknown): string {
+  return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
 function formatBudgetLabel(budgetVal?: string): string {
   if (!budgetVal || budgetVal === "unspecified" || budgetVal === "Unspecified") return "Not Specified";
   if (budgetVal === "tier-1") return "$3,000 – $7,500";
@@ -121,10 +126,8 @@ export async function POST(request: Request) {
     }
 
     // 0. Anti-Spam: Invisible Honeypot Trap
-    // For review requests, website is legitimate so we only check bot_trap, honeypot, hp_check
-    const botDetected = isReviewRequest
-      ? Boolean(bot_trap || honeypot || hp_check)
-      : Boolean(website_url || honeypot || hp_check || bot_trap);
+    // Review URLs use targetWebsite, website or siteUrl. website_url is a trap.
+    const botDetected = Boolean(website_url || honeypot || hp_check || bot_trap);
 
     if (botDetected) {
       console.warn(`[Anti-Spam] Bot detected via honeypot trap from IP: ${clientIp}`);
@@ -247,16 +250,19 @@ export async function POST(request: Request) {
     const teamSubject = isReviewRequest
       ? `🔍 New Website Growth Review Request: ${clientWebsite}`
       : isAgencyPartnership
-      ? `New Agency Partnership Inquiry: ${displayAgency} (${resolvedName})`
+      ? `New White-Label Project Request: ${displayAgency} (${resolvedName})`
       : `New Project Inquiry: ${resolvedName} (${formattedService})`;
 
     const textContent = isReviewRequest
       ? `
 New Website Growth Review Request - Nexovio Digital Solutions
 
+Contact: ${resolvedName}
+Company: ${company || "Not specified"}
 Target Website URL: ${clientWebsite}
 Work Email: ${email}
 Primary Goal: ${primaryGoal || "Not Specified"}
+Details: ${resolvedMessage}
 Source Page: ${sourcePage || "Website Modal"}
 Inquiry Date: ${new Date().toISOString()}
 
@@ -265,7 +271,7 @@ Sent via Nexovio Digital Solutions Growth Review Engine
       `.trim()
       : isAgencyPartnership
       ? `
-New Agency Partnership Inquiry - Nexovio Digital Solutions
+New White-Label Project Request - Nexovio Digital Solutions
 
 Partner Contact: ${resolvedName}
 Work Email: ${email}
@@ -343,39 +349,39 @@ Sent via Nexovio Digital Solutions Lead Server
               <table class="info-table">
                 <tr>
                   <td class="label">Partner Contact</td>
-                  <td class="value">${name}</td>
+                  <td class="value">${escapeHtml(name)}</td>
                 </tr>
                 <tr>
                   <td class="label">Work Email</td>
-                  <td class="value"><a href="mailto:${email}">${email}</a></td>
+                  <td class="value"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td>
                 </tr>
                 <tr>
                   <td class="label">Agency / Website</td>
-                  <td class="value">${displayAgency}</td>
+                  <td class="value">${escapeHtml(displayAgency)}</td>
                 </tr>
                 <tr>
                   <td class="label">Agency Type</td>
-                  <td class="value">${displayAgencyType}</td>
+                  <td class="value">${escapeHtml(displayAgencyType)}</td>
                 </tr>
                 <tr>
                   <td class="label">Primary Technical Need</td>
-                  <td class="value service-text">${displayPrimaryNeed}</td>
+                  <td class="value service-text">${escapeHtml(displayPrimaryNeed)}</td>
                 </tr>
                 <tr>
                   <td class="label">Engagement Model</td>
                   <td class="value">
-                    <span class="model-badge">${displayEngagement}</span>
+                    <span class="model-badge">${escapeHtml(displayEngagement)}</span>
                   </td>
                 </tr>
                 <tr>
                   <td class="label">Phone / WhatsApp</td>
-                  <td class="value">${phone || "Not Provided"}</td>
+                  <td class="value">${escapeHtml(phone || "Not Provided")}</td>
                 </tr>
               </table>
 
               <div class="message-box">
                 <div class="message-title">Project Scope &amp; Client Delivery Details</div>
-                <div class="message-body">${message}</div>
+                <div class="message-body">${escapeHtml(message)}</div>
               </div>
 
               <div class="nda-note">
@@ -383,13 +389,13 @@ Sent via Nexovio Digital Solutions Lead Server
               </div>
 
               <div class="btn-wrapper">
-                <a href="mailto:${email}?subject=Re:%20Nexovio%20Agency%20Partnership%20-%20${encodeURIComponent(displayAgency)}" class="reply-btn">
-                  Reply to ${name} (${displayAgency})
+                <a href="mailto:${escapeHtml(email)}?subject=Re:%20Nexovio%20Agency%20Partnership%20-%20${escapeHtml(encodeURIComponent(displayAgency))}" class="reply-btn">
+                  Reply to ${escapeHtml(name)} (${escapeHtml(displayAgency)})
                 </a>
               </div>
             </div>
             <div class="footer">
-              Sent via Nexovio Digital Solutions Agency Partner Server • ${new Date().toLocaleDateString("en-US")}
+              Sent via Nexovio Digital Solutions Agency Partner Server • ${escapeHtml(new Date().toLocaleDateString("en-US"))}
             </div>
           </div>
         </body>
@@ -435,45 +441,45 @@ Sent via Nexovio Digital Solutions Lead Server
               <table class="info-table">
                 <tr>
                   <td class="label">Client Name</td>
-                  <td class="value">${name}</td>
+                  <td class="value">${escapeHtml(name)}</td>
                 </tr>
                 <tr>
                   <td class="label">Email Address</td>
-                  <td class="value"><a href="mailto:${email}">${email}</a></td>
+                  <td class="value"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td>
                 </tr>
                 <tr>
                   <td class="label">Company</td>
-                  <td class="value">${company || "Not Specified"}</td>
+                  <td class="value">${escapeHtml(company || "Not Specified")}</td>
                 </tr>
                 <tr>
                   <td class="label">Phone / WhatsApp</td>
-                  <td class="value">${phone || "Not Provided"}</td>
+                  <td class="value">${escapeHtml(phone || "Not Provided")}</td>
                 </tr>
                 <tr>
                   <td class="label">Service Required</td>
-                  <td class="value service-text">${formattedService}</td>
+                  <td class="value service-text">${escapeHtml(formattedService)}</td>
                 </tr>
                 <tr>
                   <td class="label">Budget Range</td>
                   <td class="value">
-                    <span class="budget-badge">${formattedBudget}</span>
+                    <span class="budget-badge">${escapeHtml(formattedBudget)}</span>
                   </td>
                 </tr>
               </table>
 
               <div class="message-box">
                 <div class="message-title">Project Scope &amp; Details</div>
-                <div class="message-body">${message}</div>
+                <div class="message-body">${escapeHtml(message)}</div>
               </div>
 
               <div class="btn-wrapper">
-                <a href="mailto:${email}?subject=Re:%20Nexovio%20Project%20Consultation%20-%20${encodeURIComponent(name)}" class="reply-btn">
-                  Reply to ${name}
+                <a href="mailto:${escapeHtml(email)}?subject=Re:%20Nexovio%20Project%20Consultation%20-%20${escapeHtml(encodeURIComponent(name))}" class="reply-btn">
+                  Reply to ${escapeHtml(name)}
                 </a>
               </div>
             </div>
             <div class="footer">
-              Sent via Nexovio Digital Solutions Lead Server • ${new Date().toLocaleDateString("en-US")}
+              Sent via Nexovio Digital Solutions Lead Server • ${escapeHtml(new Date().toLocaleDateString("en-US"))}
             </div>
           </div>
         </body>
@@ -484,7 +490,7 @@ Sent via Nexovio Digital Solutions Lead Server
     const customerSubject = isReviewRequest
       ? `We Received Your Website Growth Review Request – Nexovio Digital Solutions`
       : isAgencyPartnership
-      ? `Thank You for Your Agency Partnership Inquiry – Nexovio Digital Solutions`
+      ? `We Received Your Client Project Brief – Nexovio Digital Solutions`
       : `Thank You for Contacting Nexovio – We Received Your Inquiry!`;
 
     const customerTextContent = isReviewRequest
@@ -566,7 +572,7 @@ https://www.nexoviodigitalsolutions.com
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>Thank You for Your Agency Partnership Inquiry</title>
+          <title>We Received Your Client Project Brief</title>
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #03050a; margin: 0; padding: 30px 15px; color: #e2e8f0; }
             .container { max-width: 600px; margin: 0 auto; background: #070e1c; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0, 198, 255, 0.25); box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
@@ -604,9 +610,9 @@ https://www.nexoviodigitalsolutions.com
             </div>
             <div class="body-content">
               <span class="hero-badge">🤝 Partnership Inquiry Received</span>
-              <div class="greeting">Hi ${name},</div>
+              <div class="greeting">Hi ${escapeHtml(name)},</div>
               <div class="intro-text">
-                Thank you for reaching out to <strong>Nexovio Digital Solutions</strong> regarding a white-label technical partnership for <strong>${displayAgency}</strong>.
+                Thank you for reaching out to <strong>Nexovio Digital Solutions</strong> regarding a white-label technical partnership for <strong>${escapeHtml(displayAgency)}</strong>.
               </div>
               
               <div class="highlight-box">
@@ -620,19 +626,19 @@ https://www.nexoviodigitalsolutions.com
                 <table class="summary-table">
                   <tr>
                     <td class="label">Agency / Website</td>
-                    <td class="value">${displayAgency}</td>
+                    <td class="value">${escapeHtml(displayAgency)}</td>
                   </tr>
                   <tr>
                     <td class="label">Agency Type</td>
-                    <td class="value">${displayAgencyType}</td>
+                    <td class="value">${escapeHtml(displayAgencyType)}</td>
                   </tr>
                   <tr>
                     <td class="label">Primary Technical Need</td>
-                    <td class="value" style="color: #00c6ff;">${displayPrimaryNeed}</td>
+                    <td class="value" style="color: #00c6ff;">${escapeHtml(displayPrimaryNeed)}</td>
                   </tr>
                   <tr>
                     <td class="label">Engagement Model</td>
-                    <td class="value">${displayEngagement}</td>
+                    <td class="value">${escapeHtml(displayEngagement)}</td>
                   </tr>
                   <tr>
                     <td class="label">Confidentiality</td>
@@ -640,7 +646,7 @@ https://www.nexoviodigitalsolutions.com
                   </tr>
                 </table>
                 <div style="margin-top: 12px; font-size: 11px; color: #64748b; font-weight: 700; text-transform: uppercase;">Your Project Scope &amp; Details:</div>
-                <div class="msg-preview">${message}</div>
+                <div class="msg-preview">${escapeHtml(message)}</div>
               </div>
 
               <div class="steps-card">
@@ -659,7 +665,7 @@ https://www.nexoviodigitalsolutions.com
             <div class="footer">
               Nexovio Digital Solutions • White-Label Delivery Partner for Global Agencies<br>
               Email: <a href="mailto:partners@nexoviodigitalsolutions.com">partners@nexoviodigitalsolutions.com</a> • Web: <a href="https://www.nexoviodigitalsolutions.com">www.nexoviodigitalsolutions.com</a><br>
-              © ${new Date().getFullYear()} Nexovio Digital Solutions. All rights reserved.
+              © ${escapeHtml(new Date().getFullYear())} Nexovio Digital Solutions. All rights reserved.
             </div>
           </div>
         </body>
@@ -705,9 +711,9 @@ https://www.nexoviodigitalsolutions.com
             </div>
             <div class="body-content">
               <span class="hero-badge">✓ Inquiry Received</span>
-              <div class="greeting">Hi ${name},</div>
+              <div class="greeting">Hi ${escapeHtml(name)},</div>
               <div class="intro-text">
-                Thank you for contacting <strong>Nexovio Digital Solutions</strong>. We have received your project inquiry regarding <strong>${formattedService}</strong>.
+                Thank you for contacting <strong>Nexovio Digital Solutions</strong>. We have received your project inquiry regarding <strong>${escapeHtml(formattedService)}</strong>.
               </div>
               
               <div class="highlight-box">
@@ -721,19 +727,19 @@ https://www.nexoviodigitalsolutions.com
                 <table class="summary-table">
                   <tr>
                     <td class="label">Service Required</td>
-                    <td class="value" style="color: #00c6ff;">${formattedService}</td>
+                    <td class="value" style="color: #00c6ff;">${escapeHtml(formattedService)}</td>
                   </tr>
                   <tr>
                     <td class="label">Company</td>
-                    <td class="value">${company || "Not Specified"}</td>
+                    <td class="value">${escapeHtml(company || "Not Specified")}</td>
                   </tr>
                   <tr>
                     <td class="label">Estimated Budget</td>
-                    <td class="value">${formattedBudget}</td>
+                    <td class="value">${escapeHtml(formattedBudget)}</td>
                   </tr>
                 </table>
                 <div style="margin-top: 12px; font-size: 11px; color: #64748b; font-weight: 700; text-transform: uppercase;">Your Message:</div>
-                <div class="msg-preview">${message}</div>
+                <div class="msg-preview">${escapeHtml(message)}</div>
               </div>
 
               <div class="cta-wrapper">
@@ -745,50 +751,33 @@ https://www.nexoviodigitalsolutions.com
             <div class="footer">
               Nexovio Digital Solutions • IT Software Development &amp; Digital Agency<br>
               Email: <a href="mailto:info@nexoviodigitalsolutions.com">info@nexoviodigitalsolutions.com</a> • Web: <a href="https://www.nexoviodigitalsolutions.com">www.nexoviodigitalsolutions.com</a><br>
-              © ${new Date().getFullYear()} Nexovio Digital Solutions. All rights reserved.
+              © ${escapeHtml(new Date().getFullYear())} Nexovio Digital Solutions. All rights reserved.
             </div>
           </div>
         </body>
       </html>
     `;
 
-    // Always log the lead to the server console first so inquiries are never lost
-    console.log("=== NEW INQUIRY LOGGED ===");
-    console.log("Type:", isAgencyPartnership ? "AGENCY PARTNERSHIP" : "STANDARD PROJECT LEAD");
-    console.log("Partner/Client Name:", name);
-    console.log("Email:", email);
-    console.log("Company/Agency:", displayAgency);
-    if (isAgencyPartnership) {
-      console.log("Agency Type:", displayAgencyType);
-      console.log("Primary Need:", displayPrimaryNeed);
-      console.log("Engagement Model:", displayEngagement);
-    } else {
-      console.log("Service:", formattedService);
-      console.log("Budget:", formattedBudget);
-    }
-    console.log("Message/Scope:", message);
-    console.log("================================");
-
     if (smtpPass) {
       try {
         // 1. Send Lead Notification to Nexovio Internal Team
         await transporter.sendMail({
           from: `"Nexovio Website" <${smtpUser}>`,
-          replyTo: `"${name}" <${email}>`,
+          replyTo: { name: resolvedName, address: email },
           to: recipientEmail,
           subject: teamSubject,
           text: textContent,
-          html: htmlTemplate,
+          html: isReviewRequest ? undefined : htmlTemplate,
         });
 
         // 2. Send Automated Confirmation & Thank You Email to Customer / Agency Partner
         try {
           await transporter.sendMail({
             from: `"Nexovio Digital Solutions" <${smtpUser}>`,
-            to: `"${name}" <${email}>`,
+            to: { name: resolvedName, address: email },
             subject: customerSubject,
             text: customerTextContent,
-            html: customerHtmlTemplate,
+            html: isReviewRequest ? undefined : customerHtmlTemplate,
           });
         } catch (customerEmailError) {
           console.error("Warning: Failed to dispatch customer auto-responder email:", customerEmailError);
@@ -826,16 +815,11 @@ https://www.nexoviodigitalsolutions.com
         );
       }
     } else {
-      console.warn(
-        `[Contact API] WARNING: SMTP_PASS is not set in environment variables! Email cannot be sent to ${recipientEmail} without your Hostinger email password.`
+      console.error("[Contact API] Email delivery is not configured.");
+      return NextResponse.json(
+        { success: false, message: "We could not send your request. Please email info@nexoviodigitalsolutions.com directly." },
+        { status: 503 }
       );
-      return NextResponse.json({
-        success: true,
-        message:
-          process.env.NODE_ENV === "development"
-            ? "Inquiry logged to server console (SMTP_PASS is empty in .env.local)."
-            : "Your inquiry has been received!",
-      });
     }
   } catch (error: any) {
     console.error("Direct backend handler error:", error);
